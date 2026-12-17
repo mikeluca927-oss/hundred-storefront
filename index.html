@@ -116,7 +116,7 @@ a{color:inherit}
 </style>
 <section class="band" id="routine">
  <div class="wrap">
-  <div class="rhead"><h2>A routine that fits around <i>class</i>.</h2><p>Nine products, three moments. Pick what you need before you clip in, after you roll up your mat, and before the lights go out.</p></div>
+  <div class="rhead"><h2>A routine that fits around <i>class</i>.</h2><p>Your products, three moments. Pick what you need before you clip in, after you roll up your mat, and before the lights go out.</p></div>
   <div class="steps" id="steps"></div>
  </div>
 </section>
@@ -362,11 +362,17 @@ function piece(k){const id='p'+(gid++);
 /* ---------- data ---------- */
 const P=window.PRODUCTS;
 const byId=window.PRODUCTS_BY_ID;
-const HEROIDS=['form-vanilla','hydrate','glow','am','unwind'];
+// SPARK takes the featured slot once its verified product and mockup are added.
+const spark=P.find(p=>p.id==='spark-strawberry')||P.find(p=>p.group==='spark');
+const HEROIDS=['form-vanilla','hydrate','glow',spark?spark.id:'am','unwind'];
 const HERO=HEROIDS.map(id=>byId[id]);
 const BOT={'form-vanilla':[460,160,520],'hydrate':[460,160,520],'glow':[460,160,520],'am':[475,155,490],'unwind':[460,160,520]};
 const POS=[[383,170,108,'fruit'],[960,226,122,'fruit'],[290,470,132,'fruit'],[1240,450,126,'fruit'],[966,590,112,'fruit'],[-15,585,255,'corner'],[1282,40,200,'corner']];
 const KIT={'form-vanilla':['pearl','petal','petal','pearl','petal','petal','pearl'],'hydrate':['passion','lime','passion','passion','lime','passion','lime'],'glow':['petal','pearl','petal','pearl','petal','pearl','petal'],'am':['caps','moon','caps','moon','caps','moon','caps'],'unwind':['moon','chamo','caps','chamo','caps','chamo','moon']};
+if(spark){
+ BOT[spark.id]=[475,155,490];
+ KIT[spark.id]=spark.heroArt||(spark.id==='spark-strawberry'?['straw','cream','strawhalf','cream','straw','cream','strawhalf']:['pearl','petal','pearl','petal','pearl','petal','pearl']);
+}
 const ROT=[0,-12,-8,15,30,0,10];
 const SHD=[[345,650,170,24],[720,708,320,30],[1318,638,160,22],[1045,760,150,22]];
 const FAC={word:.40,shd:.30,bot:.15,fruit:.55,corner:.75};
@@ -457,8 +463,8 @@ document.fonts.ready.then(()=>{layout();
 setTimeout(()=>document.querySelectorAll('.rise').forEach(r=>r.classList.add('in')),3000);
 
 /* ---------- routine ---------- */
-const W=[['before','Before <i>class</i>','Coffee, electrolytes and your daily mushroom gummy, so you walk in ready.'],['after','After <i>class</i>','Protein and collagen while your muscles are still talking to you.'],['bed','Before <i>bed</i>','Skincare and a calming gummy for the stretch between your last class and sleep.']];
-$('steps').innerHTML=W.map(([k,t,d])=>`<div class="step sq"><div class="when">${t}</div><p>${d}</p><div class="minis">${P.filter(p=>p.when==k).map(p=>`<button type="button" class="mini sq" data-add="${p.id}" aria-label="Add ${p.name} to cart">${draw(p)}${p.name}</button>`).join('')}</div></div>`).join('');
+const W=[['before','Before <i>class</i>',spark?'Your pre-class spark, electrolytes and your daily mushroom gummy, so you walk in ready.':'Coffee, electrolytes and your daily mushroom gummy, so you walk in ready.'],['after','After <i>class</i>','Protein and collagen while your muscles are still talking to you.'],['bed','Before <i>bed</i>','Skincare and a calming gummy for the stretch between your last class and sleep.']];
+$('steps').innerHTML=W.map(([k,t,d])=>`<div class="step sq"><div class="when">${t}</div><p>${d}</p><div class="minis">${P.filter(p=>p.when==k&&(!spark||p.id!=='am')&&(!(p.group==='spark')||p.id===spark.id)).map(p=>`<button type="button" class="mini sq" data-add="${p.id}" aria-label="Add ${p.name} to cart">${draw(p)}${p.name}</button>`).join('')}</div></div>`).join('');
 
 /* ---------- shop ---------- */
 const F=[['all','All'],['before','Before class'],['after','After class'],['bed','Before bed']];let flt='all';
@@ -483,7 +489,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(
   if(a.classList.contains('add')){const t0=a.textContent;a.textContent='Added';setTimeout(()=>{a.textContent=t0;a.classList.remove('done')},1100)}
   else{setTimeout(()=>{a.classList.remove('done');openCart(true)},260)}}
  const q=e.target.closest('[data-q]');if(q)add(q.dataset.q,+q.dataset.d)});
-$('shopNow').addEventListener('click',()=>openCart(true));
+$('shopNow').addEventListener('click',()=>{location.href=`product.html?id=${HERO[cur].id}`});
 $('addStack').onclick=()=>{const b=$('addStack'),t0=b.textContent;add('am');add('form-vanilla');add('unwind');b.classList.remove('done');void b.offsetWidth;b.classList.add('done');b.textContent='Added to cart';setTimeout(()=>{b.classList.remove('done');b.textContent=t0;openCart(true)},700)};
 $('cartBtn').onclick=()=>openCart(true);$('close').onclick=()=>openCart(false);$('scrim').onclick=()=>openCart(false);
 addEventListener('keydown',e=>{if(e.key=='Escape')openCart(false)});
@@ -495,3 +501,4 @@ $('jf').onsubmit=e=>{e.preventDefault();$('jmsg').textContent='Preview only: sig
 </script>
 </body>
 </html>
+
