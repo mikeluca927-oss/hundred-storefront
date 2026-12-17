@@ -43,9 +43,11 @@ module.exports = async function handler(req,res){
    if(!cart?.lines.nodes.some(x=>x.id===line)||!Number.isInteger(quantity)||quantity<0||quantity>999)return res.status(400).json({error:'Refresh your bag and try again.'});
    op=quantity?'cartLinesUpdate':'cartLinesRemove';args=quantity?'cartId:$id,lines:[{id:$line,quantity:$quantity}]':'cartId:$id,lineIds:[$line]';defs='$id:ID!,$line:ID!'+(quantity?',$quantity:Int!':'');vars={id,line,...(quantity?{quantity}:{})};
   }
-  const result=(await query('mutation('+defs+'){'+op+'('+args+'){cart{'+cartFields+'} userErrors{message}}}',vars))[op];
-  if(result.userErrors.length)return res.status(409).json({error:result.userErrors[0].message});
+  const result=(await query('mutation('+defs+'){'+op+'('+args+'){cart{'+cartFields+'} userErrors{field message}}}',vars))[op];
+  if(result.userErrors.length)return res.status(409).json({error:result.userErrors[0].message,shopifyErrors:result.userErrors});
   cart=result.cart;cookie(cart.id);
+  // Temporary safe diagnostics to identify why Shopify returns zero-quantity lines.
+  if(action==='add')res.setHeader('X-Hundred-Cart-Debug',JSON.stringify({operation:op,inputLines:lines,returnedTotalQuantity:cart?.totalQuantity,returnedLines:cart?.lines?.nodes?.map(x=>({quantity:x.quantity,title:x.merchandise?.product?.title}))}));
  }else if(!['cart','checkout'].includes(action))return res.status(400).end();
  if(action==='checkout')return cart?.totalQuantity?res.json({url:cart.checkoutUrl}):res.status(409).json({error:'Your bag is empty.'});
  if(cart){delete cart.id;delete cart.checkoutUrl}
