@@ -272,3 +272,7 @@ html{scroll-padding-top:84px}
 /* Hero arrows: visible circle with a dark stroke so they read on light slides */
 #prev,#next{background:rgba(255,249,246,.92)!important;border-radius:50%!important;box-shadow:0 6px 18px rgba(90,40,50,.18)}
 #prev svg,#next svg{stroke:#3A221D!important;filter:none!important}
+
+/* Button arrow: inline SVG so it always renders */
+.btn-arrow{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:none}
+.btn-arrow svg{display:block;width:22px;height:22px}
