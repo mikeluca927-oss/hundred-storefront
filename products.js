@@ -113,7 +113,7 @@ window.PRODUCTS = [
   img:'images/spark-guava-berry-1.webp', gallery:[],
   bullets:['200 mg natural caffeine from green tea','L-theanine for steady focus','Bright guava and berry flavor'],
   copy:"A guava and berry moment for your day. SPARK is a flavored energy powder with caffeine from green tea and L-theanine. Mix with water and make it part of your pre-class ritual. Contains caffeine. Follow the serving directions and warnings on the jar.",
-  ingredients:'Same formula as SPARK Strawberry Shortcake, in Guava Berry flavor. See the jar label for the full ingredient list.',
+  ingredients:"Thiamin (as Thiamine HCl) 0.40 mg, Riboflavin (Vitamin B2) 0.43 mg, Niacin (Vitamin B3) 5.20 mg NE, Vitamin B6 (as Pyridoxine HCl) 0.56 mg, Folate 133 mcg DFE (78 mcg Folic Acid), Vitamin B12 (as Methylcobalamin) 0.80 mcg, Pantothenic Acid (as D-Calcium Pantothenate) 1.66 mg, Magnesium (as Magnesium Citrate) 36 mg, Sodium (as Sodium Citrate) 60 mg, Potassium (as Potassium Citrate) 130 mg, Taurine 1000 mg, Natural Caffeine (from Green Tea) 200 mg, L-Theanine 100 mg, Polydextrose, Citric Acid, Natural and Artificial Flavors, Sucralose, Calcium Silicate, Red Beet Juice Powder (for color).",
   suggestedUse:'Mix 2 scoops (7 g) with 12 to 20 oz of water. Do not exceed 5 scoops in 24 hours.',
   warning:'Not intended for use by persons with a medical condition. Consult your physician before using if you are pregnant or nursing or taking any medication.'
  },
@@ -126,7 +126,7 @@ window.PRODUCTS = [
   img:'images/spark-yuzu-1.webp', gallery:[],
   bullets:['200 mg natural caffeine from green tea','L-theanine for steady focus','Citrusy yuzu flavor'],
   copy:"A citrusy start to your routine. SPARK Yuzu is a flavored energy powder with caffeine from green tea and L-theanine. Mix with water for a bright little moment before the next thing. Contains caffeine. Follow the serving directions and warnings on the jar.",
-  ingredients:'Same formula as SPARK Strawberry Shortcake, in Yuzu flavor. See the jar label for the full ingredient list.',
+  ingredients:"Thiamin (as Thiamine HCl) 0.40 mg, Riboflavin (Vitamin B2) 0.43 mg, Niacin (Vitamin B3) 5.20 mg NE, Vitamin B6 (as Pyridoxine HCl) 0.56 mg, Folate 133 mcg DFE (78 mcg Folic Acid), Vitamin B12 (as Methylcobalamin) 0.80 mcg, Pantothenic Acid (as D-Calcium Pantothenate) 1.66 mg, Magnesium (as Magnesium Citrate) 36 mg, Sodium (as Sodium Citrate) 60 mg, Potassium (as Potassium Citrate) 130 mg, Taurine 1000 mg, Natural Caffeine (from Green Tea) 200 mg, L-Theanine 100 mg, Polydextrose, Citric Acid, Natural and Artificial Flavors, Sucralose, Calcium Silicate, Vegetable Juice Powder (for color).",
   suggestedUse:'Mix 2 scoops (7 g) with 12 to 20 oz of water. Do not exceed 5 scoops in 24 hours.',
   warning:'Not intended for use by persons with a medical condition. Consult your physician before using if you are pregnant or nursing or taking any medication.'
  },
@@ -139,7 +139,7 @@ window.PRODUCTS = [
   img:'images/spark-melon-creamsicle-1.webp', gallery:[],
   bullets:['200 mg natural caffeine from green tea','L-theanine for steady focus','Refreshing melon creamsicle flavor'],
   copy:"Your pre-class spark, in Melon Creamsicle. SPARK is a flavored energy powder with caffeine from green tea and L-theanine. Mix with water and make it your moment. Contains caffeine. Follow the serving directions and warnings on the jar.",
-  ingredients:'Same formula as SPARK Strawberry Shortcake, in Melon Creamsicle flavor. See the jar label for the full ingredient list.',
+  ingredients:"Thiamin (as Thiamine HCl) 0.40 mg, Riboflavin (Vitamin B2) 0.43 mg, Niacin (Vitamin B3) 5.20 mg NE, Vitamin B6 (as Pyridoxine HCl) 0.56 mg, Folate 133 mcg DFE (78 mcg Folic Acid), Vitamin B12 (as Methylcobalamin) 0.80 mcg, Pantothenic Acid (as D-Calcium Pantothenate) 1.66 mg, Magnesium (as Magnesium Citrate) 36 mg, Sodium (as Sodium Citrate) 60 mg, Potassium (as Potassium Citrate) 130 mg, Taurine 1000 mg, Natural Caffeine (from Green Tea) 200 mg, L-Theanine 100 mg, Polydextrose, Citric Acid, Natural and Artificial Flavors, Sucralose, Silicon Dioxide, Vegetable Juice Powder (for color).",
   suggestedUse:'Mix 2 scoops (7 g) with 12 to 20 oz of water. Do not exceed 5 scoops in 24 hours.',
   warning:'Not intended for use by persons with a medical condition. Consult your physician before using if you are pregnant or nursing or taking any medication.'
  },
@@ -152,7 +152,7 @@ window.PRODUCTS = [
   img:'images/spark-cotton-candy-1.webp', gallery:[],
   bullets:['200 mg natural caffeine from green tea','L-theanine for steady focus','Sweet cotton candy flavor'],
   copy:"SPARK blends 200 mg of natural caffeine from green tea with L-theanine, for steady energy and focus without the jitters or the crash.* Mix a scoop with water 20 to 30 minutes before class, or whenever you need to show up focused.",
-  ingredients:'Same formula as SPARK Strawberry Shortcake, in Cotton Candy flavor. See the jar label for the full ingredient list.',
+  ingredients:"Thiamin (as Thiamine HCl) 0.40 mg, Riboflavin (Vitamin B2) 0.43 mg, Niacin (Vitamin B3) 5.20 mg NE, Vitamin B6 (as Pyridoxine HCl) 0.56 mg, Folate 133 mcg DFE (78 mcg Folic Acid), Vitamin B12 (as Methylcobalamin) 0.80 mcg, Pantothenic Acid (as D-Calcium Pantothenate) 1.66 mg, Magnesium (as Magnesium Citrate) 36 mg, Sodium (as Sodium Citrate) 60 mg, Potassium (as Potassium Citrate) 130 mg, Taurine 1000 mg, Natural Caffeine (from Green Tea) 200 mg, L-Theanine 100 mg, Polydextrose, Citric Acid, Natural and Artificial Flavors, Sucralose, Calcium Silicate, Blue Spirulina (for color).",
   suggestedUse:'Mix 2 scoops (7 g) with 12 to 20 oz of water. Do not exceed 5 scoops in 24 hours.',
   warning:'Not intended for use by persons with a medical condition. Consult your physician before using if you are pregnant or nursing or taking any medication.'
  },
@@ -165,7 +165,7 @@ window.PRODUCTS = [
   img:'images/spark-lychee-splash-1.webp', gallery:[],
   bullets:['200 mg natural caffeine from green tea','L-theanine for steady focus','Bright lychee splash flavor'],
   copy:"SPARK blends 200 mg of natural caffeine from green tea with L-theanine, for steady energy and focus without the jitters or the crash.* Mix a scoop with water 20 to 30 minutes before class, or whenever you need to show up focused.",
-  ingredients:'Same formula as SPARK Strawberry Shortcake, in Lychee Splash flavor. See the jar label for the full ingredient list.',
+  ingredients:"Thiamin (as Thiamine HCl) 0.40 mg, Riboflavin (Vitamin B2) 0.43 mg, Niacin (Vitamin B3) 5.20 mg NE, Vitamin B6 (as Pyridoxine HCl) 0.56 mg, Folate 133 mcg DFE (78 mcg Folic Acid), Vitamin B12 (as Methylcobalamin) 0.80 mcg, Pantothenic Acid (as D-Calcium Pantothenate) 1.66 mg, Magnesium (as Magnesium Citrate) 36 mg, Sodium (as Sodium Citrate) 60 mg, Potassium (as Potassium Citrate) 130 mg, Taurine 1000 mg, Natural Caffeine (from Green Tea) 200 mg, L-Theanine 100 mg, Polydextrose, Citric Acid, Natural and Artificial Flavors, Sucralose, Calcium Silicate.",
   suggestedUse:'Mix 2 scoops (7 g) with 12 to 20 oz of water. Do not exceed 5 scoops in 24 hours.',
   warning:'Not intended for use by persons with a medical condition. Consult your physician before using if you are pregnant or nursing or taking any medication.'
  },

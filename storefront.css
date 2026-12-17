@@ -268,3 +268,7 @@ html{scroll-padding-top:84px}
 .story-products img{transition:transform .6s cubic-bezier(.22,.8,.3,1)}
 .story-art:hover .story-products img:first-child{transform:translateY(-8px) rotate(-13deg)}
 .story-art:hover .story-products img:last-child{transform:translateY(-5px) rotate(12deg)}
+
+/* Hero arrows: visible circle with a dark stroke so they read on light slides */
+#prev,#next{background:rgba(255,249,246,.92)!important;border-radius:50%!important;box-shadow:0 6px 18px rgba(90,40,50,.18)}
+#prev svg,#next svg{stroke:#3A221D!important;filter:none!important}
