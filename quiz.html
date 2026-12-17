@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FFF9F6">
+<title>Your Hundred Routine | Find Your Daily Feel-Good</title>
+<meta name="description" content="Take the Hundred routine quiz and find the everyday supplements that fit your rhythm.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="products.js"></script>
+<style>
+:root{--milk:#FFF9F6;--blush:#FBE7E9;--ballet:#F2C4CB;--cocoa:#3A221D;--muted:#866A62;--cherry:#C8202F;--line:#E9D8D3;--serif:"Instrument Serif",Georgia,serif;--sans:"Manrope",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--milk);color:var(--cocoa);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}button,a{font:inherit}a{color:inherit}.top{height:72px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.logo{font:36px/1 var(--serif);text-decoration:none;color:var(--cherry);letter-spacing:-.04em}.top a:last-child{font-size:11px;font-weight:800;text-decoration:none;letter-spacing:.08em;text-transform:uppercase}.shell{width:min(100% - 40px,860px);margin:0 auto;padding:clamp(48px,8vw,90px) 0 80px}.intro{text-align:center;margin:0 auto 36px;max-width:650px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--cherry);margin:0 0 14px}.intro h1,.result-head h1{font:clamp(54px,8vw,88px)/.93 var(--serif);letter-spacing:-.035em;margin:0;color:var(--cherry)}.intro h1 i,.result-head h1 i{font-weight:400}.intro>p:last-child{max-width:450px;margin:20px auto 0;color:var(--muted);font-size:14px}.quiz-card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:clamp(24px,5vw,52px);box-shadow:0 18px 60px #3a221d0a}.progress-meta{display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.track{height:4px;background:var(--blush);margin:12px 0 34px;overflow:hidden}.fill{height:100%;width:20%;background:var(--cherry);transition:width .25s ease}.question-kicker{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:0 0 8px}.question-title{font:clamp(34px,5vw,49px)/1.02 var(--serif);margin:0 0 10px}.question-sub{color:var(--muted);font-size:13px;margin:0 0 25px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:11px}.choice{min-height:76px;padding:17px 18px;background:var(--milk);border:1px solid var(--line);border-radius:5px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;transition:.18s}.choice:hover{border-color:var(--cherry);transform:translateY(-1px)}.choice[aria-pressed=true]{border:1.5px solid var(--cherry);background:#FFF1F1}.choice strong{display:block;font-size:13px}.choice small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.choice .mark{width:19px;height:19px;border:1px solid #D8BDB7;border-radius:50%;flex:none;display:grid;place-items:center;color:transparent;font-size:11px}.choice[aria-pressed=true] .mark{background:var(--cherry);border-color:var(--cherry);color:white}.actions{display:flex;justify-content:space-between;align-items:center;margin-top:30px;gap:12px}.back{background:none;border:0;padding:12px 0;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}.next,.primary{border:0;background:var(--cherry);color:white;border-radius:99px;min-height:50px;padding:0 28px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.next:disabled{opacity:.35;cursor:not-allowed}.fine{text-align:center;color:var(--muted);font-size:10px;margin:20px 0 0}.hidden{display:none!important}.result-head{text-align:center;margin-bottom:34px}.result-head>p:last-child{max-width:500px;margin:18px auto;color:var(--muted);font-size:14px}.results{display:grid;grid-template-columns:1fr 1fr;gap:16px}.product{border:1px solid var(--line);background:white;padding:14px}.product img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--blush)}.product .tag{font-size:9px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--cherry);margin:15px 0 5px}.product h3{font:34px/1 var(--serif);margin:0}.product p{font-size:12px;color:var(--muted);margin:8px 0 14px;min-height:38px}.product a{display:inline-flex;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--cherry);padding-bottom:4px}.result-actions{text-align:center;margin-top:32px}.result-actions p{font-size:12px;color:var(--muted);margin:0 0 16px}.result-actions .primary{display:inline-flex;align-items:center;text-decoration:none}.restart{display:block;margin:18px auto 0;border:0;background:none;color:var(--muted);text-decoration:underline;font-size:11px;cursor:pointer}.disclaimer{max-width:610px;margin:28px auto 0;text-align:center;color:var(--muted);font-size:10px}.foot{text-align:center;padding:25px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}.foot a{color:var(--cherry);text-decoration:none}
+@media(max-width:600px){.top{height:62px;padding:0 20px}.shell{width:min(100% - 28px,860px);padding-top:44px}.choices{grid-template-columns:1fr}.choice{min-height:66px}.quiz-card{padding:23px 18px}.results{gap:9px}.product{padding:9px}.product h3{font-size:28px}.product p{font-size:11px}.intro h1{font-size:59px}.actions{margin-top:22px}.next{padding:0 22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="index.html">hundred✳</a><a href="index.html">Back to Hundred ↗</a></header>
+<main class="shell">
+<section class="intro" id="intro"><p class="eyebrow">A little more you, every day</p><h1>Find your daily<br><i>feel-good.</i></h1><p>A few quick questions. A routine that fits your real life. Let's find your Hundred.</p></section>
+<section class="quiz-card" id="quiz" aria-live="polite">
+<div class="progress-meta"><span id="stepLabel">Question 01 of 05</span><span id="percent">20% complete</span></div><div class="track"><div class="fill" id="fill"></div></div>
+<div id="questionArea"></div>
+<div class="actions"><button class="back" id="back" type="button">← Back</button><button class="next" id="next" type="button" disabled>Continue →</button></div>
+</section>
+<section id="result" class="hidden">
+<div class="result-head"><p class="eyebrow">Your Hundred routine</p><h1>A little rhythm.<br><i>A lot of you.</i></h1><p id="resultCopy">Here's a place to start, based on what you told us.</p></div>
+<div class="results" id="resultProducts"></div>
+<div class="result-actions"><p>Want first dibs when your picks arrive?</p><a class="primary" href="index.html#join">Join the Waitlist</a><button class="restart" id="restart" type="button">Retake the quiz</button></div>
+<p class="disclaimer">Your results are a lifestyle-based product discovery guide, not medical advice or a health assessment. Review each product's ingredients, directions and warnings. Ask a healthcare professional before starting or combining supplements, especially if you take medication, have a health condition, or are pregnant or nursing.</p>
+</section>
+</main>
+<footer class="foot">Do your hundred. ✳ <a href="index.html">Explore the lineup</a></footer>
+<script>
+(function(){
+const questions=[
+{title:"What would you love a little more of?",sub:"Start with the feeling you're looking for.",choices:[["energy","A brighter start","For busy mornings and get-up-and-go."],["hydration","More hydration","For water breaks that work harder."],["protein","Strength for your day","For post-movement and everyday nourishment."],["wellness","Everyday wellness","For a small ritual to come back to."],["wind","A slower evening","For winding down at the end of the day."]]},
+{title:"When does your routine need a boost?",sub:"Think about the moment you want to make yours.",choices:[["morning","First thing","A little something to start the day."],["before","Before you move","Your pre-class or on-the-go moment."],["after","After the movement","A post-class reset or refuel."],["evening","When the day winds down","A softer landing into the evening."]]},
+{title:"What's your routine style?",sub:"There is no wrong answer. Keep it real.",choices:[["simple","Keep it simple","One favorite is a good routine."],["stack","Build me a little lineup","I like having options for different moments."],["explore","I'm still figuring it out","Show me a couple of ideas."]]},
+{title:"How do you feel about caffeine?",sub:"We'll use this to shape your product picks.",choices:[["yes","Caffeine is welcome","I enjoy a little lift."],["no","I'd rather skip it","Keep caffeinated picks off my list."],["either","No strong preference","I'm open to either."]]},
+{title:"Which flavor direction sounds most like you?",sub:"Just for fun. Choose what you'd reach for.",choices:[["fruity","Bright & fruity","Fresh, juicy, and playful."],["creamy","Smooth & cozy","Creamy, mellow, and comforting."],["neutral","Keep it classic","No strong flavor preference."]]}
+];
+const productMap={
+spark:{id:"spark-strawberry",label:"A little pre-class energy"},
+hydrate:{id:"hydrate",label:"A hydration moment"},
+form:{id:"form-vanilla",label:"Your post-class refuel"},
+glow:{id:"glow",label:"An easy everyday add-in"},
+daily:{id:"daily",label:"Your daily mushroom ritual"},
+am:{id:"am",label:"A slower morning cup"},
+unwind:{id:"unwind",label:"Your evening wind-down"}
+};
+const scoreKeys=Object.keys(productMap);let answers=Array(questions.length).fill(null),step=0;
+const $=id=>document.getElementById(id);
+function render(){
+const q=questions[step];$('stepLabel').textContent='Question '+String(step+1).padStart(2,'0')+' of 05';$('percent').textContent=Math.round((step+1)/5*100)+'% complete';$('fill').style.width=((step+1)/5*100)+'%';
+$('questionArea').innerHTML='<p class="question-kicker">A little about you</p><h2 class="question-title">'+q.title+'</h2><p class="question-sub">'+q.sub+'</p><div class="choices">'+q.choices.map(([v,t,d])=>'<button type="button" class="choice" data-value="'+v+'" aria-pressed="'+(answers[step]===v)+'"><span><strong>'+t+'</strong><small>'+d+'</small></span><span class="mark" aria-hidden="true">✓</span></button>').join('')+'</div>';
+$('questionArea').querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{answers[step]=b.dataset.value;render();}));
+$('back').style.visibility=step===0?'hidden':'visible';$('next').disabled=!answers[step];$('next').textContent=step===4?'See my routine →':'Continue →';
+}
+function rank(){
+let s={spark:0,hydrate:0,form:0,glow:0,daily:0,am:0,unwind:0};
+const goal={energy:{spark:5,am:2},hydration:{hydrate:6},protein:{form:6,glow:2},wellness:{daily:4,glow:2,am:1},wind:{unwind:6}};
+const moment={morning:{am:4,daily:1},before:{spark:3,hydrate:3},after:{form:4,glow:2,hydrate:1},evening:{unwind:4,daily:1}};
+const g=answers[0],m=answers[1],style=answers[2],caf=answers[3],flavor=answers[4];
+Object.entries(goal[g]||{}).forEach(([k,v])=>s[k]+=v);Object.entries(moment[m]||{}).forEach(([k,v])=>s[k]+=v);
+if(caf==='no'){s.spark-=20;s.am-=20}if(caf==='yes'){s.spark+=2;s.am+=1}
+if(flavor==='fruity'){s.spark+=1;s.hydrate+=1}if(flavor==='creamy'){s.form+=2;s.am+=1}
+if(style==='simple'){const sorted=Object.entries(s).sort((a,b)=>b[1]-a[1]);return sorted.slice(0,1).map(x=>x[0])}
+if(style==='stack'){s.hydrate+=1;s.form+=1;s.unwind+=1}
+const sorted=Object.entries(s).sort((a,b)=>b[1]-a[1]);let picks=sorted.filter(x=>x[1]>0).slice(0,style==='stack'?3:2).map(x=>x[0]);
+if(!picks.length)picks=['hydrate','form'];return picks;
+}
+function showResults(){
+const picks=rank();const all=window.PRODUCTS||[];const chosen=picks.map(k=>({meta:productMap[k],p:all.find(p=>p.id===productMap[k].id)})).filter(x=>x.p);
+$('resultProducts').innerHTML=chosen.map(({meta,p})=>'<article class="product"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy"><p class="tag">'+meta.label+'</p><h3>'+p.word+'</h3><p>'+(p.variant||p.base||p.tagline)+'</p><a href="product.html?id='+p.id+'">Meet '+p.word+' ↗</a></article>').join('');
+$('resultCopy').textContent=answers[2]==='simple'?'Your answers point to one easy place to start.':answers[2]==='stack'?'A few little rituals for different parts of your day.':'A couple of ideas to make your everyday feel-good.';
+$('intro').classList.add('hidden');$('quiz').classList.add('hidden');$('result').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
+}
+$('next').addEventListener('click',()=>{if(!answers[step])return;if(step<4){step++;render()}else showResults()});
+$('back').addEventListener('click',()=>{if(step>0){step--;render()}});
+$('restart').addEventListener('click',()=>{answers=Array(questions.length).fill(null);step=0;$('result').classList.add('hidden');$('intro').classList.remove('hidden');$('quiz').classList.remove('hidden');render();window.scrollTo({top:0,behavior:'smooth'})});
+render();
+})();
+</script>
+</body></html>
