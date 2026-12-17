@@ -19,7 +19,7 @@ window.PRODUCTS = [
   tagline:'Your post-class treat', when:'after',
   fn:'Whey protein blend', base:'22 g protein · Chocolate', size:'18.55 oz (525 g) · 15 servings',
   price:55, bg:'#EADBD3', c:'#EADBD3',
-  img:'images/form-chocolate-1.webp', gallery:['images/form-chocolate-2.webp','images/form-chocolate-3.webp','images/form-chocolate-4.webp','images/form-chocolate-5.webp'],
+  img:'images/form-chocolate-1.webp', gallery:['images/form-chocolate-3.webp','images/form-chocolate-4.webp','images/form-chocolate-5.webp'],
   bullets:['22 g protein per serving','Helps maintain lean muscle*','No artificial sweeteners'],
   copy:"A little chocolate after class. FORM combines whey protein isolate and concentrate for 22 g of protein per serving. Shake with cold water, blend with ice, or make it part of your usual smoothie. Your routine, with a chocolate moment.",
   ingredients:'Whey Protein Blend (Whey Protein Isolate, Whey Protein Concentrate), Solnul® (Resistant Potato Starch), Natural Flavors, Pink Himalayan Crystal Salt, Guar Gum, Xanthan Gum, Stevia Leaf Extract. Contains milk.',
