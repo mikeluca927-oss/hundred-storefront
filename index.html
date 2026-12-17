@@ -25,6 +25,13 @@ a{color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border:0;background:var(--cherry);color:var(--oncherry);font-weight:700;font-size:15px;text-decoration:none;--r:24px}
 .btn.ghost{background:transparent;color:var(--cocoa);box-shadow:inset 0 0 0 1.5px var(--cocoa)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.waitlist-form{display:flex;gap:10px;width:min(100%,560px);margin:8px auto 0;justify-content:center}
+.waitlist-form input[type=email]{flex:1;min-width:0;min-height:52px;border:1px solid #C8202F66;border-radius:24px;background:#FFF9F6;color:#3A221D;padding:0 20px;font:500 14px var(--sans)}
+.waitlist-form input[type=email]::placeholder{color:#9C716F}
+.waitlist-form .btn{white-space:nowrap;min-height:52px}
+.waitlist-honeypot{position:absolute!important;left:-5000px!important;width:1px!important;height:1px!important;opacity:0!important}
+@media(max-width:600px){.waitlist-form{flex-direction:column}.waitlist-form .btn{width:100%}}
 </style>
 <link rel="stylesheet" href="storefront.css">
 <script defer src="button-feedback.js"></script>
@@ -58,8 +65,6 @@ a{color:inherit}
 .tabs button{padding:calc(6*var(--n)) 0;white-space:nowrap}
 .ul{position:absolute;left:0;bottom:calc(-2*var(--n));height:2px;border-radius:2px;background:#fff;transition:transform .6s cubic-bezier(.65,0,.35,1),width .6s cubic-bezier(.65,0,.35,1)}
 .acct{margin-left:auto;display:flex;gap:calc(22*var(--n));font-weight:600;font-size:calc(19*var(--n));align-items:center}
-.acct .sep{opacity:.9}
-#cc{display:inline-grid;place-items:center;min-width:1.4em;width:1.4em;height:1.4em;padding:0;margin-left:4px;border-radius:99px;background:#fff;color:#3A221D;font-size:.7em;line-height:1;text-shadow:none;text-align:center}
 .shop{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(36*var(--n));font-weight:700;font-size:calc(19*var(--n));letter-spacing:.2em;padding:calc(10*var(--n)) calc(16*var(--n));white-space:nowrap}
 .shop small{display:block;letter-spacing:.02em;font-weight:500;font-size:.72em;text-align:center;opacity:.95}
 .arr{position:absolute;bottom:calc(30*var(--n));width:calc(52*var(--n));height:calc(52*var(--n));display:grid;place-items:center}
@@ -84,7 +89,7 @@ a{color:inherit}
   <div class="hd">
    <a href="#" class="logo rise" aria-label="Hundred home"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#fff"/><rect x="34" y="28" width="14" height="64" rx="7" fill="#3A221D"/><rect x="72" y="28" width="14" height="64" rx="7" fill="#3A221D"/><rect x="40" y="57" width="40" height="6" rx="3" fill="#3A221D"/><circle cx="60" cy="40" r="5" fill="#C8202F"/></svg>hundred</a>
    <div class="tabs rise" id="tabs"><span class="ul" id="ul"></span></div>
-   <div class="acct rise"><button type="button" id="cartBtn">Cart<span id="cc">0</span></button><span class="sep">|</span><a href="#shop">Shop all</a></div>
+   <div class="acct rise"><a href="#shop">Shop all</a></div>
   </div>
   <button type="button" class="shop rise" id="shopNow">SHOP NOW<small id="shopSub"></small></button>
   <button type="button" class="arr rise" id="prev" aria-label="Previous product"><svg viewBox="0 0 28 28"><path d="M24 14H4M12 6l-8 8 8 8"/></svg></button>
@@ -94,7 +99,7 @@ a{color:inherit}
 
 <div class="marq" aria-hidden="true"><div><span>Meet your daily feel-good</span><b>✳</b><span>From first sip to final stretch</span><b>✳</b><span>A little more you, every day</span><b>✳</b><span>Do your hundred</span><b>✳</b><span>Meet your daily feel-good</span><b>✳</b><span>From first sip to final stretch</span><b>✳</b><span>A little more you, every day</span><b>✳</b><span>Do your hundred</span><b>✳</b></div></div>
 
-<nav class="shop-nav" aria-label="Main navigation"><a class="nav-wordmark" href="#hero" aria-label="Hundred home">hundred</a><div class="nav-links"><a href="#shop">Shop all</a><a href="#story">Our story</a><a href="#routine">Your routine</a></div><button type="button" id="openBag" aria-label="Open your bag">Bag <span id="bagCount">0</span></button></nav>
+<nav class="shop-nav" aria-label="Main navigation"><a class="nav-wordmark" href="#hero" aria-label="Hundred home">hundred</a><div class="nav-links"><a href="#shop">Shop all</a><a href="#story">Our story</a><a href="#routine">Your routine</a></div><a class="nav-waitlist" href="#join">Join the Waitlist</a></nav>
 <main id="main-content" tabindex="-1">
 <section class="band favorites" id="favorites" aria-labelledby="favorites-title">
  <div class="wrap">
@@ -156,7 +161,13 @@ a{color:inherit}
  </div></div>
 </section>
 
-<section class="band join" id="join" aria-labelledby="join-title"><div class="wrap join-inner"><span class="join-flower" aria-hidden="true">✳</span><p class="eyebrow">A little more Hundred</p><h2 id="join-title">Good things<br>are <i>in the works.</i></h2><p>New flavors. Fresh rituals. More reasons<br>to look forward to your everyday.</p><a href="#shop" class="btn sq">Find your Hundred <span aria-hidden="true">↗</span></a><span class="join-signoff">See you at the studio.</span></div></section>
+<section class="band join" id="join" aria-labelledby="join-title"><div class="wrap join-inner"><span class="join-flower" aria-hidden="true">✳</span><p class="eyebrow">Be first in line</p><h2 id="join-title">Good things<br>are <i>in the works.</i></h2><p>Get first access to Hundred launches, new flavors<br>and the little rituals we’re working on.</p><form class="waitlist-form" action="https://formspree.io/f/xpprlney" method="POST">
+ <label class="sr-only" for="home-email">Email address</label>
+ <input id="home-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+ <input type="hidden" name="_subject" value="New Hundred waitlist signup">
+ <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="waitlist-honeypot">
+ <button class="btn sq" type="submit">Join the Waitlist <span aria-hidden="true">↗</span></button>
+</form><span class="join-signoff">See you at the studio.</span></div></section>
 </main>
 
 <footer class="band"><div class="wrap"><div class="ft"><div class="footer-intro"><a class="footer-wordmark" href="#hero" aria-label="Hundred home">hundred<span aria-hidden="true">✳</span></a><p>For your first sip, final stretch<br>and everything in between.</p></div><div><h3>Find your feel-good</h3><ul><li><a href="#shop">Shop all</a></li><li><a href="#shop" data-shop="before">Before class</a></li><li><a href="#shop" data-shop="after">After class</a></li><li><a href="#shop" data-shop="bed">Wind down</a></li></ul></div><div><h3>A little more Hundred</h3><ul><li><a href="#story">Our story</a></li><li><a href="#routine">Build a routine</a></li><li><a href="#stack">The Studio Stack</a></li><li><a href="#faq">Questions, answered</a></li></ul></div></div><div class="footer-bottom"><span>Do your hundred.</span><span>© 2026 Hundred. All rights reserved.</span></div><p class="fine">*These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.</p></div></footer>
@@ -177,23 +188,7 @@ body.cart #scrim{opacity:1;pointer-events:auto}body.cart #drawer{transform:none}
 .qty{display:flex;align-items:center;gap:6px;margin-top:6px}
 .qty button{width:32px;height:32px;border:0;background:var(--blush);--r:12px;font-weight:700}
 .empty{color:var(--muted);padding:30px 0}
-.df{padding:20px 24px;border-top:1px solid var(--line);display:grid;gap:12px}
-.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px}
-.ship{font-size:13px;color:var(--muted)}
-.bar{height:6px;background:var(--blush);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--cherry);transition:width .4s}
-#cmsg{font-size:14px;color:var(--muted);min-height:20px}
 </style>
-<div id="scrim"></div>
-<aside id="drawer" class="sq" role="dialog" aria-modal="true" aria-label="Your bag" aria-hidden="true" inert>
- <div class="dh"><h3>Your bag</h3><button type="button" class="x sq" id="close" aria-label="Close cart">×</button></div>
- <div id="items"></div>
- <div class="df">
-  <div class="ship" id="shipTxt"></div><div class="bar"><i id="shipBar"></i></div>
-  <div class="tot"><span>Subtotal</span><span id="sub">$0</span></div>
-  <button type="button" class="btn sq" id="checkout">Checkout</button>
-  <div id="cmsg" aria-live="polite"></div>
- </div>
-</aside>
 
 <script>
 (async()=>{await Shop.catalog();
@@ -372,7 +367,7 @@ const highlights={
 const momentLabel={before:'Before class',after:'After class',bed:'Wind down'};
 function productCard(p){return `<article class="product-card" style="--product-bg:${p.bg}">
  <a href="product.html?id=${p.id}" class="product-media" aria-label="Shop ${p.name}${p.variant?` in ${p.variant}`:''}">${draw(p)}<span class="product-chip">${momentLabel[p.when]||'Daily ritual'}</span></a>
- <div class="product-info"><p class="product-type">${p.fn}</p><a href="product.html?id=${p.id}"><h3>${p.word||p.name}</h3></a><p class="product-desc">${highlights[p.id]||p.tagline}</p><p class="product-flavor"><span class="flavor-dot" aria-hidden="true"></span>${p.flavor||p.variant||p.base}</p><div class="product-row"><span class="product-price">${money(p.price)}</span><button type="button" class="quick-add" ${p.available?"":"disabled"} data-add="${p.id}" aria-label="Add ${p.name} ${p.variant||''} to bag">${p.available?"Add to bag":"Unavailable"} <span aria-hidden="true">+</span></button></div></div></article>`}
+ <div class="product-info"><p class="product-type">${p.fn}</p><a href="product.html?id=${p.id}"><h3>${p.word||p.name}</h3></a><p class="product-desc">${highlights[p.id]||p.tagline}</p><p class="product-flavor"><span class="flavor-dot" aria-hidden="true"></span>${p.flavor||p.variant||p.base}</p><div class="product-row"><span class="product-price">${money(p.price)}</span><button type="button" class="quick-add" ${p.available?"":"disabled"} data-add="${p.id}" aria-label="Join the waitlist for ${p.name} ${p.variant||""}">"Join the Waitlist" <span aria-hidden="true">+</span></button></div></div></article>`}
 const featured=[...new Set([spark,byId['form-vanilla'],byId.hydrate,byId.glow,...P].filter(Boolean))].slice(0,4);
 $('featuredGrid').innerHTML=featured.map(productCard).join('');
 function art(id,ids){$(id).innerHTML=ids.map(key=>byId[key]).filter(Boolean).map(p=>draw(p)).join('')}
@@ -398,19 +393,13 @@ renderGrid();
 $('filters').onclick=event=>{const button=event.target.closest('[data-f]');if(button)setFilter(button.dataset.f)};
 document.addEventListener('click',event=>{const link=event.target.closest('[data-shop]');if(link){setFilter(link.dataset.shop);$('shop-title').setAttribute('tabindex','-1');$('shop-title').focus({preventScroll:true});}});
 const stack=window.HUNDRED.stack.ids.map(id=>byId[id]);if(stack.every(p=>p?.available)){$('stackP').innerHTML=stack.map(p=>draw(p)).join('');$('stackPrice').textContent=money(stack.reduce((n,p)=>n+p.price,0));$('stackOriginal').hidden=true;$('stackSaving').hidden=true;}else $('stack').hidden=true;
-/* ---------- cart ---------- */
-const addShop=Shop.bag(openCart);
-let returnFocus=null;
-function openCart(open){if(open)returnFocus=document.activeElement;document.body.classList.toggle('cart',open);$('drawer').setAttribute('aria-hidden',String(!open));$('drawer').inert=!open;if(open)$('close').focus();else if(returnFocus&&returnFocus.isConnected)returnFocus.focus();}
-document.addEventListener('keydown',event=>{if(event.key!=='Tab'||!document.body.classList.contains('cart'))return;const controls=[...$('drawer').querySelectorAll('button:not([disabled]),a[href]')];const first=controls[0],last=controls.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}});
+/* ---------- waitlist-only experience ---------- */
 document.addEventListener('click',event=>{
  const button=event.target.closest('[data-add]');
- if(button){addShop([byId[button.dataset.add]]);return}
+ if(button){event.preventDefault();location.href='index.html#join';}
 });
-$('addStack').onclick=()=>{addShop(stack)};
-$('cartBtn').onclick=()=>openCart(true);$('openBag').onclick=()=>openCart(true);$('close').onclick=()=>openCart(false);$('scrim').onclick=()=>openCart(false);
-addEventListener('keydown',e=>{if(e.key=='Escape')openCart(false)});
-
+$('addStack').textContent='Join the Waitlist ↗';
+$('addStack').onclick=()=>location.href='index.html#join';
 
 
 }
