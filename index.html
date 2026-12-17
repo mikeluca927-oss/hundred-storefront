@@ -38,7 +38,7 @@ a{color:inherit}
 <link rel="stylesheet" href="storefront.css">
 <script defer src="button-feedback.js"></script>
 <script defer src="/site-header.js"></script>
-</head>
+<link rel="stylesheet" href="/loading.css"></head>
 <body><hundred-header></hundred-header>
 <a class="skip-link" href="#main-content">Skip to content</a>
 
@@ -87,7 +87,7 @@ a{color:inherit}
 }
 </style>
 <section id="hero" aria-label="Featured products">
- <div id="stage"></div>
+ <div class="loading-shape loading-hero" aria-hidden="true"></div><div id="stage"></div>
  <div id="ui">
   <div class="hd">
    
@@ -107,7 +107,7 @@ a{color:inherit}
 <section class="band favorites" id="favorites" aria-labelledby="favorites-title">
  <div class="wrap">
   <div class="section-head"><div><p class="eyebrow">Good things to get into</p><h1 id="favorites-title">Your daily <i>feel-good.</i></h1></div><a href="#shop" class="text-link">Shop everything</a></div>
-  <div class="featured-grid" id="featuredGrid"></div>
+  <div class="featured-grid" id="featuredGrid" aria-busy="true"><div aria-hidden="true"><div class="loading-shape loading-product"></div><div class="loading-shape loading-copy"></div><div class="loading-shape loading-copy short"></div></div><div aria-hidden="true"><div class="loading-shape loading-product"></div><div class="loading-shape loading-copy"></div><div class="loading-shape loading-copy short"></div></div><div aria-hidden="true"><div class="loading-shape loading-product"></div><div class="loading-shape loading-copy"></div><div class="loading-shape loading-copy short"></div></div><div aria-hidden="true"><div class="loading-shape loading-product"></div><div class="loading-shape loading-copy"></div><div class="loading-shape loading-copy short"></div></div></div>
  </div>
 </section>
 
@@ -135,7 +135,7 @@ a{color:inherit}
   <div class="section-head"><div><p class="eyebrow">Make room for the good stuff</p><h2 id="shop-title">Meet your <i>lineup.</i></h2></div><p>Pick your favorites.<br>Make them part of your day.</p></div>
   <div class="filters" id="filters" role="group" aria-label="Filter products by moment"></div>
   <p id="shopCount" class="sr-only" aria-live="polite"></p>
-  <div class="grid" id="grid"></div>
+  <div class="grid" id="grid" aria-busy="true"><div aria-hidden="true"><div class="loading-shape loading-product"></div><div class="loading-shape loading-copy"></div><div class="loading-shape loading-copy short"></div></div><div aria-hidden="true"><div class="loading-shape loading-product"></div><div class="loading-shape loading-copy"></div><div class="loading-shape loading-copy short"></div></div><div aria-hidden="true"><div class="loading-shape loading-product"></div><div class="loading-shape loading-copy"></div><div class="loading-shape loading-copy short"></div></div></div>
  </div>
 </section>
 
@@ -188,7 +188,7 @@ body.cart #scrim{opacity:1;pointer-events:auto}body.cart #drawer{transform:none}
 </style>
 
 <script>
-(async()=>{await Shop.catalog();
+(async()=>{await Shop.catalog();document.querySelector(".loading-hero")?.remove();document.querySelectorAll("#pdp,#grid,#featuredGrid").forEach(region=>{region.setAttribute("aria-busy","false");region.classList.add("loading-reveal")});
 {
 const $=i=>document.getElementById(i);
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
