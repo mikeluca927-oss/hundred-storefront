@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hundred supplements</title>
-<meta name="claude:search" content="Storefront for Hundred, a Pilates-inspired women's supplement brand. A full-screen product slider floods the screen with pastel colour behind each pouch, with floating ingredients and a wipe transition, followed by a shop grid, routine guide, bundle, FAQ and a working cart drawer. Similar to a modern DTC wellness or smoothie brand landing page.">
+<title>Hundred | Your daily feel-good</title>
+<meta name="description" content="Meet Hundred. Pilates-inspired supplements and skincare for your first sip, final stretch and everything in between. Find your daily feel-good.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
 <script src="products.js"></script>
@@ -26,8 +26,10 @@ a{color:inherit}
 .btn.ghost{background:transparent;color:var(--cocoa);box-shadow:inset 0 0 0 1.5px var(--cocoa)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="storefront.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to content</a>
 
 <style>
 #hero{position:relative;height:100svh;min-height:520px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y;background:#EFB3BE;color-scheme:light}
@@ -79,192 +81,85 @@ a{color:inherit}
  <div id="stage"></div>
  <div id="ui">
   <div class="hd">
-   <a href="#" class="logo rise" aria-label="Hundred home"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#fff"/><rect x="34" y="28" width="14" height="64" rx="7" fill="#3A221D"/><rect x="72" y="28" width="14" height="64" rx="7" fill="#3A221D"/><rect x="40" y="57" width="40" height="6" rx="3" fill="#3A221D"/><circle cx="60" cy="40" r="5" fill="#C8202F"/></svg>hundred</a>
+   <a href="#hero" class="logo rise" aria-label="Hundred home"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#fff"/><rect x="34" y="28" width="14" height="64" rx="7" fill="#3A221D"/><rect x="72" y="28" width="14" height="64" rx="7" fill="#3A221D"/><rect x="40" y="57" width="40" height="6" rx="3" fill="#3A221D"/><circle cx="60" cy="40" r="5" fill="#C8202F"/></svg>hundred</a>
    <div class="tabs rise" id="tabs"><span class="ul" id="ul"></span></div>
    <div class="acct rise"><button type="button" id="cartBtn">Cart<span id="cc">0</span></button><span class="sep">|</span><a href="#shop">Shop all</a></div>
   </div>
   <button type="button" class="shop rise" id="shopNow">SHOP NOW<small id="shopSub"></small></button>
   <button type="button" class="arr rise" id="prev" aria-label="Previous product"><svg viewBox="0 0 28 28"><path d="M24 14H4M12 6l-8 8 8 8"/></svg></button>
+  <button type="button" class="pause-hero rise" id="pauseHero" aria-label="Pause slideshow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg><span>Pause</span></button>
   <button type="button" class="arr rise" id="next" aria-label="Next product"><svg viewBox="0 0 28 28"><path d="M4 14h20M16 6l8 8-8 8"/></svg></button>
  </div>
 </section>
 
-<style>
-.marq{background:var(--cocoa);color:var(--milk);overflow:hidden;white-space:nowrap;font-weight:600;font-size:15px;padding:14px 0}
-.marq div{display:inline-block;animation:mq 38s linear infinite;padding-left:100%}
-.marq span{margin:0 28px}
-.marq b{color:var(--ballet);font-family:var(--serif);font-weight:400;font-size:20px}
-@keyframes mq{to{transform:translateX(-100%)}}
-</style>
-<div class="marq" aria-hidden="true"><div><span>Made in the USA in cGMP facilities</span><b>·</b><span>Free shipping over $75</span><b>·</b><span>Built around your class schedule</span><b>·</b><span>Subscribe and save 15%</span><b>·</b><span>Ships in 2 to 3 business days</span><b>·</b><span>Made in the USA in cGMP facilities</span><b>·</b><span>Free shipping over $75</span></div></div>
+<div class="marq" aria-hidden="true"><div><span>Meet your daily feel-good</span><b>✳</b><span>From first sip to final stretch</span><b>✳</b><span>A little more you, every day</span><b>✳</b><span>Do your hundred</span><b>✳</b><span>Meet your daily feel-good</span><b>✳</b><span>From first sip to final stretch</span><b>✳</b><span>A little more you, every day</span><b>✳</b><span>Do your hundred</span><b>✳</b></div></div>
 
-<style>
-#routine{background:var(--milk)}
-.rhead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:48px}
-.rhead h2{font-size:clamp(40px,5.6vw,72px)}
-.rhead p{font-size:18px;color:var(--muted);max-width:46ch;margin:0}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.step{background:var(--blush);padding:28px;--r:32px;display:grid;grid-template-rows:auto 1fr auto;gap:14px}
-.step .when{font-family:var(--serif);font-size:34px;line-height:1}
-.step .when i{color:var(--cherry)}
-.step p{margin:0;color:var(--muted)}
-.minis{display:flex;gap:10px;flex-wrap:wrap}
-.mini{display:flex;align-items:center;gap:10px;background:var(--milk);padding:8px 14px 8px 8px;--r:20px;font-weight:600;font-size:14px;border:0;min-height:48px}
-.mini svg{width:30px;height:40px}
-.mini img{width:30px;height:40px;object-fit:contain}
-@media(max-width:860px){.rhead,.steps{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="routine">
+<nav class="shop-nav" aria-label="Main navigation"><a class="nav-wordmark" href="#hero" aria-label="Hundred home">hundred</a><div class="nav-links"><a href="#shop">Shop all</a><a href="#story">Our story</a><a href="#routine">Your routine</a></div><button type="button" id="openBag" aria-label="Open your bag">Bag <span id="bagCount">0</span></button></nav>
+<main id="main-content" tabindex="-1">
+<section class="band favorites" id="favorites" aria-labelledby="favorites-title">
  <div class="wrap">
-  <div class="rhead"><h2>A routine that fits around <i>class</i>.</h2><p>Your products, three moments. Pick what you need before you clip in, after you roll up your mat, and before the lights go out.</p></div>
-  <div class="steps" id="steps"></div>
+  <div class="section-head"><div><p class="eyebrow">Good things to get into</p><h1 id="favorites-title">Your daily <i>feel-good.</i></h1></div><a href="#shop" class="text-link">Shop everything <span aria-hidden="true">↗</span></a></div>
+  <div class="featured-grid" id="featuredGrid"></div>
  </div>
 </section>
 
-<style>
-#shop{background:var(--ballet);color:#3A221D;color-scheme:light}
-#shop h2{font-size:clamp(40px,5.6vw,72px)}
-.shopbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:36px}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filters button{min-height:44px;padding:0 18px;border:0;background:rgba(255,249,246,.55);font-weight:600;font-size:15px;--r:22px;color:#3A221D}
-.filters button[aria-pressed=true]{background:#3A221D;color:#FFF9F6}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
-.card{background:#FFF9F6;--r:32px;padding:18px;display:flex;flex-direction:column;gap:12px}
-.card .img{--r:24px;aspect-ratio:1/1;display:grid;place-items:center;padding:18px 0 8px;position:relative;isolation:isolate}
-.card .img svg{height:100%;width:auto;filter:drop-shadow(6px 14px 14px rgba(70,30,40,.18))}
-.card .img img{height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(6px 14px 14px rgba(70,30,40,.18))}
-.card .img::after,.bt::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 26% 20%,rgba(255,255,255,.65),transparent 60%);mix-blend-mode:soft-light;pointer-events:none}
-.card a{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:12px}
-.card h3{font-size:30px}
-.card .fn{font-size:14px;color:#7A5A53;margin:-8px 0 0}
-.card .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto}
-.card .price{font-weight:700;font-size:18px}
-.card .add{min-height:44px;padding:0 18px;border:0;background:#3A221D;color:#FFF9F6;font-weight:700;font-size:14px;--r:22px;transition:background .2s}
-.card .add.done{background:#C8202F}
-@keyframes popfx{0%{transform:scale(1)}35%{transform:scale(.90)}65%{transform:scale(1.08)}100%{transform:scale(1)}}
-.add.done,.btn.done,.mini.done{animation:popfx .4s cubic-bezier(.34,1.56,.64,1)}
-.note{font-size:13px;color:#7A5A53;margin-top:18px}
-</style>
-<section class="band" id="shop">
+<section class="band moments" id="moments" aria-labelledby="moments-title">
  <div class="wrap">
-  <div class="shopbar"><h2>Shop the line</h2><div class="filters" id="filters" role="group" aria-label="Filter by moment"></div></div>
+  <div class="section-head center"><p class="eyebrow">A routine, on your terms</p><h2 id="moments-title">What’s your <i>moment?</i></h2><p>Early class. Long day. Slow evening.<br>Find a little something for yours.</p></div>
+  <div class="moment-grid">
+   <a class="moment-card morning" href="#shop" data-shop="before"><div class="moment-top"><span>01 / Before class</span><span class="round-arrow" aria-hidden="true">↗</span></div><h3>Ready, set,<br><i>you.</i></h3><div class="moment-art" id="momentBefore" aria-hidden="true"></div><span class="moment-caption">Your morning lineup</span></a>
+   <a class="moment-card movement" href="#shop" data-shop="after"><div class="moment-top"><span>02 / After class</span><span class="round-arrow" aria-hidden="true">↗</span></div><h3>Shake up<br>your <i>routine.</i></h3><div class="moment-art" id="momentAfter" aria-hidden="true"></div><span class="moment-caption">Meet your post-class picks</span></a>
+   <a class="moment-card evening" href="#shop" data-shop="bed"><div class="moment-top"><span>03 / Wind down</span><span class="round-arrow" aria-hidden="true">↗</span></div><h3>Less rush.<br>More <i>ritual.</i></h3><div class="moment-art" id="momentBed" aria-hidden="true"></div><span class="moment-caption">Make time for the slow part</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="story" id="story" aria-labelledby="story-title">
+ <div class="story-art" aria-hidden="true">
+  <span class="story-orbit orbit-one"></span><span class="story-orbit orbit-two"></span><span class="story-art-word">a little<br><i>every day.</i></span>
+  <div class="story-products" id="storyProducts"></div><span class="studio-stamp">PILATES INSPIRED<br>EVERYDAY RITUALS</span>
+ </div>
+ <div class="story-copy"><p class="eyebrow">Hello, we’re Hundred</p><h2 id="story-title">For the way<br>you <i>show up.</i></h2><p>A class you look forward to. A shake you actually enjoy. Five minutes that are just for you.</p><p>Hundred brings that same feeling to your daily essentials. Supplements and skincare inspired by Pilates, made to fit into the life around it.</p><a href="#routine" class="btn sq">Find your routine <span aria-hidden="true">↗</span></a><span class="story-signoff">Small rituals. All you.</span></div>
+</section>
+
+<section class="band" id="shop" aria-labelledby="shop-title">
+ <div class="wrap">
+  <div class="section-head"><div><p class="eyebrow">Make room for the good stuff</p><h2 id="shop-title">Meet your <i>lineup.</i></h2></div><p>Pick your favorites.<br>Make them part of your day.</p></div>
+  <div class="filters" id="filters" role="group" aria-label="Filter products by moment"></div>
+  <p id="shopCount" class="sr-only" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
-  <p class="note">Prices are suggested retail for launch planning.</p>
  </div>
 </section>
 
-<style>
-#stack{background:var(--butter);color:#3A221D;color-scheme:light}
-.stk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-.stk h2{font-size:clamp(44px,6vw,84px)}
-.stk p{font-size:18px;max-width:44ch}
-.pouches{display:flex;justify-content:center;align-items:flex-end;height:clamp(260px,34vw,440px)}
-.pouches svg{height:88%;width:auto;margin:0 -4%;filter:drop-shadow(0 18px 18px rgba(70,50,10,.2))}
-.pouches svg:nth-child(2){height:100%;position:relative;z-index:1}
-.pouches img{height:88%;width:auto;margin:0 -2%;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(70,50,10,.2))}
-.pouches img:nth-child(2){height:100%;position:relative;z-index:1}
-.save{display:flex;align-items:baseline;gap:14px;margin:22px 0}
-.save b{font-family:var(--serif);font-weight:400;font-size:56px;line-height:1}
-.save s{color:#7A5A53;font-size:20px}
-.save span{background:#C8202F;color:#FFF9F6;font-weight:700;font-size:14px;padding:4px 12px;--r:14px}
-@media(max-width:860px){.stk{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="stack">
- <div class="wrap stk">
-  <div class="pouches" id="stackP"></div>
-  <div>
-   <h2>The Studio Stack</h2>
-   <p>AM mushroom coffee, FORM protein and UNWIND gummies. One for the way in, one for after class, one for the way down at night. The three most people build their routine on.</p>
-   <div class="save"><b>$110</b><s>$129</s><span class="sq">Save $19</span></div>
-   <button type="button" class="btn sq" id="addStack">Add the stack</button>
-  </div>
+<section class="band" id="stack" aria-labelledby="stack-title">
+ <div class="wrap stack-layout">
+  <div class="stack-art"><span class="stack-ring" aria-hidden="true"></span><span class="stack-word" aria-hidden="true">better<br><i>together.</i></span><div class="pouches" id="stackP"></div><span class="stack-seal">YOUR DAY,<br>ALL WRAPPED UP</span></div>
+  <div class="stack-copy"><p class="eyebrow">Three little rituals. One lovely routine.</p><h2 id="stack-title">The Studio <i>Stack.</i></h2><p>Start with AM coffee. Shake up FORM after class. Keep UNWIND for your evening routine.</p><p>Your morning, mat time and me-time, together in one set.</p><div class="save"><b id="stackPrice">$110</b><s id="stackOriginal">$129</s><span id="stackSaving">Save $19</span></div><button type="button" class="btn sq" id="addStack">Add the Studio Stack <span aria-hidden="true">↗</span></button><p class="stack-note">AM + FORM Vanilla + UNWIND</p></div>
  </div>
 </section>
 
-<style>
-#why{background:var(--milk)}
-.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:40px}
-.why div{border-top:1.5px solid var(--cocoa);padding-top:18px}
-.why h3{font-size:30px;margin-bottom:8px}
-.why p{margin:0;color:var(--muted)}
-#why h2{font-size:clamp(40px,5.6vw,72px);max-width:16ch}
-@media(max-width:900px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.why{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="why">
- <div class="wrap">
-  <h2>Edited, not endless.</h2>
-  <div class="why">
-   <div><h3>Made in the USA</h3><p>Produced in cGMP facilities and shipped straight from the lab to your door.</p></div>
-   <div><h3>Named for the work</h3><p>Every product takes the name of a Pilates exercise, so you always know where it fits in your day.</p></div>
-   <div><h3>No shrink talk</h3><p>We talk about strength, recovery, energy and glow. Never about getting smaller.</p></div>
-   <div><h3>Subscribe and save</h3><p>15% off every refill, skip or cancel anytime from your account.</p></div>
-  </div>
- </div>
+<section class="band" id="routine" aria-labelledby="routine-title">
+ <div class="wrap"><div class="section-head center"><p class="eyebrow">No perfect routine required</p><h2 id="routine-title">A little ritual.<br>A whole lot of <i>you.</i></h2><p>Start with one thing you look forward to.<br>Let the rest find its rhythm.</p></div><div class="steps" id="steps"></div></div>
 </section>
 
-<style>
-#faq{background:var(--blush)}
-.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
-.faq h2{font-size:clamp(40px,5.6vw,72px)}
-details{border-bottom:1.5px solid var(--line);padding:6px 0}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;font-weight:600;font-size:18px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:var(--serif);font-size:30px;line-height:1;color:var(--cherry)}
-details[open] summary::after{content:"–"}
-details p{margin:0 0 18px;color:var(--muted);max-width:60ch}
-@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="faq">
- <div class="wrap faq">
-  <h2>Questions, answered.</h2>
-  <div>
-   <details open><summary>Where do I start?</summary><p>Most people start with FORM protein and HYDRATE electrolytes. Add GLOW collagen once it's part of your daily routine, not just class days.</p></details>
-   <details><summary>Is mushroom coffee actually different?</summary><p>AM is 90% Arabica with lion's mane and chaga folded in. It brews and tastes like regular coffee, just with a quiet assist for focus on busy mornings.</p></details>
-   <details><summary>Can I take these together?</summary><p>Yes, the line is designed to stack. If you're pregnant, nursing or taking medication, check with your doctor first.</p></details>
-   <details><summary>How does the subscription work?</summary><p>Choose 30, 45 or 60 days. You get 15% off every order and can skip, swap or cancel anytime.</p></details>
-   <details><summary>How fast does it ship?</summary><p>Orders ship in 2 to 3 business days. Shipping is free on orders over $75.</p></details>
-  </div>
- </div>
+<section class="band" id="why" aria-labelledby="why-title">
+ <div class="wrap why-layout"><div><p class="eyebrow">The Hundred way</p><h2 id="why-title">Feel good<br>in your <i>own way.</i></h2></div><div class="why-points"><div><span class="why-icon" aria-hidden="true">✳</span><h3>Inspired by the studio</h3><p>Named for the hundred, a Pilates classic. Built around the little things you come back to.</p></div><div><span class="why-icon" aria-hidden="true">♡</span><h3>Made for your everyday</h3><p>Scoops, sips and small rituals that fit between the things already on your calendar.</p></div><div><span class="why-icon" aria-hidden="true">↗</span><h3>More feeling like you</h3><p>We’re here for movement, good routines and taking care of yourself at your own pace.</p></div></div></div>
 </section>
 
-<style>
-#join{background:#EFB3BE;color:#3A221D;color-scheme:light;text-align:center}
-#join h2{font-size:clamp(44px,7vw,96px)}
-#join p{font-size:18px;margin:14px auto 28px;max-width:44ch}
-.jf{display:flex;gap:10px;max-width:520px;margin:0 auto;flex-wrap:wrap;justify-content:center}
-.jf input{flex:1 1 240px;min-height:52px;border:0;padding:0 22px;font:16px var(--sans);background:#FFF9F6;color:#3A221D;--r:26px}
-.jf .btn{background:#3A221D;color:#FFF9F6;min-height:52px}
-#jmsg{min-height:24px;margin-top:14px;font-weight:600}
-</style>
-<section class="band" id="join">
- <h2>Do your hundred.</h2>
- <p>Get 15% off your first order, plus new drops and the occasional class playlist.</p>
- <form class="jf" id="jf"><input class="sq" type="email" id="email" required placeholder="Email address" aria-label="Email address"><button class="btn sq" type="submit">Join the list</button></form>
- <p id="jmsg" aria-live="polite"></p>
+<section class="band" id="faq" aria-labelledby="faq-title">
+ <div class="wrap faq"><div><p class="eyebrow">A little clarity</p><h2 id="faq-title">Good <i>questions.</i><br>Simple answers.</h2><p>Get to know your next daily ritual.</p><a href="#shop" class="text-link">Explore the lineup <span aria-hidden="true">↗</span></a></div><div class="faq-list">
+  <details open><summary>Where should I start?</summary><p>Start with the part of your day you want to make a little more intentional. Explore SPARK and HYDRATE for your studio bag, FORM for a post-class shake, or RITUAL and SKIN for your evening skincare. Read each product’s directions and warnings before use.</p></details>
+  <details><summary>What’s the difference between SPARK and HYDRATE?</summary><p>SPARK is a caffeinated energy powder. HYDRATE is an electrolyte powder. Check the individual product pages for ingredients, serving directions and warnings, then choose what fits your routine.</p></details>
+  <details><summary>Does every product contain caffeine?</summary><p>No. SPARK and AM coffee contain caffeine. Products have different formulas, so always read the ingredients and warnings on the product page and packaging.</p></details>
+  <details><summary>Do I need a whole routine?</summary><p>One product is a perfectly good place to start. The before-class, after-class and wind-down sections are ways to browse, not a recommendation to take every product together. Ask your healthcare professional about combining supplements.</p></details>
+  <details><summary>How do I use my products?</summary><p>Follow the directions on your product’s packaging. You’ll also find suggested use, ingredients and warnings on each product page. If you take medication, have a health condition, or are pregnant or nursing, check with your healthcare professional before using supplements.</p></details>
+ </div></div>
 </section>
 
-<style>
-footer{background:#3A221D;color:#FFF9F6;color-scheme:dark}
-.ft{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
-.ft .big{font-family:var(--serif);font-size:clamp(64px,11vw,160px);line-height:.9}
-.ft h4{margin:0 0 12px;font-size:15px;color:#F2C4CB}
-.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.ft a{text-decoration:none;opacity:.9}
-.fine{margin-top:56px;padding-top:20px;border-top:1px solid rgba(255,249,246,.2);font-size:13px;opacity:.75;display:grid;gap:8px}
-@media(max-width:760px){.ft{grid-template-columns:repeat(2,minmax(0,1fr))}.ft>div:first-child{grid-column:1/-1}}
-</style>
-<footer class="band">
- <div class="wrap">
-  <div class="ft">
-   <div><div class="big">hundred</div></div>
-   <div><h4>Shop</h4><ul><li><a href="#shop">All products</a></li><li><a href="#stack">The Studio Stack</a></li><li><a href="#routine">Build a routine</a></li></ul></div>
-   <div><h4>Help</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="#faq">Shipping</a></li><li><a href="#faq">Subscriptions</a></li></ul></div>
-   <div><h4>Follow</h4><ul><li><a href="#join">Instagram</a></li><li><a href="#join">TikTok</a></li><li><a href="#join">Newsletter</a></li></ul></div>
-  </div>
-  <div class="fine"><span>*These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.</span><span>© 2026 Hundred. All rights reserved.</span></div>
- </div>
-</footer>
+<section class="band join" id="join" aria-labelledby="join-title"><div class="wrap join-inner"><span class="join-flower" aria-hidden="true">✳</span><p class="eyebrow">A little more Hundred</p><h2 id="join-title">Good things<br>are <i>in the works.</i></h2><p>New flavors. Fresh rituals. More reasons<br>to look forward to your everyday.</p><a href="#shop" class="btn sq">Find your Hundred <span aria-hidden="true">↗</span></a><span class="join-signoff">See you at the studio.</span></div></section>
+</main>
+
+<footer class="band"><div class="wrap"><div class="ft"><div class="footer-intro"><a class="footer-wordmark" href="#hero" aria-label="Hundred home">hundred<span aria-hidden="true">✳</span></a><p>For your first sip, final stretch<br>and everything in between.</p></div><div><h3>Find your feel-good</h3><ul><li><a href="#shop">Shop all</a></li><li><a href="#shop" data-shop="before">Before class</a></li><li><a href="#shop" data-shop="after">After class</a></li><li><a href="#shop" data-shop="bed">Wind down</a></li></ul></div><div><h3>A little more Hundred</h3><ul><li><a href="#story">Our story</a></li><li><a href="#routine">Build a routine</a></li><li><a href="#stack">The Studio Stack</a></li><li><a href="#faq">Questions, answered</a></li></ul></div></div><div class="footer-bottom"><span>Do your hundred.</span><span>© 2026 Hundred. All rights reserved.</span></div><p class="fine">*These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.</p></div></footer>
 
 <style>
 #scrim{position:fixed;inset:0;background:rgba(30,15,12,.4);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
@@ -289,8 +184,8 @@ body.cart #scrim{opacity:1;pointer-events:auto}body.cart #drawer{transform:none}
 #cmsg{font-size:14px;color:var(--muted);min-height:20px}
 </style>
 <div id="scrim"></div>
-<aside id="drawer" class="sq" aria-label="Cart" aria-hidden="true">
- <div class="dh"><h3>Your cart</h3><button type="button" class="x sq" id="close" aria-label="Close cart">×</button></div>
+<aside id="drawer" class="sq" role="dialog" aria-modal="true" aria-label="Your bag" aria-hidden="true" inert>
+ <div class="dh"><h3>Your bag</h3><button type="button" class="x sq" id="close" aria-label="Close cart">×</button></div>
  <div id="items"></div>
  <div class="df">
   <div class="ship" id="shipTxt"></div><div class="bar"><i id="shipBar"></i></div>
@@ -305,13 +200,9 @@ body.cart #scrim{opacity:1;pointer-events:auto}body.cart #drawer{transform:none}
 const $=i=>document.getElementById(i);
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 
-/* squircle path: continuous-curvature corners, Apple style */
+/* Shape helper for the original fallback product drawings. */
 function sqPath(w,h,r){r=Math.min(r,w/2/1.6,h/2/1.6);const L=r*1.6,a=L*.18;
  return `M${L},0H${w-L}C${w-a},0 ${w},${a} ${w},${L}V${h-L}C${w},${h-a} ${w-a},${h} ${w-L},${h}H${L}C${a},${h} 0,${h-a} 0,${h-L}V${L}C0,${a} ${a},0 ${L},0Z`}
-const SQ=CSS.supports('corner-shape','squircle');
-if(!SQ){const ro=new ResizeObserver(es=>{for(const e of es){const el=e.target,w=el.offsetWidth,h=el.offsetHeight,r=parseFloat(getComputedStyle(el).getPropertyValue('--r'))||28;el.style.clipPath=`path('${sqPath(w,h,r)}')`;el.style.borderRadius='0'}});
- const watch=()=>document.querySelectorAll('.sq:not([data-sq])').forEach(el=>{el.dataset.sq=1;ro.observe(el)});
- new MutationObserver(watch).observe(document.body,{childList:true,subtree:true});watch();}
 
 /* ---------- drawings ---------- */
 let gid=0;
@@ -340,7 +231,7 @@ function jar(p){const id='g'+(gid++),ink=p.ink||'#3A221D';
  <text x="74" y="300" font-family="Instrument Serif,Georgia,serif" font-size="${Math.min(50,Math.round(150/(p.name.length*.46)))}" fill="#3A221D">${p.name}</text>
  <text x="76" y="326" font-family="Manrope,system-ui,sans-serif" font-size="12.5" font-weight="700" fill="#3A221D">${p.fn}</text>
  <text x="76" y="346" font-family="Manrope,system-ui,sans-serif" font-size="10.5" fill="#3A221D" opacity=".75">${p.size}</text></svg>`}
-const draw=p=>p.img?`<img src="${p.img}" alt="${p.name}" loading="lazy">`:(p.jar?jar(p):pouch(p));
+const draw=(p,eager=false)=>p.img?`<img src="${p.img}" alt="${p.name}${p.variant?` in ${p.variant}`:''}" loading="${eager?'eager':'lazy'}" decoding="async">`:(p.jar?jar(p):pouch(p));
 
 /* ingredient pieces, 100x100 */
 function piece(k){const id='p'+(gid++);
@@ -386,7 +277,7 @@ HERO.forEach((p,i)=>{
  s.innerHTML=`<div class="frame">
  <div class="ly" data-l="word"><div class="word">${p.word}</div></div>
  <div class="ly" data-l="shd">${SHD.map(([cx,cy,w,h])=>`<div class="shd" style="left:${px(cx-w/2)};top:${px(cy-h/2)};width:${px(w)};height:${px(h)}"></div>`).join('')}</div>
- <div class="ly" data-l="bot"><div class="bt" data-bw="${bw}" style="left:${px(bx)};top:${px(by)};width:${px(bw)};height:${px(bw)};filter:drop-shadow(calc(12*var(--u)) calc(20*var(--u)) calc(24*var(--u)) rgba(70,30,40,.2))">${draw(p)}</div></div>
+ <div class="ly" data-l="bot"><div class="bt" data-bw="${bw}" style="left:${px(bx)};top:${px(by)};width:${px(bw)};height:${px(bw)};filter:drop-shadow(calc(12*var(--u)) calc(20*var(--u)) calc(24*var(--u)) rgba(70,30,40,.2))">${draw(p,true)}</div></div>
  <div class="ly" data-l="fruit">${POS.filter(q=>q[3]=='fruit').map((q,j)=>pc(KIT[p.id][j],q,ROT[j])).join('')}</div>
  <div class="ly corner" data-l="corner">${POS.filter(q=>q[3]=='corner').map((q,j)=>pc(KIT[p.id][5+j],q,ROT[5+j])).join('')}</div></div>`;
  stage.appendChild(s);
@@ -416,40 +307,56 @@ function layout(){
 }
 function moveUL(i,inst){const t=tabs[i],u=$('ul');if(inst){u.style.transition='none'}u.style.width=t.offsetWidth+'px';u.style.transform=`translateX(${t.offsetLeft}px)`;if(inst){u.offsetWidth;u.style.transition=''}
  tabs.forEach((b,j)=>b.setAttribute('aria-current',j==i?'true':'false'));
- const p=HERO[i];$('shopSub').textContent=`${p.name} · ${p.fn} · $${p.price}`;hero.style.background=p.bg}
+ const p=HERO[i];$('shopSub').textContent=`${p.variant} · ${window.HUNDRED.money(p.price)}`;hero.style.background=p.bg}
 
 /* ---------- transition ---------- */
-const CT=[0,.031,.134,.206,.278,.34,.412,.485,.546,.583,.62,.69,.79,.85,.93,1],CC=[0,.006,.012,.023,.047,.07,.105,.158,.246,.55,.825,.9,.94,.956,.975,1];
-function cover(t){if(t<=0)return 0;if(t>=1)return 1;let i=0;while(CT[i+1]<t)i++;const k=(t-CT[i])/(CT[i+1]-CT[i]),s=3*k*k-2*k*k*k;return CC[i]+(CC[i+1]-CC[i])*s}
 const L=s=>[...s.querySelectorAll('.ly')];
-function setX(s,f){L(s).forEach(l=>l.style.transform=`translateX(${f(FAC[l.dataset.l])}px)`)}
-function roll(s,px,U){const bt=s.querySelector('.bt'),r=(+bt.dataset.bw)/2*U;bt.style.transform=`rotate(${px/r*180/Math.PI}deg)`}
+let paused=false,hovering=false;
 function go(to,dir){
- if(busy||to===cur)return;const A=slides[cur],B=slides[to];moveUL(to);
- if(RM.matches){A.classList.remove('on');B.classList.add('on');cur=to;return}
- busy=true;B.style.visibility='visible';B.style.zIndex=1;A.style.zIndex=2;
- const U=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--u')),FW=1440*U,t0=performance.now();
- setX(B,f=>dir*f*FW);roll(B,dir*FAC.bot*FW,U);
- (function fr(now){const t=(now-t0)/970,c=cover(t);
-  A.style.clipPath=dir>0?`inset(0 ${c*100}% 0 0)`:`inset(0 0 0 ${c*100}%)`;
-  const dispA=-dir*c*.14*FW;setX(A,()=>dispA);roll(A,dispA*FAC.bot,U);
-  let k=Math.min(1,Math.max(0,(t-.5)/.42));k=1-(1-k)*(1-k);
-  const dispB=dir*(1-k)*FAC.bot*FW;setX(B,f=>dir*(1-k)*f*FW);roll(B,dispB,U);
-  if(t<1||k<1)return requestAnimationFrame(fr);
-  [A,B].forEach(s=>{s.style.clipPath='';s.style.zIndex='';s.style.visibility='';L(s).forEach(l=>l.style.transform='');s.querySelector('.bt').style.transform=''});
-  A.classList.remove('on');B.classList.add('on');cur=to;busy=false;
- })(t0);
+ if(busy||to===cur)return;
+ const A=slides[cur],B=slides[to];
+ if(RM.matches){A.classList.remove('on');B.classList.add('on');cur=to;moveUL(cur);return}
+ busy=true;B.style.visibility='visible';B.style.zIndex=3;
+ const start=performance.now(),duration=850;
+ B.style.transform=`translateX(${dir*100}%)`;
+ const turn=(slide,degrees)=>{slide.querySelector('.bt').style.transform=`perspective(1100px) rotateY(${degrees}deg)`};
+ (function frame(now){
+  const progress=Math.min(1,(now-start)/duration);
+  const ease=progress<.5?4*progress**3:1-((-2*progress+2)**3)/2;
+  A.style.transform=`translateX(${-dir*ease*100}%)`;
+  B.style.transform=`translateX(${dir*(1-ease)*100}%)`;
+  turn(A,-dir*ease*18);turn(B,dir*(1-ease)*18);
+  if(progress<1){requestAnimationFrame(frame);return}
+  A.classList.remove('on');B.classList.add('on');cur=to;
+  [A,B].forEach(slide=>{slide.style.transform='';slide.style.visibility='';slide.style.zIndex='';slide.querySelector('.bt').style.transform=''});
+  busy=false;moveUL(cur);
+ })(start);
 }
 const N=slides.length,touch=()=>last=Date.now();
 $('next').onclick=()=>{touch();go((cur+1)%N,1)};
 $('prev').onclick=()=>{touch();go((cur-1+N)%N,-1)};
-tabs.forEach((b,i)=>b.onclick=()=>{touch();go(i,i>cur?1:-1)});
-addEventListener('keydown',e=>{if(hero.getBoundingClientRect().bottom<80)return;if(e.key=='ArrowRight'){touch();go((cur+1)%N,1)}if(e.key=='ArrowLeft'){touch();go((cur-1+N)%N,-1)}});
+tabs.forEach((button,i)=>button.onclick=()=>{touch();go(i,i>cur?1:-1)});
+addEventListener('keydown',event=>{
+ if(document.body.classList.contains('cart')||hero.getBoundingClientRect().bottom<80||event.target.matches('input,textarea,select'))return;
+ if(event.key==='ArrowRight'){event.preventDefault();touch();go((cur+1)%N,1)}
+ if(event.key==='ArrowLeft'){event.preventDefault();touch();go((cur-1+N)%N,-1)}
+});
 let sx=0,sy=0,down=false;
-hero.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;down=true;sx=e.clientX;sy=e.clientY});
-addEventListener('pointerup',e=>{if(!down)return;down=false;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){touch();dx<0?go((cur+1)%N,1):go((cur-1+N)%N,-1)}});
-setInterval(()=>{if(document.visibilityState=='visible'&&Date.now()-last>6000&&hero.getBoundingClientRect().bottom>0)go((cur+1)%N,1)},2600);
-$('shopNow').onclick=()=>{touch();add(HERO[cur].id)};
+hero.addEventListener('pointerdown',event=>{if(event.target.closest('button,a'))return;down=true;sx=event.clientX;sy=event.clientY});
+addEventListener('pointerup',event=>{if(!down)return;down=false;const dx=event.clientX-sx,dy=event.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){touch();go((cur+(dx<0?1:N-1))%N,dx<0?1:-1)}});
+hero.addEventListener('pointercancel',()=>{down=false});
+hero.addEventListener('mouseenter',()=>{hovering=true});
+hero.addEventListener('mouseleave',()=>{hovering=false;touch()});
+hero.addEventListener('focusin',touch);
+$('pauseHero').onclick=()=>{
+ paused=!paused;touch();
+ $('pauseHero').setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');
+ $('pauseHero').innerHTML=paused?'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg><span>Play</span>':'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg><span>Pause</span>';
+};
+setInterval(()=>{
+ if(!RM.matches&&!paused&&!hovering&&!hero.contains(document.activeElement)&&document.visibilityState==='visible'&&Date.now()-last>7000&&hero.getBoundingClientRect().bottom>0)go((cur+1)%N,1);
+},1000);
+$('shopNow').onclick=()=>{touch();location.href=`product.html?id=${HERO[cur].id}`};
 const resize=new ResizeObserver(layout);resize.observe(hero);
 
 slides[0].classList.add('on');layout();
@@ -462,43 +369,82 @@ document.fonts.ready.then(()=>{layout();
 });
 setTimeout(()=>document.querySelectorAll('.rise').forEach(r=>r.classList.add('in')),3000);
 
+/* ---------- product discovery ---------- */
+const money=window.HUNDRED.money;
+const highlights={
+ 'form-vanilla':'Your post-class vanilla moment.',
+ 'form-chocolate':'A little chocolate after class.',
+ hydrate:'A peach mango pick for your water bottle.',
+ glow:'One scoop. Whatever you’re sipping.',
+ daily:'Your daily mushroom gummy ritual.',
+ am:'Your morning coffee, with a little extra.',
+ 'spark-strawberry':'A strawberry shortcake kind of start.',
+ 'spark-fruit-punch':'A bright little pre-class ritual.',
+ skin:'A little care after you cleanse.',
+ ritual:'Your five-minute face massage moment.',
+ unwind:'A blackberry gummy for your wind-down.'
+};
+const momentLabel={before:'Before class',after:'After class',bed:'Wind down'};
+function productCard(p){return `<article class="product-card" style="--product-bg:${p.bg}">
+ <a href="product.html?id=${p.id}" class="product-media" aria-label="Shop ${p.name}${p.variant?` in ${p.variant}`:''}">${draw(p)}<span class="product-chip">${momentLabel[p.when]||'Daily ritual'}</span></a>
+ <div class="product-info"><p class="product-type">${p.fn}</p><a href="product.html?id=${p.id}"><h3>${p.word||p.name}</h3></a><p class="product-desc">${highlights[p.id]||p.tagline}</p><p class="product-flavor"><span class="flavor-dot" aria-hidden="true"></span>${p.flavor||p.variant||p.base}</p><div class="product-row"><span class="product-price">${money(p.price)}</span><button type="button" class="quick-add" data-add="${p.id}" aria-label="Add ${p.name} ${p.variant||''} to bag">Add to bag <span aria-hidden="true">+</span></button></div></div></article>`}
+const featured=[spark,byId['form-vanilla'],byId.hydrate,byId.glow].filter(Boolean);
+$('featuredGrid').innerHTML=featured.map(productCard).join('');
+function art(id,ids){$(id).innerHTML=ids.map(key=>byId[key]).filter(Boolean).map(p=>draw(p)).join('')}
+art('momentBefore',[spark?spark.id:'am','hydrate']);
+art('momentAfter',['form-vanilla','glow']);
+art('momentBed',['unwind','ritual']);
+art('storyProducts',['form-vanilla',spark?spark.id:'hydrate']);
+
 /* ---------- routine ---------- */
-const W=[['before','Before <i>class</i>',spark?'Your pre-class spark, electrolytes and your daily mushroom gummy, so you walk in ready.':'Coffee, electrolytes and your daily mushroom gummy, so you walk in ready.'],['after','After <i>class</i>','Protein and collagen while your muscles are still talking to you.'],['bed','Before <i>bed</i>','Skincare and a calming gummy for the stretch between your last class and sleep.']];
-$('steps').innerHTML=W.map(([k,t,d])=>`<div class="step sq"><div class="when">${t}</div><p>${d}</p><div class="minis">${P.filter(p=>p.when==k&&(!spark||p.id!=='am')&&(!(p.group==='spark')||p.id===spark.id)).map(p=>`<button type="button" class="mini sq" data-add="${p.id}" aria-label="Add ${p.name} to cart">${draw(p)}${p.name}</button>`).join('')}</div></div>`).join('');
+const W=[
+ ['before','Your first <i>sip.</i>','Put the kettle on, fill your water bottle, or find your pre-class flavor. Make the morning yours.',[spark?spark.id:'am','hydrate']],
+ ['after','Your final <i>stretch.</i>','Roll up your mat. Mix your favorite shake. Take a little time before the next thing.',['form-vanilla','glow']],
+ ['bed','Your little <i>ritual.</i>','Wash the day away. Reach for your skincare. Give yourself a slower kind of evening.',['skin','ritual','unwind']]
+];
+$('steps').innerHTML=W.map(([key,title,copy,ids],i)=>`<div class="step"><span class="step-number">0${i+1}</span><h3 class="when">${title}</h3><p>${copy}</p><div class="routine-picks">${ids.map(id=>byId[id]).filter(Boolean).map(p=>`<a href="product.html?id=${p.id}">${p.word}</a>`).join('')}</div></div>`).join('');
 
 /* ---------- shop ---------- */
-const F=[['all','All'],['before','Before class'],['after','After class'],['bed','Before bed']];let flt='all';
-$('filters').innerHTML=F.map(([k,t])=>`<button type="button" class="sq" data-f="${k}" aria-pressed="${k=='all'}">${t}</button>`).join('');
-function renderGrid(){$('grid').innerHTML=P.filter(p=>flt=='all'||p.when==flt).map(p=>`<article class="card sq"><a href="product.html?id=${p.id}"><div class="img sq" style="background:${p.bg||'#FBE7E9'}">${draw(p)}</div><h3>${p.name}${p.flavor?` <small style="font-size:14px;font-family:var(--sans);font-weight:600;color:#7A5A53">${p.flavor}</small>`:''}</h3><p class="fn">${p.fn} · ${p.base}</p></a><div class="row"><span class="price">$${p.price}</span><button type="button" class="add sq" data-add="${p.id}">Add to cart</button></div></article>`).join('')}
+const F=[['all','Shop all'],['before','Before class'],['after','After class'],['bed','Wind down']];let flt='all';
+$('filters').innerHTML=F.map(([key,title])=>`<button type="button" data-f="${key}" aria-pressed="${key==='all'}">${title}</button>`).join('');
+function renderGrid(){const products=P.filter(p=>flt==='all'||p.when===flt);$('grid').innerHTML=products.map(productCard).join('');$('shopCount').textContent=`${products.length} products shown`;}
+function setFilter(key){if(!F.some(([value])=>value===key))return;flt=key;$('filters').querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',button.dataset.f===key));renderGrid();}
 renderGrid();
-$('filters').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;flt=b.dataset.f;$('filters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));renderGrid()};
-$('stackP').innerHTML=[byId.am,byId['form-vanilla'],byId.unwind].map(draw).join('');
+$('filters').onclick=event=>{const button=event.target.closest('[data-f]');if(button)setFilter(button.dataset.f)};
+document.addEventListener('click',event=>{const link=event.target.closest('[data-shop]');if(link){setFilter(link.dataset.shop);$('shop-title').setAttribute('tabindex','-1');$('shop-title').focus({preventScroll:true});}});
+$('stackP').innerHTML=window.HUNDRED.stack.ids.map(id=>byId[id]).map(p=>draw(p)).join('');
+const stackOriginal=window.HUNDRED.stack.ids.reduce((sum,id)=>sum+byId[id].price,0);
+$('stackPrice').textContent=money(stackOriginal-window.HUNDRED.stack.saving);
+$('stackOriginal').textContent=money(stackOriginal);
+$('stackSaving').textContent=`Save ${money(window.HUNDRED.stack.saving)}`;
 
 /* ---------- cart ---------- */
-let cart={};try{cart=JSON.parse(localStorage.getItem('hundred_cart'))||{}}catch(e){cart={}}
+let cart=window.HUNDRED.readCart();
 function saveCart(){try{localStorage.setItem('hundred_cart',JSON.stringify(cart))}catch(e){}}
-function add(id,q=1){cart[id]=(cart[id]||0)+q;if(cart[id]<=0)delete cart[id];saveCart();renderCart()}
-function renderCart(){const ids=Object.keys(cart),n=ids.reduce((a,i)=>a+cart[i],0);let sub=ids.reduce((a,i)=>a+cart[i]*byId[i].price,0);
- const stk=Math.min(cart.am||0,cart['form-vanilla']||0,cart.unwind||0),disc=stk*19;sub-=disc;
- $('cc').textContent=n;
- $('items').innerHTML=ids.length?ids.map(i=>{const p=byId[i];return `<div class="it">${draw(p)}<div><b>${p.name}</b><small>${p.fn}</small><div class="qty"><button type="button" class="sq" data-q="${i}" data-d="-1" aria-label="One less ${p.name}">−</button><span>${cart[i]}</span><button type="button" class="sq" data-q="${i}" data-d="1" aria-label="One more ${p.name}">+</button></div></div><strong>$${p.price*cart[i]}</strong></div>`}).join('')+(disc?`<div class="it"><span></span><div><b>Studio Stack</b><small>Bundle saving applied</small></div><strong style="color:var(--cherry)">−$${disc}</strong></div>`:''):'<p class="empty">Your cart is empty. Start with FORM, everyone does.</p>';
- $('sub').textContent='$'+sub;const left=Math.max(0,75-sub);
- $('shipTxt').textContent=left?`You're $${left} away from free shipping.`:'You have free shipping.';$('shipBar').style.width=Math.min(100,sub/75*100)+'%';$('cmsg').textContent='';}
-function openCart(o){document.body.classList.toggle('cart',o);$('drawer').setAttribute('aria-hidden',!o);if(o)$('close').focus()}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){add(a.dataset.add);a.classList.remove('done');void a.offsetWidth;a.classList.add('done');
-  if(a.classList.contains('add')){const t0=a.textContent;a.textContent='Added';setTimeout(()=>{a.textContent=t0;a.classList.remove('done')},1100)}
-  else{setTimeout(()=>{a.classList.remove('done');openCart(true)},260)}}
- const q=e.target.closest('[data-q]');if(q)add(q.dataset.q,+q.dataset.d)});
-$('shopNow').addEventListener('click',()=>{location.href=`product.html?id=${HERO[cur].id}`});
-$('addStack').onclick=()=>{const b=$('addStack'),t0=b.textContent;add('am');add('form-vanilla');add('unwind');b.classList.remove('done');void b.offsetWidth;b.classList.add('done');b.textContent='Added to cart';setTimeout(()=>{b.classList.remove('done');b.textContent=t0;openCart(true)},700)};
-$('cartBtn').onclick=()=>openCart(true);$('close').onclick=()=>openCart(false);$('scrim').onclick=()=>openCart(false);
+function add(id,q=1){if(!byId[id])return;cart[id]=(cart[id]||0)+q;if(cart[id]<=0)delete cart[id];saveCart();renderCart()}
+function renderCart(){const ids=Object.keys(cart),n=ids.reduce((sum,id)=>sum+cart[id],0),{total,saving}=window.HUNDRED.totals(cart);
+ $('cc').textContent=n;$('bagCount').textContent=n;
+ $('items').innerHTML=ids.length?ids.map(id=>{const p=byId[id];return `<div class="it">${draw(p)}<div><b>${p.word}</b><small>${p.variant}</small><div class="qty"><button type="button" data-q="${id}" data-d="-1" aria-label="One less ${p.name}">−</button><span>${cart[id]}</span><button type="button" data-q="${id}" data-d="1" aria-label="One more ${p.name}">+</button></div></div><strong>${money(p.price*cart[id])}</strong></div>`}).join('')+(saving?`<div class="it"><span></span><div><b>Studio Stack</b><small>Your bundle saving</small></div><strong>${money(-saving)}</strong></div>`:''):'<p class="empty">A little room for your next daily ritual.</p>';
+ $('sub').textContent=money(total);
+ $('shipTxt').textContent='Your daily lineup, all together.';$('shipBar').parentElement.hidden=true;$('cmsg').textContent='';}
+let returnFocus=null;
+function openCart(open){if(open)returnFocus=document.activeElement;document.body.classList.toggle('cart',open);$('drawer').setAttribute('aria-hidden',String(!open));$('drawer').inert=!open;if(open)$('close').focus();else if(returnFocus&&returnFocus.isConnected)returnFocus.focus();}
+document.addEventListener('keydown',event=>{if(event.key!=='Tab'||!document.body.classList.contains('cart'))return;const controls=[...$('drawer').querySelectorAll('button:not([disabled]),a[href]')];const first=controls[0],last=controls.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}});
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-add]');
+ if(button){add(button.dataset.add);openCart(true);return}
+ const quantity=event.target.closest('[data-q]');if(quantity)add(quantity.dataset.q,+quantity.dataset.d);
+});
+$('addStack').onclick=()=>{window.HUNDRED.stack.ids.forEach(id=>add(id));openCart(true)};
+$('cartBtn').onclick=()=>openCart(true);$('openBag').onclick=()=>openCart(true);$('close').onclick=()=>openCart(false);$('scrim').onclick=()=>openCart(false);
 addEventListener('keydown',e=>{if(e.key=='Escape')openCart(false)});
-$('checkout').onclick=()=>{$('cmsg').textContent=Object.keys(cart).length?'Checkout goes live once the Shopify store is connected.':'Add something first.'};
+$('checkout').onclick=()=>{$('cmsg').textContent=Object.keys(cart).length?'Online checkout is coming soon. Your bag is saved on this device.':'Add something first.'};
 renderCart();
 
-$('jf').onsubmit=e=>{e.preventDefault();$('jmsg').textContent='Preview only: signups connect when the store goes live.';e.target.reset()};
+
 }
 </script>
 </body>
 </html>
+
 

@@ -85,18 +85,24 @@ body.cart #scrim{opacity:1;pointer-events:auto}body.cart #drawer{transform:none}
 .foot{padding:18px 22px;border-top:1px solid var(--line)}
 .sub{display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px}
 </style>
+<meta name="description" content="Find your next daily ritual. Explore Hundred’s Pilates-inspired supplements and skincare.">
+<link rel="stylesheet" href="storefront.css">
 </head>
-<body>
+<body class="product-page">
+<a class="skip-link" href="#pdp">Skip to product details</a>
 <header>
- <a class="logo" href="index.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#C8202F"/><text x="12" y="16.5" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-size="13" fill="#FFF9F6">H</text></svg>hundred</a>
- <a class="back" href="index.html">&larr; Back to shop</a>
+ <a class="logo" href="index.html"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#A92535"/><rect x="34" y="28" width="14" height="64" rx="7" fill="#FFF9F6"/><rect x="72" y="28" width="14" height="64" rx="7" fill="#FFF9F6"/><rect x="40" y="57" width="40" height="6" rx="3" fill="#FFF9F6"/><circle cx="60" cy="40" r="5" fill="#F2C4CB"/></svg>hundred</a>
+ <a class="back" href="index.html#shop">&larr; Back to shop</a>
  <button id="cartBtn" class="sq" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16l-1.5 11a2 2 0 0 1-2 1.8H7.5a2 2 0 0 1-2-1.8L4 7Z"/><path d="M8 7a4 4 0 1 1 8 0"/></svg>Cart<span id="cc">0</span></button>
 </header>
 
-<main class="wrap pdp" id="pdp"></main>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="index.html#shop">Shop</a><span aria-hidden="true">/</span><span id="productCrumb"></span></nav>
+<main class="wrap pdp" id="pdp" tabindex="-1"></main>
+<section class="band related" aria-labelledby="related-title"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Keep exploring</p><h2 id="related-title">A little more <i>Hundred.</i></h2></div><a class="text-link" href="index.html#shop">Shop all <span aria-hidden="true">↗</span></a></div><div class="featured-grid" id="relatedProducts"></div></div></section>
+<footer class="pdp-footer"><a href="index.html">hundred</a><nav aria-label="Footer"><a href="index.html#story">Our story</a><a href="index.html#faq">Good questions</a></nav><span>© 2026 Hundred. All rights reserved.</span></footer>
 
 <div id="scrim"></div>
-<aside id="drawer" class="sq" aria-hidden="true">
+<aside id="drawer" class="sq" role="dialog" aria-modal="true" aria-label="Your bag" aria-hidden="true" inert>
  <div class="dh"><h3>Your bag</h3><button class="x sq" id="close" aria-label="Close cart">✕</button></div>
  <div id="items"></div>
  <div class="foot"><div class="sub"><span>Subtotal</span><span id="sub">$0</span></div><a class="btn sq" href="index.html#shop">Continue shopping</a></div>
@@ -107,30 +113,29 @@ const $=i=>document.getElementById(i);
 const P=window.PRODUCTS,byId=window.PRODUCTS_BY_ID;
 const params=new URLSearchParams(location.search);
 const p=byId[params.get('id')]||P[0];
-document.title=`${p.name} — Hundred`;
+document.title=`${p.name} | Hundred`;
+const money=window.HUNDRED.money;
+$('productCrumb').textContent=p.word;
 let qty=1;
 
 function star(){return `<svg viewBox="0 0 24 24" fill="none" stroke="#C8202F" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>`}
 
 $('pdp').innerHTML=`
  <div class="gal">
-  <div class="main sq" style="--bgc:${p.bg||'#FBE7E9'}"><img id="mainImg" src="${p.img}" alt="${p.name}"></div>
-  <div class="thumbs">${[p.img,...(p.gallery||[])].map((src,i)=>`<button type="button" class="sq${i==0?' on':''}" data-src="${src}" style="--bgc:${p.bg||'#FBE7E9'}"><img src="${src}" alt=""></button>`).join('')}</div>
+  <div class="main sq" style="--bgc:${p.bg||'#FBE7E9'}"><img id="mainImg" src="${p.img}" alt="${p.name} in ${p.variant}" fetchpriority="high"></div>
+  <div class="thumbs">${[...new Set([p.img,...(p.gallery||[])])].map((src,i)=>`<button type="button" class="sq${i==0?' on':''}" data-src="${src}" aria-label="View product image ${i+1}" aria-pressed="${i===0}" style="--bgc:${p.bg||'#FBE7E9'}"><img src="${src}" alt=""></button>`).join('')}</div>
  </div>
  <div class="info">
   <p class="fn">${p.fn}</p>
   <h1>${p.name}${p.variant?` <span style="font-size:.5em;color:var(--muted);font-family:var(--sans);font-weight:600">${p.variant}</span>`:''}</h1>
   <p class="tag">${p.tagline}</p>
-  <p class="price">$${p.price}</p>
-  ${p.flavorOf?`<div class="flavors">
-    <a class="sq on" href="product.html?id=${p.id}">${p.flavor}</a>
-    <a class="sq" href="product.html?id=${p.flavorOf}">${byId[p.flavorOf].flavor}</a>
-   </div>`:''}
+  <p class="price">${money(p.price)}</p>
+  ${P.filter(product=>product.group===p.group).length>1?`<div class="flavors" aria-label="Choose a flavor">${P.filter(product=>product.group===p.group).map(product=>`<a class="sq${product.id===p.id?' on':''}" href="product.html?id=${product.id}" ${product.id===p.id?'aria-current="page"':''}>${product.flavor||product.variant}</a>`).join('')}</div>`:''}
   <ul class="bullets">${(p.bullets||[]).map(b=>`<li>${star()}${b}</li>`).join('')}</ul>
   <div class="qtyrow">
-   <div class="qty sq"><button type="button" id="qm">−</button><span id="qn">1</span><button type="button" id="qp">+</button></div>
+   <div class="qty sq"><button type="button" id="qm" aria-label="Decrease quantity">−</button><span id="qn">1</span><button type="button" id="qp" aria-label="Increase quantity">+</button></div>
   </div>
-  <div class="addrow"><button class="btn sq" id="addBtn">Add to cart — $${p.price}</button></div>
+  <div class="addrow"><button class="btn sq" id="addBtn">Add to bag · ${money(p.price)}</button></div>
   <p class="size">${p.size}</p>
   <p class="desc">${p.copy}</p>
   <div class="panels">
@@ -142,23 +147,32 @@ $('pdp').innerHTML=`
  </div>`;
 
 $('mainImg').style.background='transparent';
-document.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{$('mainImg').src=b.dataset.src;document.querySelectorAll('.thumbs button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
-$('qm').onclick=()=>{qty=Math.max(1,qty-1);$('qn').textContent=qty};
-$('qp').onclick=()=>{qty=qty+1;$('qn').textContent=qty};
+document.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{$('mainImg').src=b.dataset.src;document.querySelectorAll('.thumbs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+function syncQuantity(){$('qn').textContent=qty;$('addBtn').textContent=`Add to bag · ${money(p.price*qty)}`;$('qm').disabled=qty===1;}
+$('qm').onclick=()=>{qty=Math.max(1,qty-1);syncQuantity()};
+$('qp').onclick=()=>{qty+=1;syncQuantity()};
+syncQuantity();
 
 /* ---------- cart (shared via localStorage with index.html) ---------- */
-let cart={};try{cart=JSON.parse(localStorage.getItem('hundred_cart'))||{}}catch(e){cart={}}
+let cart=window.HUNDRED.readCart();
 function saveCart(){try{localStorage.setItem('hundred_cart',JSON.stringify(cart))}catch(e){}}
 function add(id,q=1){cart[id]=(cart[id]||0)+q;if(cart[id]<=0)delete cart[id];saveCart();renderCart()}
-function renderCart(){const ids=Object.keys(cart),n=ids.reduce((a,i)=>a+cart[i],0);let sub=ids.reduce((a,i)=>a+(cart[i]*(byId[i]?byId[i].price:0)),0);
+function renderCart(){const ids=Object.keys(cart),n=ids.reduce((sum,id)=>sum+cart[id],0),{total,saving}=window.HUNDRED.totals(cart);
  $('cc').textContent=n;
- $('items').innerHTML=ids.length?ids.map(i=>{const pr=byId[i];if(!pr)return'';return `<div class="it"><img src="${pr.img}" alt=""><div><b>${pr.name}</b><small>${pr.flavor||pr.fn}</small></div><strong>$${pr.price*cart[i]}</strong></div>`}).join(''):'<p class="empty">Your cart is empty.</p>';
- $('sub').textContent='$'+sub;}
-function openCart(o){document.body.classList.toggle('cart',o);$('drawer').setAttribute('aria-hidden',!o)}
-$('addBtn').onclick=()=>{const b=$('addBtn'),t0=b.textContent;add(p.id,qty);b.classList.remove('done');void b.offsetWidth;b.classList.add('done');b.textContent='Added ✓';setTimeout(()=>{b.classList.remove('done');b.textContent=t0;openCart(true)},700)};
+ $('items').innerHTML=ids.length?ids.map(id=>{const product=byId[id];return `<div class="it"><img src="${product.img}" alt=""><div><b>${product.word}</b><small>${product.variant} · Qty ${cart[id]}</small></div><strong>${money(product.price*cart[id])}</strong></div>`}).join('')+(saving?`<div class="it"><span></span><div><b>Studio Stack</b><small>Your bundle saving</small></div><strong>${money(-saving)}</strong></div>`:''):'<p class="empty">A little room for your next daily ritual.</p>';
+ $('sub').textContent=money(total);
+}
+let returnFocus=null;
+function openCart(open){if(open)returnFocus=document.activeElement;document.body.classList.toggle('cart',open);$('drawer').setAttribute('aria-hidden',String(!open));$('drawer').inert=!open;if(open)$('close').focus();else if(returnFocus&&returnFocus.isConnected)returnFocus.focus();}
+document.addEventListener('keydown',event=>{if(event.key!=='Tab'||!document.body.classList.contains('cart'))return;const controls=[...$('drawer').querySelectorAll('button:not([disabled]),a[href]')],first=controls[0],last=controls.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}});
+$('addBtn').onclick=()=>{add(p.id,qty);openCart(true)};
 $('cartBtn').onclick=()=>openCart(true);$('close').onclick=()=>openCart(false);$('scrim').onclick=()=>openCart(false);
 addEventListener('keydown',e=>{if(e.key=='Escape')openCart(false)});
 renderCart();
+const related=[...P.filter(product=>product.group!==p.group&&product.when===p.when),...P.filter(product=>product.group!==p.group&&product.when!==p.when)];
+const relatedGroups=new Set();
+$('relatedProducts').innerHTML=related.filter(product=>{if(relatedGroups.has(product.group))return false;relatedGroups.add(product.group);return true}).slice(0,3).map(product=>`<a class="related-card" href="product.html?id=${product.id}" style="--product-bg:${product.bg}"><div class="related-image"><img src="${product.img}" alt="${product.name} in ${product.variant}" loading="lazy"></div><h3>${product.word}</h3><p>${product.fn} · ${product.variant}</p><span>${money(product.price)}</span></a>`).join('');
 </script>
 </body>
 </html>
+
