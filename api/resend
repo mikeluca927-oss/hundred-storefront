@@ -1,0 +1,30 @@
+import { Resend } from 'resend';
+
+const resend = new Resend(process.env.RESEND_API_KEY);
+
+export async function sendWelcomeEmail(toEmail) {
+  const { data, error } = await resend.emails.send({
+    from: 'onboarding@resend.dev',
+    to: toEmail,
+    subject: 'Welcome to Hundred Nutrition',
+    html: '<p>Thanks for signing up with <strong>Hundred Nutrition</strong>.</p>',
+  });
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  return data;
+}
+```[cite: 3]
+
+### How to Verify It Works
+1. Make sure `.env` (or `.env.local`) is in your project root with `RESEND_API_KEY=your_key_here` and is listed in `.gitignore`.
+2. Start your local server or run a quick test script/endpoint that calls your email function.
+3. Check that the function returns an email `id` without an authentication error, and confirm the test email arrives in the inbox.
+
+<ElicitationsGroup message="If you want exact file paths for your setup:">
+  <Elicitation label="Using Next.js" query="This repo is a Next.js project. Where exactly should I put the Resend code and env file?"/>
+  <Elicitation label="Using Express / Node" query="This is a plain Node.js or Express app. How do I wire up dotenv and the route?"/>
+  <Elicitation label="Getting undefined key" query="process.env.RESEND_API_KEY is coming up undefined in my code. What should I check?"/>
+</ElicitationsGroup>
