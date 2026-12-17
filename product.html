@@ -111,7 +111,7 @@ const p=params.has('id')?byId[params.get('id')]:P[0];if(!p){$('pdp').textContent
 document.title=`${p.name} | Hundred`;
 const money=window.HUNDRED.money;
 $('productCrumb').textContent=p.word;
-let qty=1;
+/* Product pages are in preview mode; no checkout or quantity selection. */
 
 function star(){return `<svg viewBox="0 0 24 24" fill="none" stroke="#C8202F" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>`}
 
@@ -127,10 +127,7 @@ $('pdp').innerHTML=`
   <p class="price">${money(p.price)}</p>
   ${P.filter(product=>product.group===p.group).length>1?`<div class="flavors" aria-label="Choose a flavor">${P.filter(product=>product.group===p.group).map(product=>`<a class="sq${product.id===p.id?' on':''}" href="product.html?id=${product.id}" ${product.id===p.id?'aria-current="page"':''}>${product.flavor||product.variant}</a>`).join('')}</div>`:''}
   <ul class="bullets">${(p.bullets||[]).map(b=>`<li>${star()}${b}</li>`).join('')}</ul>
-  <div class="qtyrow">
-   <div class="qty sq"><button type="button" id="qm" aria-label="Decrease quantity">−</button><span id="qn">1</span><button type="button" id="qp" aria-label="Increase quantity">+</button></div>
-  </div>
-  <div class="addrow"><button class="btn sq" id="addBtn">Add to bag · ${money(p.price)}</button></div>
+  <div class="addrow"><a class="btn sq" href="index.html#join">Join the Waitlist</a></div>
   <p class="size">${p.size}</p>
   <p class="desc">${p.copy}</p>
   <div class="panels">
@@ -143,10 +140,7 @@ $('pdp').innerHTML=`
 
 $('mainImg').style.background='transparent';
 document.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{$('mainImg').src=b.dataset.src;document.querySelectorAll('.thumbs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
-function syncQuantity(){$('qn').textContent=qty;$('addBtn').textContent=`Add to bag · ${money(p.price*qty)}`;$('qm').disabled=qty===1;}
-$('qm').onclick=()=>{qty=Math.max(1,qty-1);syncQuantity()};
-$('qp').onclick=()=>{qty+=1;syncQuantity()};
-syncQuantity();if(!p.available){$('addBtn').disabled=true;$('addBtn').textContent='Unavailable';$('qm').disabled=true;$('qp').disabled=true;}
+
 
 /* Waitlist-only storefront: no cart or checkout. */
 
