@@ -170,32 +170,6 @@ window.PRODUCTS = [
   warning:'Not intended for use by persons with a medical condition. Consult your physician before using if you are pregnant or nursing or taking any medication.'
  },
  {
-  id:'skin', group:'skin',
-  name:'SKIN Serum', variant:'PDRN', word:'SKIN',
-  tagline:'Post-sweat skin', when:'bed',
-  fn:'PDRN brightening serum', base:'Peptides · Fragrance-free', size:'1 fl oz (30 ml)',
-  price:32, bg:'#F2E1EC', c:'#F2E1EC',
-  img:'images/skin-1.webp', gallery:['images/skin-2.webp','images/skin-3.webp','images/skin-4.webp','images/skin-5.webp'],
-  bullets:['PDRN + Acetyl Hexapeptide-8','Lightweight, fast-absorbing','Morning and night'],
-  copy:"A little care after you cleanse. SKIN is a lightweight PDRN and peptide serum for your morning or evening skincare routine. Pat it in before moisturizer and take the extra minute for yourself.",
-  ingredients:'Aqua, Glycerin, Propanediol, Panthenol, Sodium Hyaluronate, Sodium PCA, Polydeoxyribonucleotide, Acetyl Hexapeptide-8, Hydroxyethylcellulose.',
-  suggestedUse:'Apply 2–4 pumps to clean, dry skin. Massage over face and neck until absorbed.',
-  warning:'For external use only. Avoid eyes. Discontinue if irritation occurs. Keep out of reach of children.'
- },
- {
-  id:'ritual', group:'ritual',
-  name:'RITUAL Face Oil', variant:'Gua Sha', word:'RITUAL',
-  tagline:'Your cooldown ritual', when:'bed',
-  fn:'Safflower + rosehip oil', base:'For Gua Sha or massage', size:'1 fl oz (30 ml)',
-  price:19.9, bg:'#F1DCCB', c:'#F1DCCB',
-  img:'images/ritual-1.webp', gallery:['images/ritual-2.webp','images/ritual-3.webp','images/ritual-4.webp','images/ritual-5.webp'],
-  bullets:['Safflower & rosehip oil','Glides under a Gua Sha tool','Deep hydration'],
-  copy:"Make a moment of your skincare. RITUAL is a safflower and rosehip face oil with slip for a Gua Sha tool or a gentle massage with your hands. A few drops, a slower pace and a little time that’s yours.",
-  ingredients:'Carthamus Tinctorius (Safflower) Seed Oil, Rosa Canina (Rosehip) Oil, Prunus Amygdalus Dulcis (Sweet Almond) Oil, Linum Usitatissimum (Flax) Seed Oil.',
-  suggestedUse:'Apply 2–3 drops to clean skin, massaging with hands or a Gua Sha tool.',
-  warning:'Avoid contact with eyes. In case of irritation, discontinue use. Keep out of reach of children.'
- },
- {
   id:'unwind', group:'unwind',
   name:'UNWIND Gummies', variant:'Blackberry', word:'UNWIND',
   tagline:'For after your last class', when:'bed',
