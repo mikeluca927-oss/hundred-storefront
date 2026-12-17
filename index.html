@@ -6,7 +6,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="theme-color" content="#FFF9F6">
 <title>Hundred | Your daily feel-good</title>
-<meta name="description" content="Meet Hundred. Pilates-inspired supplements and skincare for your first sip, final stretch and everything in between. Find your daily feel-good.">
+<meta name="description" content="Meet Hundred. Everyday supplements for your first sip, final stretch and everything in between. Find your daily feel-good.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
 <script src="products.js"></script><script src="shopify.js"></script>
@@ -126,7 +126,7 @@ a{color:inherit}
   <span class="story-orbit orbit-one"></span><span class="story-orbit orbit-two"></span><span class="story-art-word">a little<br><i>every day.</i></span>
   <div class="story-products" id="storyProducts"></div><span class="studio-stamp">PILATES INSPIRED<br>EVERYDAY RITUALS</span>
  </div>
- <div class="story-copy"><p class="eyebrow">Hello, we’re Hundred</p><h2 id="story-title">For the way<br>you <i>show up.</i></h2><p>A class you look forward to. A shake you actually enjoy. Five minutes that are just for you.</p><p>Hundred brings that same feeling to your daily essentials. Supplements and skincare inspired by Pilates, made to fit into the life around it.</p><a href="#routine" class="btn sq">Find your routine</a><span class="story-signoff">Small rituals. All you.</span></div>
+ <div class="story-copy"><p class="eyebrow">Hello, we’re Hundred</p><h2 id="story-title">For the way<br>you <i>show up.</i></h2><p>A class you look forward to. A shake you actually enjoy. Five minutes that are just for you.</p><p>Hundred brings that same feeling to your daily essentials. Everyday supplements inspired by Pilates, made to fit into the life around it.</p><a href="#routine" class="btn sq">Find your routine</a><span class="story-signoff">Small rituals. All you.</span></div>
 </section>
 
 <section class="band" id="shop" aria-labelledby="shop-title">
@@ -155,7 +155,7 @@ a{color:inherit}
 
 <section class="band" id="faq" aria-labelledby="faq-title">
  <div class="wrap faq"><div><p class="eyebrow">A little clarity</p><h2 id="faq-title">Good <i>questions.</i><br>Simple answers.</h2><p>Get to know your next daily ritual.</p><a href="#shop" class="text-link">Explore the lineup</a></div><div class="faq-list">
-  <details open><summary>Where should I start?</summary><p>Start with the part of your day you want to make a little more intentional. Explore SPARK and HYDRATE for your studio bag, FORM for a post-class shake, or RITUAL and SKIN for your evening skincare. Read each product’s directions and warnings before use.</p></details>
+  <details open><summary>Where should I start?</summary><p>Start with the part of your day you want to make a little more intentional. Explore SPARK and HYDRATE for your studio bag, FORM for a post-class shake, or UNWIND for your evening routine. Read each product’s directions and warnings before use.</p></details>
   <details><summary>What’s the difference between SPARK and HYDRATE?</summary><p>SPARK is a caffeinated energy powder. HYDRATE is an electrolyte powder. Check the individual product pages for ingredients, serving directions and warnings, then choose what fits your routine.</p></details>
   <details><summary>Does every product contain caffeine?</summary><p>No. SPARK and AM coffee contain caffeine. Products have different formulas, so always read the ingredients and warnings on the product page and packaging.</p></details>
   <details><summary>Do I need a whole routine?</summary><p>One product is a perfectly good place to start. The before-class, after-class and wind-down sections are ways to browse, not a recommendation to take every product together. Ask your healthcare professional about combining supplements.</p></details>
@@ -362,8 +362,6 @@ const highlights={
  am:'Your morning coffee, with a little extra.',
  'spark-strawberry':'A strawberry shortcake kind of start.',
  'spark-fruit-punch':'A bright little pre-class ritual.',
- skin:'A little care after you cleanse.',
- ritual:'Your five-minute face massage moment.',
  unwind:'A blackberry gummy for your wind-down.'
 };
 const momentLabel={before:'Before class',after:'After class',bed:'Wind down'};
@@ -375,14 +373,14 @@ $('featuredGrid').innerHTML=featured.map(productCard).join('');
 function art(id,ids){$(id).innerHTML=ids.map(key=>byId[key]).filter(Boolean).map(p=>draw(p)).join('')}
 art('momentBefore',[spark?spark.id:'am','hydrate']);
 art('momentAfter',['form-vanilla','glow']);
-art('momentBed',['unwind','ritual']);
+art('momentBed',['unwind']);
 art('storyProducts',['form-vanilla',spark?spark.id:'hydrate']);
 
 /* ---------- routine ---------- */
 const W=[
  ['before','Your first <i>sip.</i>','Put the kettle on, fill your water bottle, or find your pre-class flavor. Make the morning yours.',[spark?spark.id:'am','hydrate']],
  ['after','Your final <i>stretch.</i>','Roll up your mat. Mix your favorite shake. Take a little time before the next thing.',['form-vanilla','glow']],
- ['bed','Your little <i>ritual.</i>','Wash the day away. Reach for your skincare. Give yourself a slower kind of evening.',['skin','ritual','unwind']]
+ ['bed','Your little <i>wind-down.</i>','Save a little time at the end of the day. Reach for UNWIND and settle into a slower evening.',['unwind']]
 ];
 $('steps').innerHTML=W.map(([key,title,copy,ids],i)=>`<div class="step"><span class="step-number">0${i+1}</span><h3 class="when">${title}</h3><p>${copy}</p><div class="routine-picks">${ids.map(id=>byId[id]).filter(Boolean).map(p=>`<a href="product.html?id=${p.id}">${p.word}</a>`).join('')}</div></div>`).join('');
 
