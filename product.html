@@ -19,9 +19,7 @@ a{color:inherit;text-decoration:none}
 @supports (corner-shape:squircle){.sq{corner-shape:squircle;border-radius:calc(var(--r,20px)*1.6)}}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,20px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border:0;background:var(--cherry);color:var(--oncherry);font-weight:700;font-size:16px;--r:22px;width:100%;transition:background .2s}
-.btn.done{background:#3A221D}
-@keyframes popfx{0%{transform:scale(1)}35%{transform:scale(.94)}65%{transform:scale(1.06)}100%{transform:scale(1)}}
-.btn.done{animation:popfx .4s cubic-bezier(.34,1.56,.64,1)}
+
 .btn.ghost{background:transparent;color:var(--cocoa);box-shadow:inset 0 0 0 1.5px var(--cocoa)}
 
 header{display:flex;align-items:center;justify-content:space-between;padding:20px max(5vw,20px);background:var(--blush)}
@@ -94,7 +92,7 @@ body.cart #scrim{opacity:1;pointer-events:auto}body.cart #drawer{transform:none}
 <header>
  <a class="logo" href="index.html"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#A92535"/><rect x="34" y="28" width="14" height="64" rx="7" fill="#FFF9F6"/><rect x="72" y="28" width="14" height="64" rx="7" fill="#FFF9F6"/><rect x="40" y="57" width="40" height="6" rx="3" fill="#FFF9F6"/><circle cx="60" cy="40" r="5" fill="#F2C4CB"/></svg>hundred</a>
  <a class="back" href="index.html#shop">&larr; Back to shop</a>
- <button id="cartBtn" class="sq" aria-label="Open cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16l-1.5 11a2 2 0 0 1-2 1.8H7.5a2 2 0 0 1-2-1.8L4 7Z"/><path d="M8 7a4 4 0 1 1 8 0"/></svg>Cart<span id="cc">0</span></button>
+ <a class="back" href="index.html#join">Join the Waitlist</a>
 </header>
 
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="index.html#shop">Shop</a><span aria-hidden="true">/</span><span id="productCrumb"></span></nav>
@@ -102,12 +100,7 @@ body.cart #scrim{opacity:1;pointer-events:auto}body.cart #drawer{transform:none}
 <section class="band related" aria-labelledby="related-title"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Keep exploring</p><h2 id="related-title">A little more <i>Hundred.</i></h2></div><a class="text-link" href="index.html#shop">Shop all <span aria-hidden="true">↗</span></a></div><div class="featured-grid" id="relatedProducts"></div></div></section>
 <footer class="pdp-footer"><a href="index.html">hundred</a><nav aria-label="Footer"><a href="index.html#story">Our story</a><a href="index.html#faq">Good questions</a></nav><span>© 2026 Hundred. All rights reserved.</span></footer>
 
-<div id="scrim"></div>
-<aside id="drawer" class="sq" role="dialog" aria-modal="true" aria-label="Your bag" aria-hidden="true" inert>
- <div class="dh"><h3>Your bag</h3><button class="x sq" id="close" aria-label="Close cart">✕</button></div>
- <div id="items"></div>
- <div class="foot"><div class="sub"><span>Subtotal</span><span id="sub">$0</span></div><a class="btn sq" href="index.html#shop">Continue shopping</a><button id="checkout" class="btn sq" type="button">Checkout</button></div>
-</aside>
+
 
 <script>
 (async()=>{await Shop.catalog();
@@ -155,14 +148,7 @@ $('qm').onclick=()=>{qty=Math.max(1,qty-1);syncQuantity()};
 $('qp').onclick=()=>{qty+=1;syncQuantity()};
 syncQuantity();if(!p.available){$('addBtn').disabled=true;$('addBtn').textContent='Unavailable';$('qm').disabled=true;$('qp').disabled=true;}
 
-/* ---------- cart (shared via localStorage with index.html) ---------- */
-const addShop=Shop.bag(openCart);
-let returnFocus=null;
-function openCart(open){if(open)returnFocus=document.activeElement;document.body.classList.toggle('cart',open);$('drawer').setAttribute('aria-hidden',String(!open));$('drawer').inert=!open;if(open)$('close').focus();else if(returnFocus&&returnFocus.isConnected)returnFocus.focus();}
-document.addEventListener('keydown',event=>{if(event.key!=='Tab'||!document.body.classList.contains('cart'))return;const controls=[...$('drawer').querySelectorAll('button:not([disabled]),a[href]')],first=controls[0],last=controls.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}});
-$('addBtn').onclick=()=>{addShop([p],qty)};
-$('cartBtn').onclick=()=>openCart(true);$('close').onclick=()=>openCart(false);$('scrim').onclick=()=>openCart(false);
-addEventListener('keydown',e=>{if(e.key=='Escape')openCart(false)});
+/* Waitlist-only storefront: no cart or checkout. */
 
 const related=[...P.filter(product=>product.group!==p.group&&product.when===p.when),...P.filter(product=>product.group!==p.group&&product.when!==p.when)];
 const relatedGroups=new Set();
