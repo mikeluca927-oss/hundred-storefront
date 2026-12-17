@@ -105,7 +105,7 @@ a{color:inherit}
 <main id="main-content" tabindex="-1">
 <section class="band favorites" id="favorites" aria-labelledby="favorites-title">
  <div class="wrap">
-  <div class="section-head"><div><p class="eyebrow">Good things to get into</p><h1 id="favorites-title">Your daily <i>feel-good.</i></h1></div><a href="#shop" class="text-link">Shop everything <span aria-hidden="true">↗</span></a></div>
+  <div class="section-head"><div><p class="eyebrow">Good things to get into</p><h1 id="favorites-title">Your daily <i>feel-good.</i></h1></div><a href="#shop" class="text-link">Shop everything</a></div>
   <div class="featured-grid" id="featuredGrid"></div>
  </div>
 </section>
@@ -126,7 +126,7 @@ a{color:inherit}
   <span class="story-orbit orbit-one"></span><span class="story-orbit orbit-two"></span><span class="story-art-word">a little<br><i>every day.</i></span>
   <div class="story-products" id="storyProducts"></div><span class="studio-stamp">PILATES INSPIRED<br>EVERYDAY RITUALS</span>
  </div>
- <div class="story-copy"><p class="eyebrow">Hello, we’re Hundred</p><h2 id="story-title">For the way<br>you <i>show up.</i></h2><p>A class you look forward to. A shake you actually enjoy. Five minutes that are just for you.</p><p>Hundred brings that same feeling to your daily essentials. Supplements and skincare inspired by Pilates, made to fit into the life around it.</p><a href="#routine" class="btn sq">Find your routine <span aria-hidden="true">↗</span></a><span class="story-signoff">Small rituals. All you.</span></div>
+ <div class="story-copy"><p class="eyebrow">Hello, we’re Hundred</p><h2 id="story-title">For the way<br>you <i>show up.</i></h2><p>A class you look forward to. A shake you actually enjoy. Five minutes that are just for you.</p><p>Hundred brings that same feeling to your daily essentials. Supplements and skincare inspired by Pilates, made to fit into the life around it.</p><a href="#routine" class="btn sq">Find your routine</a><span class="story-signoff">Small rituals. All you.</span></div>
 </section>
 
 <section class="band" id="shop" aria-labelledby="shop-title">
@@ -141,7 +141,7 @@ a{color:inherit}
 <section class="band" id="stack" aria-labelledby="stack-title">
  <div class="wrap stack-layout">
   <div class="stack-art"><span class="stack-ring" aria-hidden="true"></span><span class="stack-word" aria-hidden="true">better<br><i>together.</i></span><div class="pouches" id="stackP"></div><span class="stack-seal">YOUR DAY,<br>ALL WRAPPED UP</span></div>
-  <div class="stack-copy"><p class="eyebrow">Three little rituals. One lovely routine.</p><h2 id="stack-title">The Studio <i>Stack.</i></h2><p>Start with AM coffee. Shake up FORM after class. Keep UNWIND for your evening routine.</p><p>Your morning, mat time and me-time, together in one set.</p><div class="save"><b id="stackPrice">$110</b><s id="stackOriginal">$129</s><span id="stackSaving">Save $19</span></div><a class="btn sq" id="addStack" href="#join">Join the Waitlist <span aria-hidden="true">↗</span></a><p class="stack-note">AM + FORM Vanilla + UNWIND</p></div>
+  <div class="stack-copy"><p class="eyebrow">Three little rituals. One lovely routine.</p><h2 id="stack-title">The Studio <i>Stack.</i></h2><p>Start with AM coffee. Shake up FORM after class. Keep UNWIND for your evening routine.</p><p>Your morning, mat time and me-time, together in one set.</p><div class="save"><b id="stackPrice">$110</b><s id="stackOriginal">$129</s><span id="stackSaving">Save $19</span></div><a class="btn sq" id="addStack" href="#join">Join the Waitlist</a><p class="stack-note">AM + FORM Vanilla + UNWIND</p></div>
  </div>
 </section>
 
@@ -154,7 +154,7 @@ a{color:inherit}
 </section>
 
 <section class="band" id="faq" aria-labelledby="faq-title">
- <div class="wrap faq"><div><p class="eyebrow">A little clarity</p><h2 id="faq-title">Good <i>questions.</i><br>Simple answers.</h2><p>Get to know your next daily ritual.</p><a href="#shop" class="text-link">Explore the lineup <span aria-hidden="true">↗</span></a></div><div class="faq-list">
+ <div class="wrap faq"><div><p class="eyebrow">A little clarity</p><h2 id="faq-title">Good <i>questions.</i><br>Simple answers.</h2><p>Get to know your next daily ritual.</p><a href="#shop" class="text-link">Explore the lineup</a></div><div class="faq-list">
   <details open><summary>Where should I start?</summary><p>Start with the part of your day you want to make a little more intentional. Explore SPARK and HYDRATE for your studio bag, FORM for a post-class shake, or RITUAL and SKIN for your evening skincare. Read each product’s directions and warnings before use.</p></details>
   <details><summary>What’s the difference between SPARK and HYDRATE?</summary><p>SPARK is a caffeinated energy powder. HYDRATE is an electrolyte powder. Check the individual product pages for ingredients, serving directions and warnings, then choose what fits your routine.</p></details>
   <details><summary>Does every product contain caffeine?</summary><p>No. SPARK and AM coffee contain caffeine. Products have different formulas, so always read the ingredients and warnings on the product page and packaging.</p></details>
@@ -168,7 +168,7 @@ a{color:inherit}
  <input id="home-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required style="width:100%;text-align:center;">
  <input type="hidden" name="_subject" value="New Hundred waitlist signup">
  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="waitlist-honeypot">
- <button class="btn sq" type="submit" style="width:100%;">Join the Waitlist <span aria-hidden="true">↗</span></button>
+ <button class="btn sq" type="submit" style="width:100%;">Join the Waitlist</button>
 </form><span class="join-signoff">See you at the studio.</span></div></section>
 </main>
 
@@ -369,7 +369,7 @@ const highlights={
 const momentLabel={before:'Before class',after:'After class',bed:'Wind down'};
 function productCard(p){return `<article class="product-card" style="--product-bg:${p.bg}">
  <a href="product.html?id=${p.id}" class="product-media" aria-label="Shop ${p.name}${p.variant?` in ${p.variant}`:''}">${draw(p)}<span class="product-chip">${momentLabel[p.when]||'Daily ritual'}</span></a>
- <div class="product-info"><p class="product-type">${p.fn}</p><a href="product.html?id=${p.id}"><h3>${p.word||p.name}</h3></a><p class="product-desc">${highlights[p.id]||p.tagline}</p><p class="product-flavor"><span class="flavor-dot" aria-hidden="true"></span>${p.flavor||p.variant||p.base}</p><div class="product-row"><span class="product-price">${money(p.price)}</span><a class="quick-add" href="#join" aria-label="Join the waitlist for ${p.name} ${p.variant||''}">Join the Waitlist <span aria-hidden="true">↗</span></a></div></div></article>`}
+ <div class="product-info"><p class="product-type">${p.fn}</p><a href="product.html?id=${p.id}"><h3>${p.word||p.name}</h3></a><p class="product-desc">${highlights[p.id]||p.tagline}</p><p class="product-flavor"><span class="flavor-dot" aria-hidden="true"></span>${p.flavor||p.variant||p.base}</p><div class="product-row"><span class="product-price">${money(p.price)}</span><a class="quick-add" href="#join" aria-label="Join the waitlist for ${p.name} ${p.variant||''}">Join the Waitlist</a></div></div></article>`}
 const featured=[...new Set([spark,byId['form-vanilla'],byId.hydrate,byId.glow,...P].filter(Boolean))].slice(0,4);
 $('featuredGrid').innerHTML=featured.map(productCard).join('');
 function art(id,ids){$(id).innerHTML=ids.map(key=>byId[key]).filter(Boolean).map(p=>draw(p)).join('')}
