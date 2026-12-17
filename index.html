@@ -7,7 +7,7 @@
 <meta name="description" content="Meet Hundred. Pilates-inspired supplements and skincare for your first sip, final stretch and everything in between. Find your daily feel-good.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
-<script src="products.js"></script>
+<script src="products.js"></script><script src="shopify.js"></script>
 <style>
 :root{color-scheme:light dark;--milk:light-dark(#FFF9F6,#1E1412);--blush:light-dark(#FBE7E9,#2C1C1A);--ballet:light-dark(#F2C4CB,#5A2F36);--cocoa:light-dark(#3A221D,#F8E6E3);--muted:light-dark(#7A5A53,#C9ADA7);--cherry:light-dark(#C8202F,#FF6B74);--oncherry:light-dark(#FFF9F6,#1E1412);--butter:light-dark(#F4E3A8,#6B5A22);--line:light-dark(#E6CFCB,#3E2B28);--serif:"Instrument Serif",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;--u:1px;--n:1px;--fy:0px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -196,6 +196,7 @@ body.cart #scrim{opacity:1;pointer-events:auto}body.cart #drawer{transform:none}
 </aside>
 
 <script>
+(async()=>{await Shop.catalog();
 {
 const $=i=>document.getElementById(i);
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
@@ -256,7 +257,7 @@ const byId=window.PRODUCTS_BY_ID;
 // SPARK takes the featured slot once its verified product and mockup are added.
 const spark=P.find(p=>p.id==='spark-strawberry')||P.find(p=>p.group==='spark');
 const HEROIDS=['form-vanilla','hydrate','glow',spark?spark.id:'am','unwind'];
-const HERO=HEROIDS.map(id=>byId[id]);
+const selected=HEROIDS.map(id=>byId[id]).filter(Boolean);const HERO=selected.length?selected:P.slice(0,5);
 const BOT={'form-vanilla':[460,160,520],'hydrate':[460,160,520],'glow':[460,160,520],'am':[475,155,490],'unwind':[460,160,520]};
 const POS=[[383,170,108,'fruit'],[960,226,122,'fruit'],[290,470,132,'fruit'],[1240,450,126,'fruit'],[966,590,112,'fruit'],[-15,585,255,'corner'],[1282,40,200,'corner']];
 const KIT={'form-vanilla':['pearl','petal','petal','pearl','petal','petal','pearl'],'hydrate':['passion','lime','passion','passion','lime','passion','lime'],'glow':['petal','pearl','petal','pearl','petal','pearl','petal'],'am':['caps','moon','caps','moon','caps','moon','caps'],'unwind':['moon','chamo','caps','chamo','caps','chamo','moon']};
@@ -273,13 +274,13 @@ const stage=$('stage'),hero=$('hero');
 const px=v=>`calc(${v}*var(--u))`;
 HERO.forEach((p,i)=>{
  const s=document.createElement('section');s.className='slide';s.style.background=p.bg;s.setAttribute('aria-label',p.name);
- const [bx,by,bw]=BOT[p.id];
+ const [bx,by,bw]=BOT[p.id]||[460,160,520];
  s.innerHTML=`<div class="frame">
  <div class="ly" data-l="word"><div class="word">${p.word}</div></div>
  <div class="ly" data-l="shd">${SHD.map(([cx,cy,w,h])=>`<div class="shd" style="left:${px(cx-w/2)};top:${px(cy-h/2)};width:${px(w)};height:${px(h)}"></div>`).join('')}</div>
  <div class="ly" data-l="bot"><div class="bt" data-bw="${bw}" style="left:${px(bx)};top:${px(by)};width:${px(bw)};height:${px(bw)};filter:drop-shadow(calc(12*var(--u)) calc(20*var(--u)) calc(24*var(--u)) rgba(70,30,40,.2))">${draw(p,true)}</div></div>
- <div class="ly" data-l="fruit">${POS.filter(q=>q[3]=='fruit').map((q,j)=>pc(KIT[p.id][j],q,ROT[j])).join('')}</div>
- <div class="ly corner" data-l="corner">${POS.filter(q=>q[3]=='corner').map((q,j)=>pc(KIT[p.id][5+j],q,ROT[5+j])).join('')}</div></div>`;
+ <div class="ly" data-l="fruit">${POS.filter(q=>q[3]=='fruit').map((q,j)=>pc((KIT[p.id]||KIT.glow)[j],q,ROT[j])).join('')}</div>
+ <div class="ly corner" data-l="corner">${POS.filter(q=>q[3]=='corner').map((q,j)=>pc((KIT[p.id]||KIT.glow)[5+j],q,ROT[5+j])).join('')}</div></div>`;
  stage.appendChild(s);
  const t=document.createElement('button');t.type='button';t.textContent=p.word;t.dataset.i=i;$('tabs').appendChild(t);
 });
@@ -307,7 +308,7 @@ function layout(){
 }
 function moveUL(i,inst){const t=tabs[i],u=$('ul');if(inst){u.style.transition='none'}u.style.width=t.offsetWidth+'px';u.style.transform=`translateX(${t.offsetLeft}px)`;if(inst){u.offsetWidth;u.style.transition=''}
  tabs.forEach((b,j)=>b.setAttribute('aria-current',j==i?'true':'false'));
- const p=HERO[i];$('shopSub').textContent=`${p.name} · ${p.fn} · $${p.price}`;hero.style.background=p.bg}
+ const p=HERO[i];$('shopSub').textContent=`${p.name} · ${p.fn} · ${window.HUNDRED.money(p.price)}`;hero.style.background=p.bg}
 
 /* ---------- transition ---------- */
 const CT=[0,.031,.134,.206,.278,.34,.412,.485,.546,.583,.62,.69,.79,.85,.93,1],CC=[0,.006,.012,.023,.047,.07,.105,.158,.246,.55,.825,.9,.94,.956,.975,1];
@@ -371,8 +372,8 @@ const highlights={
 const momentLabel={before:'Before class',after:'After class',bed:'Wind down'};
 function productCard(p){return `<article class="product-card" style="--product-bg:${p.bg}">
  <a href="product.html?id=${p.id}" class="product-media" aria-label="Shop ${p.name}${p.variant?` in ${p.variant}`:''}">${draw(p)}<span class="product-chip">${momentLabel[p.when]||'Daily ritual'}</span></a>
- <div class="product-info"><p class="product-type">${p.fn}</p><a href="product.html?id=${p.id}"><h3>${p.word||p.name}</h3></a><p class="product-desc">${highlights[p.id]||p.tagline}</p><p class="product-flavor"><span class="flavor-dot" aria-hidden="true"></span>${p.flavor||p.variant||p.base}</p><div class="product-row"><span class="product-price">${money(p.price)}</span><button type="button" class="quick-add" data-add="${p.id}" aria-label="Add ${p.name} ${p.variant||''} to bag">Add to bag <span aria-hidden="true">+</span></button></div></div></article>`}
-const featured=[spark,byId['form-vanilla'],byId.hydrate,byId.glow].filter(Boolean);
+ <div class="product-info"><p class="product-type">${p.fn}</p><a href="product.html?id=${p.id}"><h3>${p.word||p.name}</h3></a><p class="product-desc">${highlights[p.id]||p.tagline}</p><p class="product-flavor"><span class="flavor-dot" aria-hidden="true"></span>${p.flavor||p.variant||p.base}</p><div class="product-row"><span class="product-price">${money(p.price)}</span><button type="button" class="quick-add" ${p.available?"":"disabled"} data-add="${p.id}" aria-label="Add ${p.name} ${p.variant||''} to bag">${p.available?"Add to bag":"Unavailable"} <span aria-hidden="true">+</span></button></div></div></article>`}
+const featured=[...new Set([spark,byId['form-vanilla'],byId.hydrate,byId.glow,...P].filter(Boolean))].slice(0,4);
 $('featuredGrid').innerHTML=featured.map(productCard).join('');
 function art(id,ids){$(id).innerHTML=ids.map(key=>byId[key]).filter(Boolean).map(p=>draw(p)).join('')}
 art('momentBefore',[spark?spark.id:'am','hydrate']);
@@ -396,37 +397,24 @@ function setFilter(key){if(!F.some(([value])=>value===key))return;flt=key;$('fil
 renderGrid();
 $('filters').onclick=event=>{const button=event.target.closest('[data-f]');if(button)setFilter(button.dataset.f)};
 document.addEventListener('click',event=>{const link=event.target.closest('[data-shop]');if(link){setFilter(link.dataset.shop);$('shop-title').setAttribute('tabindex','-1');$('shop-title').focus({preventScroll:true});}});
-$('stackP').innerHTML=window.HUNDRED.stack.ids.map(id=>byId[id]).map(p=>draw(p)).join('');
-const stackOriginal=window.HUNDRED.stack.ids.reduce((sum,id)=>sum+byId[id].price,0);
-$('stackPrice').textContent=money(stackOriginal-window.HUNDRED.stack.saving);
-$('stackOriginal').textContent=money(stackOriginal);
-$('stackSaving').textContent=`Save ${money(window.HUNDRED.stack.saving)}`;
-
+const stack=window.HUNDRED.stack.ids.map(id=>byId[id]);if(stack.every(p=>p?.available)){$('stackP').innerHTML=stack.map(p=>draw(p)).join('');$('stackPrice').textContent=money(stack.reduce((n,p)=>n+p.price,0));$('stackOriginal').hidden=true;$('stackSaving').hidden=true;}else $('stack').hidden=true;
 /* ---------- cart ---------- */
-let cart=window.HUNDRED.readCart();
-function saveCart(){try{localStorage.setItem('hundred_cart',JSON.stringify(cart))}catch(e){}}
-function add(id,q=1){if(!byId[id])return;cart[id]=(cart[id]||0)+q;if(cart[id]<=0)delete cart[id];saveCart();renderCart()}
-function renderCart(){const ids=Object.keys(cart),n=ids.reduce((sum,id)=>sum+cart[id],0),{total,saving}=window.HUNDRED.totals(cart);
- $('cc').textContent=n;$('bagCount').textContent=n;
- $('items').innerHTML=ids.length?ids.map(id=>{const p=byId[id];return `<div class="it">${draw(p)}<div><b>${p.word}</b><small>${p.variant}</small><div class="qty"><button type="button" data-q="${id}" data-d="-1" aria-label="One less ${p.name}">−</button><span>${cart[id]}</span><button type="button" data-q="${id}" data-d="1" aria-label="One more ${p.name}">+</button></div></div><strong>${money(p.price*cart[id])}</strong></div>`}).join('')+(saving?`<div class="it"><span></span><div><b>Studio Stack</b><small>Your bundle saving</small></div><strong>${money(-saving)}</strong></div>`:''):'<p class="empty">A little room for your next daily ritual.</p>';
- $('sub').textContent=money(total);
- $('shipTxt').textContent='Your daily lineup, all together.';$('shipBar').parentElement.hidden=true;$('cmsg').textContent='';}
+const addShop=Shop.bag(openCart);
 let returnFocus=null;
 function openCart(open){if(open)returnFocus=document.activeElement;document.body.classList.toggle('cart',open);$('drawer').setAttribute('aria-hidden',String(!open));$('drawer').inert=!open;if(open)$('close').focus();else if(returnFocus&&returnFocus.isConnected)returnFocus.focus();}
 document.addEventListener('keydown',event=>{if(event.key!=='Tab'||!document.body.classList.contains('cart'))return;const controls=[...$('drawer').querySelectorAll('button:not([disabled]),a[href]')];const first=controls[0],last=controls.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}});
 document.addEventListener('click',event=>{
  const button=event.target.closest('[data-add]');
- if(button){add(button.dataset.add);openCart(true);return}
- const quantity=event.target.closest('[data-q]');if(quantity)add(quantity.dataset.q,+quantity.dataset.d);
+ if(button){addShop([byId[button.dataset.add]]);return}
 });
-$('addStack').onclick=()=>{window.HUNDRED.stack.ids.forEach(id=>add(id));openCart(true)};
+$('addStack').onclick=()=>{addShop(stack)};
 $('cartBtn').onclick=()=>openCart(true);$('openBag').onclick=()=>openCart(true);$('close').onclick=()=>openCart(false);$('scrim').onclick=()=>openCart(false);
 addEventListener('keydown',e=>{if(e.key=='Escape')openCart(false)});
-$('checkout').onclick=()=>{$('cmsg').textContent=Object.keys(cart).length?'Online checkout is coming soon. Your bag is saved on this device.':'Add something first.'};
-renderCart();
+
 
 
 }
+})();
 </script>
 </body>
 </html>

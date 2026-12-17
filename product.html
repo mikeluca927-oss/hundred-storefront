@@ -6,7 +6,7 @@
 <title>Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
-<script src="products.js"></script>
+<script src="products.js"></script><script src="shopify.js"></script>
 <style>
 :root{color-scheme:light;--milk:#FFF9F6;--blush:#FBE7E9;--ballet:#F2C4CB;--cocoa:#3A221D;--muted:#7A5A53;--cherry:#C8202F;--oncherry:#FFF9F6;--butter:#F4E3A8;--line:#E6CFCB;--serif:"Instrument Serif",Georgia,serif;--sans:"Manrope",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -106,14 +106,15 @@ body.cart #scrim{opacity:1;pointer-events:auto}body.cart #drawer{transform:none}
 <aside id="drawer" class="sq" role="dialog" aria-modal="true" aria-label="Your bag" aria-hidden="true" inert>
  <div class="dh"><h3>Your bag</h3><button class="x sq" id="close" aria-label="Close cart">✕</button></div>
  <div id="items"></div>
- <div class="foot"><div class="sub"><span>Subtotal</span><span id="sub">$0</span></div><a class="btn sq" href="index.html#shop">Continue shopping</a></div>
+ <div class="foot"><div class="sub"><span>Subtotal</span><span id="sub">$0</span></div><a class="btn sq" href="index.html#shop">Continue shopping</a><button id="checkout" class="btn sq" type="button">Checkout</button></div>
 </aside>
 
 <script>
+(async()=>{await Shop.catalog();
 const $=i=>document.getElementById(i);
 const P=window.PRODUCTS,byId=window.PRODUCTS_BY_ID;
 const params=new URLSearchParams(location.search);
-const p=byId[params.get('id')]||P[0];
+const p=params.has('id')?byId[params.get('id')]:P[0];if(!p){$('pdp').textContent='This product is unavailable.';return;}
 document.title=`${p.name} | Hundred`;
 const money=window.HUNDRED.money;
 $('productCrumb').textContent=p.word;
@@ -152,27 +153,21 @@ document.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{$('mainImg
 function syncQuantity(){$('qn').textContent=qty;$('addBtn').textContent=`Add to bag · ${money(p.price*qty)}`;$('qm').disabled=qty===1;}
 $('qm').onclick=()=>{qty=Math.max(1,qty-1);syncQuantity()};
 $('qp').onclick=()=>{qty+=1;syncQuantity()};
-syncQuantity();
+syncQuantity();if(!p.available){$('addBtn').disabled=true;$('addBtn').textContent='Unavailable';$('qm').disabled=true;$('qp').disabled=true;}
 
 /* ---------- cart (shared via localStorage with index.html) ---------- */
-let cart=window.HUNDRED.readCart();
-function saveCart(){try{localStorage.setItem('hundred_cart',JSON.stringify(cart))}catch(e){}}
-function add(id,q=1){cart[id]=(cart[id]||0)+q;if(cart[id]<=0)delete cart[id];saveCart();renderCart()}
-function renderCart(){const ids=Object.keys(cart),n=ids.reduce((sum,id)=>sum+cart[id],0),{total,saving}=window.HUNDRED.totals(cart);
- $('cc').textContent=n;
- $('items').innerHTML=ids.length?ids.map(id=>{const product=byId[id];return `<div class="it"><img src="${product.img}" alt=""><div><b>${product.word}</b><small>${product.variant} · Qty ${cart[id]}</small></div><strong>${money(product.price*cart[id])}</strong></div>`}).join('')+(saving?`<div class="it"><span></span><div><b>Studio Stack</b><small>Your bundle saving</small></div><strong>${money(-saving)}</strong></div>`:''):'<p class="empty">A little room for your next daily ritual.</p>';
- $('sub').textContent=money(total);
-}
+const addShop=Shop.bag(openCart);
 let returnFocus=null;
 function openCart(open){if(open)returnFocus=document.activeElement;document.body.classList.toggle('cart',open);$('drawer').setAttribute('aria-hidden',String(!open));$('drawer').inert=!open;if(open)$('close').focus();else if(returnFocus&&returnFocus.isConnected)returnFocus.focus();}
 document.addEventListener('keydown',event=>{if(event.key!=='Tab'||!document.body.classList.contains('cart'))return;const controls=[...$('drawer').querySelectorAll('button:not([disabled]),a[href]')],first=controls[0],last=controls.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}});
-$('addBtn').onclick=()=>{add(p.id,qty);openCart(true)};
+$('addBtn').onclick=()=>{addShop([p],qty)};
 $('cartBtn').onclick=()=>openCart(true);$('close').onclick=()=>openCart(false);$('scrim').onclick=()=>openCart(false);
 addEventListener('keydown',e=>{if(e.key=='Escape')openCart(false)});
-renderCart();
+
 const related=[...P.filter(product=>product.group!==p.group&&product.when===p.when),...P.filter(product=>product.group!==p.group&&product.when!==p.when)];
 const relatedGroups=new Set();
 $('relatedProducts').innerHTML=related.filter(product=>{if(relatedGroups.has(product.group))return false;relatedGroups.add(product.group);return true}).slice(0,3).map(product=>`<a class="related-card" href="product.html?id=${product.id}" style="--product-bg:${product.bg}"><div class="related-image"><img src="${product.img}" alt="${product.name} in ${product.variant}" loading="lazy"></div><h3>${product.word}</h3><p>${product.fn} · ${product.variant}</p><span>${money(product.price)}</span></a>`).join('');
+})();
 </script>
 </body>
 </html>
