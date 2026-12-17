@@ -24,7 +24,7 @@
 <section class="quiz-card" id="quiz" aria-live="polite">
 <div class="progress-meta"><span id="stepLabel">Question 01 of 05</span><span id="percent">20% complete</span></div><div class="track"><div class="fill" id="fill"></div></div>
 <div id="questionArea"></div>
-<div class="actions"><button class="back" id="back" type="button">← Back</button><button class="next" id="next" type="button" disabled>Continue →</button></div>
+<div class="actions"><button class="back" id="back" type="button">Back</button><button class="next" id="next" type="button" disabled>Continue</button></div>
 </section>
 <section id="result" class="hidden">
 <div class="result-head"><p class="eyebrow">Your Hundred routine</p><h1>A little rhythm.<br><i>A lot of you.</i></h1><p id="resultCopy">Here's a place to start, based on what you told us.</p></div>
@@ -33,7 +33,7 @@
 <p class="disclaimer">Your results are a lifestyle-based product discovery guide, not medical advice or a health assessment. Review each product's ingredients, directions and warnings. Ask a healthcare professional before starting or combining supplements, especially if you take medication, have a health condition, or are pregnant or nursing.</p>
 </section>
 </main>
-<footer class="foot">Do your hundred. ✳ <a href="/">Explore the lineup</a></footer>
+<footer class="foot">Do your hundred. <svg viewBox="0 0 24 24" width="0.8em" height="0.8em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" style="vertical-align:-0.05em;display:inline-block"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg> <a href="/">Explore the lineup</a></footer>
 <script>
 (function(){
 const questions=[
@@ -56,9 +56,9 @@ const scoreKeys=Object.keys(productMap);let answers=Array(questions.length).fill
 const $=id=>document.getElementById(id);
 function render(){
 const q=questions[step];$('stepLabel').textContent='Question '+String(step+1).padStart(2,'0')+' of 05';$('percent').textContent=Math.round((step+1)/5*100)+'% complete';$('fill').style.width=((step+1)/5*100)+'%';
-$('questionArea').innerHTML='<p class="question-kicker">A little about you</p><h2 class="question-title">'+q.title+'</h2><p class="question-sub">'+q.sub+'</p><div class="choices">'+q.choices.map(([v,t,d])=>'<button type="button" class="choice" data-value="'+v+'" aria-pressed="'+(answers[step]===v)+'"><span><strong>'+t+'</strong><small>'+d+'</small></span><span class="mark" aria-hidden="true">✓</span></button>').join('')+'</div>';
+$('questionArea').innerHTML='<p class="question-kicker">A little about you</p><h2 class="question-title">'+q.title+'</h2><p class="question-sub">'+q.sub+'</p><div class="choices">'+q.choices.map(([v,t,d])=>'<button type="button" class="choice" data-value="'+v+'" aria-pressed="'+(answers[step]===v)+'"><span><strong>'+t+'</strong><small>'+d+'</small></span><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>').join('')+'</div>';
 $('questionArea').querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>{answers[step]=b.dataset.value;render();}));
-$('back').style.visibility=step===0?'hidden':'visible';$('next').disabled=!answers[step];$('next').textContent=step===4?'See my routine →':'Continue →';
+$('back').style.visibility=step===0?'hidden':'visible';$('next').disabled=!answers[step];$('next').textContent=step===4?'See my routine':'Continue';
 }
 function rank(){
 let s={spark:0,hydrate:0,form:0,glow:0,daily:0,am:0,unwind:0};
