@@ -263,3 +263,8 @@ html{scroll-padding-top:84px}
   text-align:center;
   margin-top:8px;
 }
+
+/* Story card hover: lift the two jars, same feel as the moment cards */
+.story-products img{transition:transform .6s cubic-bezier(.22,.8,.3,1)}
+.story-art:hover .story-products img:first-child{transform:translateY(-8px) rotate(-13deg)}
+.story-art:hover .story-products img:last-child{transform:translateY(-5px) rotate(12deg)}
