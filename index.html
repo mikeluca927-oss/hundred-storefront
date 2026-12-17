@@ -393,11 +393,7 @@ renderGrid();
 $('filters').onclick=event=>{const button=event.target.closest('[data-f]');if(button)setFilter(button.dataset.f)};
 document.addEventListener('click',event=>{const link=event.target.closest('[data-shop]');if(link){setFilter(link.dataset.shop);$('shop-title').setAttribute('tabindex','-1');$('shop-title').focus({preventScroll:true});}});
 const stack=window.HUNDRED.stack.ids.map(id=>byId[id]).filter(Boolean);$('stackP').innerHTML=stack.map(p=>draw(p)).join('');$('stackPrice').textContent=money(stack.reduce((n,p)=>n+p.price,0));$('stackOriginal').hidden=true;$('stackSaving').hidden=true;
-/* ---------- waitlist-only experience ---------- */
-document.addEventListener('click',event=>{
- const button=event.target.closest('[data-add]');
- if(button){event.preventDefault();location.href='index.html#join';}
-});
+/* All product and bundle CTAs lead to the waitlist. */
 $('addStack').href='#join';
 
 
