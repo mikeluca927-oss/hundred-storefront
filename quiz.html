@@ -75,7 +75,7 @@ if(!picks.length)picks=['hydrate','form'];return picks;
 }
 function showResults(){
 const picks=rank();const all=window.PRODUCTS||[];const chosen=picks.map(k=>({meta:productMap[k],p:all.find(p=>p.id===productMap[k].id)})).filter(x=>x.p);
-$('resultProducts').innerHTML=chosen.map(({meta,p})=>'<article class="product"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy"><p class="tag">'+meta.label+'</p><h3>'+p.word+'</h3><p>'+(p.variant||p.base||p.tagline)+'</p><a href="/p/'+p.id+'">Meet '+p.word+' ↗</a></article>').join('');
+$('resultProducts').innerHTML=chosen.map(({meta,p})=>'<article class="product"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy"><p class="tag">'+meta.label+'</p><h3>'+p.word+'</h3><p>'+(p.variant||p.base||p.tagline)+'</p><a href="/p/'+p.id+'">Meet '+p.word+' <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>').join('');
 $('resultCopy').textContent=answers[2]==='simple'?'Your answers point to one easy place to start.':answers[2]==='stack'?'A few little rituals for different parts of your day.':'A couple of ideas to make your everyday feel-good.';
 $('intro').classList.add('hidden');$('quiz').classList.add('hidden');$('result').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
 }

@@ -276,3 +276,4 @@ html{scroll-padding-top:84px}
 /* Button arrow: inline SVG so it always renders */
 .btn-arrow{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:none}
 .btn-arrow svg{display:block;width:22px;height:22px}
+.round-arrow svg,.why-icon svg{display:block;width:20px;height:20px;margin:auto}
