@@ -102,7 +102,7 @@ body.cart #scrim{opacity:1;pointer-events:auto}body.cart #drawer{transform:none}
 <header>
  <a class="logo" href="index.html"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#A92535"/><rect x="34" y="28" width="14" height="64" rx="7" fill="#FFF9F6"/><rect x="72" y="28" width="14" height="64" rx="7" fill="#FFF9F6"/><rect x="40" y="57" width="40" height="6" rx="3" fill="#FFF9F6"/><circle cx="60" cy="40" r="5" fill="#F2C4CB"/></svg>hundred</a>
  <a class="back" href="index.html#shop">&larr; Back to shop</a>
- <a class="back" href="index.html#join">Join the Waitlist</a>
+ <a class="back" href="waitlist.html">Join the Waitlist</a>
 </header>
 
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="index.html#shop">Shop</a><span aria-hidden="true">/</span><span id="productCrumb"></span></nav>
@@ -137,7 +137,7 @@ $('pdp').innerHTML=`
   <p class="price">${money(p.price)}</p>
   ${P.filter(product=>product.group===p.group).length>1?`<div class="flavors" aria-label="Choose a flavor">${P.filter(product=>product.group===p.group).map(product=>`<a class="sq${product.id===p.id?' on':''}" href="product.html?id=${product.id}" ${product.id===p.id?'aria-current="page"':''}>${product.flavor||product.variant}</a>`).join('')}</div>`:''}
   <ul class="bullets">${(p.bullets||[]).map(b=>`<li>${star()}${b}</li>`).join('')}</ul>
-  <div class="addrow"><a class="btn sq" href="index.html#join">Join the Waitlist</a></div>
+  <div class="addrow"><a class="btn sq" href="waitlist.html">Join the Waitlist</a></div>
   <p class="size">${p.size}</p>
   <p class="desc">${p.copy}</p>
   <div class="panels">
