@@ -14,7 +14,7 @@ const Shop = (() => {
    const {products}=await request('catalog');
    if(!Array.isArray(products))throw Error('Invalid Shopify catalog response');
    const slug=s=>String(s??'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-   const norm=s=>String(s??'').trim().toLowerCase().replace(/\\s+/g,' ');
+   const norm=s=>String(s??'').trim().toLowerCase().replace(/\s+/g,' ');
    const claimed=new Set();
    for(const product of products){
     for(const variant of product.variants||[]){
