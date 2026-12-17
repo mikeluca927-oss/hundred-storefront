@@ -25,10 +25,13 @@ img{max-width:100%}
 .btn:hover{background:#85202E;transform:translateY(-2px)}
 .btn>span[aria-hidden]{font-size:22px;font-weight:400}
 .btn.ghost{background:transparent;box-shadow:inset 0 0 0 1px currentColor;color:var(--cherry)}
-.marq{background:var(--cherry);color:var(--milk);overflow:hidden;white-space:nowrap;padding:17px 0;font-size:12px;font-weight:600}
-.marq>div{display:flex;align-items:center;width:max-content;animation:hundred-marquee 45s linear infinite}
-.marq span{padding:0 36px}.marq b{font-size:22px;line-height:1;color:var(--ballet);font-weight:400}
-@keyframes hundred-marquee{to{transform:translateX(-50%)}}
+.marq{position:relative;width:100%;overflow:hidden;background:var(--cherry);color:var(--milk);white-space:nowrap;padding:19px 0;font-size:13px;font-weight:600;letter-spacing:.045em}
+.marq>div{display:flex;align-items:center;flex-wrap:nowrap;width:max-content;min-width:max-content;will-change:transform;animation:hundred-marquee 26s linear infinite}
+.marq span,.marq b{flex:none}
+.marq span{display:inline-block;padding:0 30px}.marq b{display:inline-block;font-size:23px;line-height:1;color:var(--ballet);font-weight:400}
+.marq:hover>div{animation-play-state:paused}
+@keyframes hundred-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media(prefers-reduced-motion:reduce){.marq>div{animation:none}}
 .featured-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .product-card{display:flex;flex-direction:column;min-width:0;position:relative}
 .product-card a{color:inherit;text-decoration:none}
