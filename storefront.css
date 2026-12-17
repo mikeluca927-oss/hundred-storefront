@@ -221,3 +221,23 @@ html{scroll-padding-top:84px}
 @media (prefers-reduced-motion: reduce) {
   :where(button:enabled, a[href], summary):active { scale: none; }
 }
+
+
+/* Make the waitlist signup a clear focal point. */
+.join{padding-top:clamp(76px,9vw,132px);padding-bottom:clamp(76px,9vw,132px);background:#F7DDE1}
+.join-inner{max-width:900px;margin:0 auto}
+.join-flower{color:#C8202F;margin-bottom:14px}
+.join .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid #C8202F55;border-radius:999px;background:#FFF9F6;color:#A51D29;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.join h2{color:#A91F2B;font-size:clamp(64px,9vw,124px);margin-top:12px}
+.join-inner>p:not(.eyebrow){max-width:40ch;color:#56353A;font-size:16px;margin:24px 0 30px}
+.join .waitlist-form{width:min(100%,680px);padding:10px;background:#FFF9F6;border:1px solid #C8202F44;border-radius:34px;box-shadow:0 16px 44px rgba(119,38,50,.12);gap:8px}
+.join .waitlist-form input[type=email]{min-height:60px;border:0;background:transparent;padding:0 22px;font-size:15px;outline-offset:-2px}
+.join .waitlist-form .btn{min-height:60px;padding:0 30px;background:#B51F2B;color:#FFF9F6;font-size:14px}
+.join .waitlist-form .btn:hover{background:#8F1722}
+.join-signoff{margin-top:22px;color:#A91F2B}
+@media(max-width:600px){
+ .join .waitlist-form{flex-direction:column;border-radius:24px;padding:10px}
+ .join .waitlist-form input[type=email]{width:100%;min-height:54px;text-align:center}
+ .join .waitlist-form .btn{width:100%;min-height:56px}
+ .join-inner>p:not(.eyebrow){padding:0 8px}
+}
