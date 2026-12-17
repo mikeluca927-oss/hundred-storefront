@@ -31,6 +31,9 @@ module.exports = async function handler(req,res){
  const cookie=value=>res.setHeader('Set-Cookie','hundred_shop_cart='+encodeURIComponent(value)+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age='+(value?864000:0));
  let cart=id?(await query('query($id:ID!){cart(id:$id){'+cartFields+'}}',{id})).cart:null;
  if(id&&!cart){id=null;cookie('')}
+ // Shopify can return a stale cart containing zero-quantity lines. Start a fresh cart
+ // for the next add instead of trying to append to that empty cart.
+ if(action==='add'&&cart&&cart.totalQuantity===0)id=null;
  if(action==='add'||action==='quantity'){
   let op,args,defs,vars;
   if(action==='add'){
