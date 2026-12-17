@@ -210,3 +210,14 @@ body.cart{overflow:hidden}
 .shop-nav>button span{font-size:10px;min-width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:var(--cherry);color:var(--milk)}
 html{scroll-padding-top:84px}
 @media(max-width:600px){.shop-nav{padding:12px 20px;gap:14px}.shop-nav .nav-wordmark{font-size:30px}.nav-links{gap:20px}.nav-links a{font-size:10px}.nav-links a:not(:first-child){display:none}.shop-nav>button{font-size:10px;padding:0 12px;gap:8px}}
+
+/* Press feedback also covers controls rendered after filtering or opening the bag. */
+:where(button:enabled, a[href], summary):active { scale: .96; filter: brightness(.93); }
+@media (prefers-reduced-motion: no-preference) {
+  :where(button, a[href], summary) { transition-property: scale, filter, background-color, transform; transition-duration: 140ms; }
+  .hundred-press { animation: hundred-press 220ms ease-out; }
+  @keyframes hundred-press { from { scale: .96; } 65% { scale: 1.015; } to { scale: 1; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(button:enabled, a[href], summary):active { scale: none; }
+}
