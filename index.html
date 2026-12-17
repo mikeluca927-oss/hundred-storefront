@@ -89,9 +89,9 @@ a{color:inherit}
   <div class="hd">
    <a href="#" class="logo rise" aria-label="Hundred home"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#fff"/><rect x="34" y="28" width="14" height="64" rx="7" fill="#3A221D"/><rect x="72" y="28" width="14" height="64" rx="7" fill="#3A221D"/><rect x="40" y="57" width="40" height="6" rx="3" fill="#3A221D"/><circle cx="60" cy="40" r="5" fill="#C8202F"/></svg>hundred</a>
    <div class="tabs rise" id="tabs"><span class="ul" id="ul"></span></div>
-   <div class="acct rise"><a href="#shop">Shop all</a></div>
+   <div class="acct rise"><a href="#join">Join the Waitlist</a></div>
   </div>
-  <button type="button" class="shop rise" id="shopNow">SHOP NOW<small id="shopSub"></small></button>
+  <a class="shop rise" id="shopNow" href="#shop">EXPLORE THE LINEUP<small id="shopSub"></small></a>
   <button type="button" class="arr rise" id="prev" aria-label="Previous product"><svg viewBox="0 0 28 28"><path d="M24 14H4M12 6l-8 8 8 8"/></svg></button>
   <button type="button" class="arr rise" id="next" aria-label="Next product"><svg viewBox="0 0 28 28"><path d="M4 14h20M16 6l8 8-8 8"/></svg></button>
  </div>
@@ -139,7 +139,7 @@ a{color:inherit}
 <section class="band" id="stack" aria-labelledby="stack-title">
  <div class="wrap stack-layout">
   <div class="stack-art"><span class="stack-ring" aria-hidden="true"></span><span class="stack-word" aria-hidden="true">better<br><i>together.</i></span><div class="pouches" id="stackP"></div><span class="stack-seal">YOUR DAY,<br>ALL WRAPPED UP</span></div>
-  <div class="stack-copy"><p class="eyebrow">Three little rituals. One lovely routine.</p><h2 id="stack-title">The Studio <i>Stack.</i></h2><p>Start with AM coffee. Shake up FORM after class. Keep UNWIND for your evening routine.</p><p>Your morning, mat time and me-time, together in one set.</p><div class="save"><b id="stackPrice">$110</b><s id="stackOriginal">$129</s><span id="stackSaving">Save $19</span></div><button type="button" class="btn sq" id="addStack">Add the Studio Stack <span aria-hidden="true">↗</span></button><p class="stack-note">AM + FORM Vanilla + UNWIND</p></div>
+  <div class="stack-copy"><p class="eyebrow">Three little rituals. One lovely routine.</p><h2 id="stack-title">The Studio <i>Stack.</i></h2><p>Start with AM coffee. Shake up FORM after class. Keep UNWIND for your evening routine.</p><p>Your morning, mat time and me-time, together in one set.</p><div class="save"><b id="stackPrice">$110</b><s id="stackOriginal">$129</s><span id="stackSaving">Save $19</span></div><a class="btn sq" id="addStack" href="#join">Join the Waitlist <span aria-hidden="true">↗</span></a><p class="stack-note">AM + FORM Vanilla + UNWIND</p></div>
  </div>
 </section>
 
@@ -336,7 +336,7 @@ let sx=0,sy=0,down=false;
 hero.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;down=true;sx=e.clientX;sy=e.clientY});
 addEventListener('pointerup',e=>{if(!down)return;down=false;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){touch();dx<0?go((cur+1)%N,1):go((cur-1+N)%N,-1)}});
 setInterval(()=>{if(document.visibilityState=='visible'&&Date.now()-last>6000&&hero.getBoundingClientRect().bottom>0)go((cur+1)%N,1)},2600);
-$('shopNow').onclick=()=>{touch();location.href=`product.html?id=${HERO[cur].id}`};
+$('shopNow').href='#shop';
 const resize=new ResizeObserver(layout);resize.observe(hero);
 
 slides[0].classList.add('on');layout();
@@ -367,7 +367,7 @@ const highlights={
 const momentLabel={before:'Before class',after:'After class',bed:'Wind down'};
 function productCard(p){return `<article class="product-card" style="--product-bg:${p.bg}">
  <a href="product.html?id=${p.id}" class="product-media" aria-label="Shop ${p.name}${p.variant?` in ${p.variant}`:''}">${draw(p)}<span class="product-chip">${momentLabel[p.when]||'Daily ritual'}</span></a>
- <div class="product-info"><p class="product-type">${p.fn}</p><a href="product.html?id=${p.id}"><h3>${p.word||p.name}</h3></a><p class="product-desc">${highlights[p.id]||p.tagline}</p><p class="product-flavor"><span class="flavor-dot" aria-hidden="true"></span>${p.flavor||p.variant||p.base}</p><div class="product-row"><span class="product-price">${money(p.price)}</span><button type="button" class="quick-add" ${p.available?"":"disabled"} data-add="${p.id}" aria-label="Join the waitlist for ${p.name} ${p.variant||""}">"Join the Waitlist" <span aria-hidden="true">+</span></button></div></div></article>`}
+ <div class="product-info"><p class="product-type">${p.fn}</p><a href="product.html?id=${p.id}"><h3>${p.word||p.name}</h3></a><p class="product-desc">${highlights[p.id]||p.tagline}</p><p class="product-flavor"><span class="flavor-dot" aria-hidden="true"></span>${p.flavor||p.variant||p.base}</p><div class="product-row"><span class="product-price">${money(p.price)}</span><a class="quick-add" href="#join" aria-label="Join the waitlist for ${p.name} ${p.variant||''}">Join the Waitlist <span aria-hidden="true">↗</span></a></div></div></article>`}
 const featured=[...new Set([spark,byId['form-vanilla'],byId.hydrate,byId.glow,...P].filter(Boolean))].slice(0,4);
 $('featuredGrid').innerHTML=featured.map(productCard).join('');
 function art(id,ids){$(id).innerHTML=ids.map(key=>byId[key]).filter(Boolean).map(p=>draw(p)).join('')}
@@ -392,14 +392,13 @@ function setFilter(key){if(!F.some(([value])=>value===key))return;flt=key;$('fil
 renderGrid();
 $('filters').onclick=event=>{const button=event.target.closest('[data-f]');if(button)setFilter(button.dataset.f)};
 document.addEventListener('click',event=>{const link=event.target.closest('[data-shop]');if(link){setFilter(link.dataset.shop);$('shop-title').setAttribute('tabindex','-1');$('shop-title').focus({preventScroll:true});}});
-const stack=window.HUNDRED.stack.ids.map(id=>byId[id]);if(stack.every(p=>p?.available)){$('stackP').innerHTML=stack.map(p=>draw(p)).join('');$('stackPrice').textContent=money(stack.reduce((n,p)=>n+p.price,0));$('stackOriginal').hidden=true;$('stackSaving').hidden=true;}else $('stack').hidden=true;
+const stack=window.HUNDRED.stack.ids.map(id=>byId[id]).filter(Boolean);$('stackP').innerHTML=stack.map(p=>draw(p)).join('');$('stackPrice').textContent=money(stack.reduce((n,p)=>n+p.price,0));$('stackOriginal').hidden=true;$('stackSaving').hidden=true;
 /* ---------- waitlist-only experience ---------- */
 document.addEventListener('click',event=>{
  const button=event.target.closest('[data-add]');
  if(button){event.preventDefault();location.href='index.html#join';}
 });
-$('addStack').textContent='Join the Waitlist ↗';
-$('addStack').onclick=()=>location.href='index.html#join';
+$('addStack').href='#join';
 
 
 }
