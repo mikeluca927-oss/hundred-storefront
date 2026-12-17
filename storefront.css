@@ -263,3 +263,5 @@ html{scroll-padding-top:84px}
   text-align:center;
   margin-top:8px;
 }
+
+.section-head,.section-head:not(.center){flex-direction:column;align-items:center;text-align:center;gap:16px}.section-head p,.story-copy p,.stack-copy p,.step>p,.fine{margin-inline:auto}.story-copy,.stack-copy,.step,.product-info,.faq,.footer-intro,.ft,.why-layout,.product-page .info,.related-card{text-align:center}.story-copy{align-items:center}.filters,.product-row,.product-flavor,.routine-picks,.save,.flavors,.qtyrow,.thumbs{justify-content:center}.product-info .product-row{gap:20px}.faq summary{text-align:center}.moment-top,.moment-caption{align-self:center}.moment-card h3{text-align:center;align-self:center}.story-copy .btn,.stack-copy .btn{align-self:center}
