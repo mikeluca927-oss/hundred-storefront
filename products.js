@@ -105,6 +105,32 @@ window.PRODUCTS = [
   warning:'Not intended for use by persons with a medical condition. Consult your physician before using if you are pregnant or nursing or taking any medication.'
  },
  {
+  id:'spark-guava-berry', group:'spark', flavor:'Guava Berry', flavorOf:'spark-strawberry',
+  name:'SPARK Energy Powder', variant:'Guava Berry', word:'SPARK',
+  tagline:'Your pre-class spark', when:'before',
+  fn:'Caffeine energy powder', base:'200 mg natural caffeine · Guava Berry', size:'4.2 oz (120 g)',
+  price:34.99, bg:'#F6D5D3', c:'#F6D5D3',
+  img:'images/spark-guava-berry-1.webp', gallery:[],
+  bullets:['200 mg natural caffeine from green tea','L-theanine for steady focus','Bright guava and berry flavor'],
+  copy:"SPARK blends 200 mg of natural caffeine from green tea with L-theanine, for steady energy and focus without the jitters or the crash.* Mix a scoop with water 20 to 30 minutes before class, or whenever you need to show up focused.",
+  ingredients:'Same formula as SPARK Strawberry Shortcake, in Guava Berry flavor. See the jar label for the full ingredient list.',
+  suggestedUse:'Mix 2 scoops (7 g) with 12 to 20 oz of water. Do not exceed 5 scoops in 24 hours.',
+  warning:'Not intended for use by persons with a medical condition. Consult your physician before using if you are pregnant or nursing or taking any medication.'
+ },
+ {
+  id:'spark-yuzu', group:'spark', flavor:'Yuzu', flavorOf:'spark-strawberry',
+  name:'SPARK Energy Powder', variant:'Yuzu', word:'SPARK',
+  tagline:'Your pre-class spark', when:'before',
+  fn:'Caffeine energy powder', base:'200 mg natural caffeine · Yuzu', size:'4.2 oz (120 g)',
+  price:34.99, bg:'#F6D5D3', c:'#F6D5D3',
+  img:'images/spark-yuzu-1.webp', gallery:[],
+  bullets:['200 mg natural caffeine from green tea','L-theanine for steady focus','Citrusy yuzu flavor'],
+  copy:"SPARK blends 200 mg of natural caffeine from green tea with L-theanine, for steady energy and focus without the jitters or the crash.* Mix a scoop with water 20 to 30 minutes before class, or whenever you need to show up focused.",
+  ingredients:'Same formula as SPARK Strawberry Shortcake, in Yuzu flavor. See the jar label for the full ingredient list.',
+  suggestedUse:'Mix 2 scoops (7 g) with 12 to 20 oz of water. Do not exceed 5 scoops in 24 hours.',
+  warning:'Not intended for use by persons with a medical condition. Consult your physician before using if you are pregnant or nursing or taking any medication.'
+ },
+ {
   id:'skin', group:'skin',
   name:'SKIN Serum', variant:'PDRN', word:'SKIN',
   tagline:'Post-sweat skin', when:'bed',
