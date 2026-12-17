@@ -22,11 +22,11 @@
   "rewrites": [
     {
       "source": "/p/:slug",
-      "destination": "/product.html"
+      "destination": "/product"
     },
     {
       "source": "/join",
-      "destination": "/waitlist.html"
+      "destination": "/waitlist"
     }
   ]
 }
