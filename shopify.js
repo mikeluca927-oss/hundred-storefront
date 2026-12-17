@@ -6,25 +6,37 @@ const Shop = (() => {
   const data=await response.json();if(!response.ok)throw Error(data.error||'Shopping is temporarily unavailable.');return data;
  }
  async function catalog(){
+  // Hundred's local catalog is the source of truth for every customer-facing field.
+  // Shopify only supplies the variant ID and live purchase availability.
   const templates=window.PRODUCTS;
+  window.PRODUCTS=templates.map(product=>({...product,variantId:null,available:false}));
   try{
    const {products}=await request('catalog');
-   const list=products.flatMap(product=>product.variants.map((v,index)=>{
-    const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-    const key=product.handle+'-'+slug(v.title);
-    const template=templates.find(t=>t.id===key)||templates.find(t=>t.id===product.handle)||templates.find(t=>t.group===product.handle&&t.variant.toLowerCase()===v.title.toLowerCase());
-    const images=product.images.nodes.map(i=>i.url).filter(url=>url.startsWith('https://')).map(escape);
-    const title=escape(product.title),variant=escape(v.title==='Default Title'?'':v.title);
-    return {...template,id:index===0?slug(product.handle):slug(product.handle)+'--'+v.id.split('/').pop(),group:product.id,variantId:v.id,available:v.availableForSale,name:title,word:template?.word||title,variant,flavor:variant,price:Number(v.price.amount),currency:v.price.currencyCode,bg:template?.bg||'#F2C4CB',fn:template?.fn||'',tagline:template?.tagline||'',base:'',size:template?.size||'',bullets:template?.bullets||[],copy:escape(product.description),ingredients:template?.ingredients||'See product packaging.',suggestedUse:template?.suggestedUse||'See product packaging.',warning:template?.warning||'See product packaging.',img:v.image?.url?.startsWith('https://')?escape(v.image.url):images[0]||template?.img||'',gallery:images};
-   }));
-   if(!list.length)throw Error('No products available');
-   window.PRODUCTS=list;
-   window.HUNDRED.money=value=>price({amount:value,currencyCode:list[0].currency});
-  }catch{
-   window.PRODUCTS=templates.map(p=>({...p,available:false,price:null}));
-   window.HUNDRED.money=()=> 'Currently unavailable';
+   if(!Array.isArray(products))throw Error('Invalid Shopify catalog response');
+   const slug=s=>String(s??'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+   const norm=s=>String(s??'').trim().toLowerCase().replace(/\\s+/g,' ');
+   const claimed=new Set();
+   for(const product of products){
+    for(const variant of product.variants||[]){
+     const variantTitle=variant.title==='Default Title'?'':variant.title;
+     const exactId=product.handle+'-'+slug(variant.title);
+     let template=templates.find(t=>!claimed.has(t.id)&&t.id===exactId);
+     if(!template)template=templates.find(t=>!claimed.has(t.id)&&t.id===product.handle);
+     if(!template)template=templates.find(t=>!claimed.has(t.id)&&t.group===product.handle&&norm(t.variant)===norm(variantTitle));
+     // Exact product/variant text is a safe fallback when Shopify handles differ.
+     if(!template)template=templates.find(t=>!claimed.has(t.id)&&norm(t.name)===norm(product.title)&&norm(t.variant)===norm(variantTitle));
+     if(!template)continue;
+     claimed.add(template.id);
+     const local=window.PRODUCTS.find(t=>t.id===template.id);
+     local.variantId=variant.id||null;
+     local.available=Boolean(variant.availableForSale&&variant.id);
+    }
+   }
+  }catch(error){
+   // Keep all Hundred product content and artwork intact if Shopify is unavailable.
+   window.PRODUCTS=templates.map(product=>({...product,variantId:null,available:false}));
   }
-  window.PRODUCTS_BY_ID=Object.fromEntries(window.PRODUCTS.map(p=>[p.id,p]));
+  window.PRODUCTS_BY_ID=Object.fromEntries(window.PRODUCTS.map(product=>[product.id,product]));
  }
  function bag(open){
   const el=id=>document.getElementById(id);
