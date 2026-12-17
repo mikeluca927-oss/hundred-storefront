@@ -6,7 +6,7 @@
 <title>Hundred</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
-<script src="products.js"></script><script src="shopify.js"></script>
+<script src="products.js"></script>
 <style>
 :root{color-scheme:light;--milk:#FFF9F6;--blush:#FBE7E9;--ballet:#F2C4CB;--cocoa:#3A221D;--muted:#7A5A53;--cherry:#C8202F;--oncherry:#FFF9F6;--butter:#F4E3A8;--line:#E6CFCB;--serif:"Instrument Serif",Georgia,serif;--sans:"Manrope",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -109,7 +109,7 @@ body.cart #scrim{opacity:1;pointer-events:auto}body.cart #drawer{transform:none}
 
 
 <script>
-(async()=>{await Shop.catalog();
+(()=>{
 const $=i=>document.getElementById(i);
 const P=window.PRODUCTS,byId=window.PRODUCTS_BY_ID;
 const params=new URLSearchParams(location.search);if(location.pathname.startsWith('/p/'))params.set('id',location.pathname.split('/')[2]);
@@ -124,7 +124,7 @@ function star(){return `<svg viewBox="0 0 24 24" fill="none" stroke="#C8202F" st
 $('pdp').innerHTML=`
  <div class="gal">
   <div class="main sq" style="--bgc:${p.bg||'#FBE7E9'}"><img id="mainImg" src="${p.img}" alt="${p.name} in ${p.variant}" fetchpriority="high"></div>
-  <div class="thumbs">${[...new Set([p.img,...(p.gallery||[])])].map((src,i)=>`<button type="button" class="sq${i==0?' on':''}" data-src="${src}" aria-label="View product image ${i+1}" aria-pressed="${i===0}" style="--bgc:${p.bg||'#FBE7E9'}"><img src="${src}" alt=""></button>`).join('')}</div>
+  <div class="thumbs">${[...new Set([p.img,...(p.gallery||[])])].map((src,i)=>`<button type="button" class="sq${i==0?' on':''}" data-src="${src}" aria-label="View product image ${i+1}" aria-pressed="${i===0}" style="--bgc:${p.bg||'#FBE7E9'}"><img src="${src}" alt="" loading="lazy" decoding="async" fetchpriority="low"></button>`).join('')}</div>
  </div>
  <div class="info">
   <p class="fn">${p.fn}</p>
