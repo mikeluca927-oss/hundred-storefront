@@ -1,0 +1,121 @@
+/* Hundred — shared product data, used by index.html and product.html */
+window.PRODUCTS = [
+ {
+  id:'form-vanilla', group:'form', flavor:'Vanilla', flavorOf:'form-chocolate',
+  name:'FORM Protein', variant:'Vanilla', word:'FORM',
+  tagline:'Your post-class shake', when:'after',
+  fn:'Whey protein blend', base:'22 g protein · Vanilla', size:'16.9 oz (480 g) · 20 servings',
+  price:55, bg:'#F7E3D3', c:'#F7E3D3',
+  img:'images/form-vanilla-1.webp', gallery:['images/form-vanilla-2.webp','images/form-vanilla-3.webp','images/form-vanilla-4.webp','images/form-vanilla-5.webp'],
+  bullets:['22 g protein per serving','Helps maintain lean muscle*','No artificial sweeteners'],
+  copy:"FORM blends whey protein isolate and whey protein concentrate for 22 grams of protein per serving, so your muscles get what they need after footwork, teasers and the hundred.* Naturally flavored and sweetened with stevia leaf extract, with no artificial sweeteners. Shake it with cold water on the walk home from the studio, or blend it into your morning smoothie.",
+  ingredients:'Whey Protein Blend (Whey Protein Isolate, Whey Protein Concentrate), Solnul® (Resistant Potato Starch), Natural Flavors, Pink Himalayan Crystal Salt, Guar Gum, Xanthan Gum, Stevia Leaf Extract. Contains milk.',
+  suggestedUse:'Add one serving (2 scoops) to 8–12 oz of cold water and blend or shake thoroughly.',
+  warning:'Do not exceed recommended dose. Consult a physician if pregnant, nursing, under 18, or have a medical condition.'
+ },
+ {
+  id:'form-chocolate', group:'form', flavor:'Chocolate', flavorOf:'form-vanilla',
+  name:'FORM Protein', variant:'Chocolate', word:'FORM',
+  tagline:'Your post-class treat', when:'after',
+  fn:'Whey protein blend', base:'22 g protein · Chocolate', size:'18.55 oz (525 g) · 15 servings',
+  price:55, bg:'#EADBD3', c:'#EADBD3',
+  img:'images/form-chocolate-1.webp', gallery:['images/form-chocolate-2.webp','images/form-chocolate-3.webp','images/form-chocolate-4.webp','images/form-chocolate-5.webp'],
+  bullets:['22 g protein per serving','Helps maintain lean muscle*','No artificial sweeteners'],
+  copy:"FORM blends whey protein isolate and whey protein concentrate for 22 grams of protein per serving, so your muscles get what they need after footwork, teasers and the hundred.* Rich chocolate, naturally flavored and sweetened with stevia leaf extract, with no artificial sweeteners. Shake it with cold water on the walk home from the studio, or blend it into your morning smoothie.",
+  ingredients:'Whey Protein Blend (Whey Protein Isolate, Whey Protein Concentrate), Solnul® (Resistant Potato Starch), Natural Flavors, Pink Himalayan Crystal Salt, Guar Gum, Xanthan Gum, Stevia Leaf Extract. Contains milk.',
+  suggestedUse:'Add one serving (2 scoops) to 8–12 oz of cold water and blend or shake thoroughly.',
+  warning:'Do not exceed recommended dose. Consult a physician if pregnant, nursing, under 18, or have a medical condition.'
+ },
+ {
+  id:'hydrate', group:'hydrate',
+  name:'HYDRATE', variant:'Peach Mango', word:'HYDRATE',
+  tagline:'Sip between sets', when:'before',
+  fn:'Electrolyte powder', base:'4 electrolytes + B vitamins · Peach Mango', size:'5.71 oz (162 g) · 30 servings',
+  price:34.99, bg:'#FBD9BE', c:'#FBD9BE',
+  img:'images/hydrate-1.webp', gallery:['images/hydrate-2.webp','images/hydrate-3.webp','images/hydrate-4.webp','images/hydrate-5.webp'],
+  bullets:['Sodium, potassium & magnesium','Supports muscle function*','Caffeine-free'],
+  copy:"HYDRATE replaces the sodium, potassium and magnesium you sweat out in reformer class, so you don't hit a wall by 3pm.* Peach mango, lightly sweetened, one scoop at a time. Shake it into your water bottle on the way to the studio, or sip it through class.",
+  ingredients:'Vitamin B1, B2, B3, B5, B6, Sodium, Potassium, Magnesium, Natural Flavors, Citric Acid, Stevia Leaf Extract.',
+  suggestedUse:'Mix one scoop with 14–20 oz of water and shake or stir well.',
+  warning:'Recommended to not exceed more than 5 scoops within a 24 hour period.'
+ },
+ {
+  id:'glow', group:'glow',
+  name:'GLOW Collagen', variant:'Unflavored', word:'GLOW',
+  tagline:'Your daily glow scoop', when:'after',
+  fn:'Grass-fed collagen peptides', base:'Types I & III · Unflavored', size:'9.88 oz (280 g) · 28 servings',
+  price:33.9, bg:'#F6D9DE', c:'#F6D9DE',
+  img:'images/glow-1.webp', gallery:['images/glow-2.webp','images/glow-3.webp','images/glow-4.webp','images/glow-5.webp'],
+  bullets:['Grass-fed, hydrolyzed','Types I & III collagen','Dissolves clean, unflavored'],
+  copy:"GLOW is grass-fed, hydrolyzed collagen peptides, types I and III, the kind your skin and joints actually use.* Unflavored and dissolves clean. Stir a scoop into your coffee or smoothie after your AM session, or into a glass of water, and go.",
+  ingredients:'Bovine Hide Collagen Peptides.',
+  suggestedUse:'Add one (1) level scoop to 8–10 oz of chilled water, coffee or a smoothie and stir or blend.',
+  warning:'Keep out of reach of children. Do not use if the safety seal is damaged or missing.'
+ },
+ {
+  id:'daily', group:'daily',
+  name:'DAILY', variant:'Orange', word:'DAILY',
+  tagline:'Your everyday ritual', when:'before',
+  fn:'Adaptogen mushroom gummies', base:'4 functional mushrooms · Orange', size:'4.8 oz · 30 gummies',
+  price:39.5, bg:'#F7E2C2', c:'#F7E2C2',
+  img:'images/daily-1.webp', gallery:['images/daily-2.webp','images/daily-3.webp','images/daily-4.webp','images/daily-5.webp'],
+  bullets:["Lion's mane, shiitake, chaga, maitake",'Supports focus and vitality*','No shaker required'],
+  copy:"DAILY blends lion's mane, shiitake and chaga, the adaptogens that keep showing up in every wellness routine worth copying.* Two gummies a day, no shaker bottle required. Keep the jar in your gym bag and take them on your way out of class.",
+  ingredients:"Lion's Mane Extract, Shiitake Extract, Chaga Extract, Maitake Extract, Organic Cane Sugar, Tapioca Syrup, Pectin, Citric Acid, Natural Orange Flavor.",
+  suggestedUse:'Take one (1) to two (2) gummies daily.',
+  warning:'Do not exceed recommended dose. Pregnant or nursing mothers and children under 18 should consult a physician.'
+ },
+ {
+  id:'am', group:'am',
+  name:'AM Mushroom Coffee', variant:'Medium Roast', word:'AM',
+  tagline:'Your 7am class cup', when:'before',
+  fn:"Lion's mane + chaga coffee", base:'Medium roast · 100% Arabica', size:'12 oz (340 g) ground',
+  price:34.5, bg:'#E3CBB4', c:'#E3CBB4',
+  img:'images/am-1.webp', gallery:['images/am-2.webp','images/am-3.webp','images/am-4.webp','images/am-5.webp'],
+  bullets:['90% Arabica, 5% lion\u2019s mane, 5% chaga','Medium roast, low acidity','Dark chocolate, nutty, full body'],
+  copy:"AM is 90% roasted Arabica with lion's mane and chaga stirred in, so the coffee you're already drinking does a little more before your first class.* Medium roast, low acidity. Brew it the night before you teach, or the morning you take.",
+  ingredients:"90% Roasted Arabica Coffee, 5% Organic Lion's Mane Powder, 5% Organic Chaga Mushroom Powder.",
+  suggestedUse:'Brew as you would any ground coffee, hot or cold.',
+  warning:'Do not use if the packaging is damaged or opened. Store in a cool, dry place.'
+ },
+ {
+  id:'skin', group:'skin',
+  name:'SKIN Serum', variant:'PDRN', word:'SKIN',
+  tagline:'Post-sweat skin', when:'bed',
+  fn:'PDRN brightening serum', base:'Peptides · Fragrance-free', size:'1 fl oz (30 ml)',
+  price:32, bg:'#F2E1EC', c:'#F2E1EC',
+  img:'images/skin-1.webp', gallery:['images/skin-2.webp','images/skin-3.webp','images/skin-4.webp','images/skin-5.webp'],
+  bullets:['PDRN + Acetyl Hexapeptide-8','Lightweight, fast-absorbing','Morning and night'],
+  copy:"SKIN is a PDRN and peptide serum that layers in under moisturizer, built for skin that's seen a lot of early classes and late nights.* Lightweight and fast-absorbing, morning and night. Pat it in after cleansing, before anything heavier.",
+  ingredients:'Aqua, Glycerin, Propanediol, Panthenol, Sodium Hyaluronate, Sodium PCA, Polydeoxyribonucleotide, Acetyl Hexapeptide-8, Hydroxyethylcellulose.',
+  suggestedUse:'Apply 2–4 pumps to clean, dry skin. Massage over face and neck until absorbed.',
+  warning:'For external use only. Avoid eyes. Discontinue if irritation occurs. Keep out of reach of children.'
+ },
+ {
+  id:'ritual', group:'ritual',
+  name:'RITUAL Face Oil', variant:'Gua Sha', word:'RITUAL',
+  tagline:'Your cooldown ritual', when:'bed',
+  fn:'Safflower + rosehip oil', base:'For Gua Sha or massage', size:'1 fl oz (30 ml)',
+  price:19.9, bg:'#F1DCCB', c:'#F1DCCB',
+  img:'images/ritual-1.webp', gallery:['images/ritual-2.webp','images/ritual-3.webp','images/ritual-4.webp','images/ritual-5.webp'],
+  bullets:['Safflower & rosehip oil','Glides under a Gua Sha tool','Deep hydration'],
+  copy:"RITUAL is a safflower and rosehip face oil made to glide under a Gua Sha tool, so the five minutes you spend on your face feel as unhurried as your stretch after class.* A few drops at night, worked in with your Gua Sha stone or just your hands.",
+  ingredients:'Carthamus Tinctorius (Safflower) Seed Oil, Rosa Canina (Rosehip) Oil, Prunus Amygdalus Dulcis (Sweet Almond) Oil, Linum Usitatissimum (Flax) Seed Oil.',
+  suggestedUse:'Apply 2–3 drops to clean skin, massaging with hands or a Gua Sha tool.',
+  warning:'Avoid contact with eyes. In case of irritation, discontinue use. Keep out of reach of children.'
+ },
+ {
+  id:'unwind', group:'unwind',
+  name:'UNWIND Gummies', variant:'Blackberry', word:'UNWIND',
+  tagline:'For after your last class', when:'bed',
+  fn:'Reishi + botanicals', base:'Reishi, L-theanine · Blackberry', size:'4.8 oz · 30 gummies',
+  price:39.5, bg:'#DDD3EC', c:'#DDD3EC',
+  img:'images/unwind-1.webp', gallery:['images/unwind-2.webp','images/unwind-3.webp','images/unwind-4.webp','images/unwind-5.webp'],
+  bullets:['Reishi, L-theanine, lemon balm','Supports a calm wind-down*','Blackberry, no shaker needed'],
+  copy:"UNWIND blends reishi, L-theanine and lemon balm, calm without a crash, for the stretch between your last class and actually falling asleep.* Blackberry, one or two gummies before bed. No shaker, no timer, just the jar on your nightstand.",
+  ingredients:'Reishi Extract, L-Theanine, Lemon Balm, Passion Flower, Valerian Root, Organic Cane Sugar, Tapioca Syrup, Purified Water, Citrus Pectin, Citric Acid, Blackberry Natural Flavor, Sodium Citrate, Color from Blackberries.',
+  suggestedUse:'Take one (1) to two (2) gummies daily.',
+  warning:'Do not exceed recommended dose. Pregnant or nursing mothers and children under 18 should consult a physician.'
+ }
+];
+window.PRODUCTS_BY_ID = Object.fromEntries(window.PRODUCTS.map(p=>[p.id,p]));
