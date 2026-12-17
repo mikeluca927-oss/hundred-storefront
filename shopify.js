@@ -20,7 +20,17 @@ const Shop = (() => {
     for(const variant of product.variants||[]){
      const variantTitle=variant.title==='Default Title'?'':variant.title;
      const exactId=product.handle+'-'+slug(variant.title);
+     const handle=slug(product.handle);
+     // Shopify handles may include a product-family prefix that is not in Hundred's local IDs
+     // (for example spark-energy-guava-berry vs spark-guava-berry).
      let template=templates.find(t=>!claimed.has(t.id)&&t.id===exactId);
+     if(!template)template=templates.find(t=>{
+      if(claimed.has(t.id))return false;
+      const group=slug(t.group);
+      const localId=slug(t.id);
+      const suffix=group&&localId.startsWith(group+'-')?localId.slice(group.length+1):localId;
+      return t.group&&handle.startsWith(group+'-')&&handle.endsWith('-'+suffix);
+     });
      if(!template)template=templates.find(t=>!claimed.has(t.id)&&t.id===product.handle);
      if(!template)template=templates.find(t=>!claimed.has(t.id)&&t.group===product.handle&&norm(t.variant)===norm(variantTitle));
      // Exact product/variant text is a safe fallback when Shopify handles differ.
