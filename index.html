@@ -81,13 +81,12 @@ a{color:inherit}
  <div id="stage"></div>
  <div id="ui">
   <div class="hd">
-   <a href="#hero" class="logo rise" aria-label="Hundred home"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#fff"/><rect x="34" y="28" width="14" height="64" rx="7" fill="#3A221D"/><rect x="72" y="28" width="14" height="64" rx="7" fill="#3A221D"/><rect x="40" y="57" width="40" height="6" rx="3" fill="#3A221D"/><circle cx="60" cy="40" r="5" fill="#C8202F"/></svg>hundred</a>
+   <a href="#" class="logo rise" aria-label="Hundred home"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#fff"/><rect x="34" y="28" width="14" height="64" rx="7" fill="#3A221D"/><rect x="72" y="28" width="14" height="64" rx="7" fill="#3A221D"/><rect x="40" y="57" width="40" height="6" rx="3" fill="#3A221D"/><circle cx="60" cy="40" r="5" fill="#C8202F"/></svg>hundred</a>
    <div class="tabs rise" id="tabs"><span class="ul" id="ul"></span></div>
    <div class="acct rise"><button type="button" id="cartBtn">Cart<span id="cc">0</span></button><span class="sep">|</span><a href="#shop">Shop all</a></div>
   </div>
   <button type="button" class="shop rise" id="shopNow">SHOP NOW<small id="shopSub"></small></button>
   <button type="button" class="arr rise" id="prev" aria-label="Previous product"><svg viewBox="0 0 28 28"><path d="M24 14H4M12 6l-8 8 8 8"/></svg></button>
-  <button type="button" class="pause-hero rise" id="pauseHero" aria-label="Pause slideshow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg><span>Pause</span></button>
   <button type="button" class="arr rise" id="next" aria-label="Next product"><svg viewBox="0 0 28 28"><path d="M4 14h20M16 6l8 8-8 8"/></svg></button>
  </div>
 </section>
@@ -307,55 +306,39 @@ function layout(){
 }
 function moveUL(i,inst){const t=tabs[i],u=$('ul');if(inst){u.style.transition='none'}u.style.width=t.offsetWidth+'px';u.style.transform=`translateX(${t.offsetLeft}px)`;if(inst){u.offsetWidth;u.style.transition=''}
  tabs.forEach((b,j)=>b.setAttribute('aria-current',j==i?'true':'false'));
- const p=HERO[i];$('shopSub').textContent=`${p.variant} · ${window.HUNDRED.money(p.price)}`;hero.style.background=p.bg}
+ const p=HERO[i];$('shopSub').textContent=`${p.name} · ${p.fn} · $${p.price}`;hero.style.background=p.bg}
 
 /* ---------- transition ---------- */
+const CT=[0,.031,.134,.206,.278,.34,.412,.485,.546,.583,.62,.69,.79,.85,.93,1],CC=[0,.006,.012,.023,.047,.07,.105,.158,.246,.55,.825,.9,.94,.956,.975,1];
+function cover(t){if(t<=0)return 0;if(t>=1)return 1;let i=0;while(CT[i+1]<t)i++;const k=(t-CT[i])/(CT[i+1]-CT[i]),s=3*k*k-2*k*k*k;return CC[i]+(CC[i+1]-CC[i])*s}
 const L=s=>[...s.querySelectorAll('.ly')];
-let paused=false,hovering=false;
+function setX(s,f){L(s).forEach(l=>l.style.transform=`translateX(${f(FAC[l.dataset.l])}px)`)}
+function roll(s,px,U){const bt=s.querySelector('.bt'),r=(+bt.dataset.bw)/2*U;bt.style.transform=`rotate(${px/r*180/Math.PI}deg)`}
 function go(to,dir){
- if(busy||to===cur)return;
- const A=slides[cur],B=slides[to];
- if(RM.matches){A.classList.remove('on');B.classList.add('on');cur=to;moveUL(cur);return}
- busy=true;B.style.visibility='visible';B.style.zIndex=3;
- const start=performance.now(),duration=850;
- B.style.transform=`translateX(${dir*100}%)`;
- const turn=(slide,degrees)=>{slide.querySelector('.bt').style.transform=`perspective(1100px) rotateY(${degrees}deg)`};
- (function frame(now){
-  const progress=Math.min(1,(now-start)/duration);
-  const ease=progress<.5?4*progress**3:1-((-2*progress+2)**3)/2;
-  A.style.transform=`translateX(${-dir*ease*100}%)`;
-  B.style.transform=`translateX(${dir*(1-ease)*100}%)`;
-  turn(A,-dir*ease*18);turn(B,dir*(1-ease)*18);
-  if(progress<1){requestAnimationFrame(frame);return}
-  A.classList.remove('on');B.classList.add('on');cur=to;
-  [A,B].forEach(slide=>{slide.style.transform='';slide.style.visibility='';slide.style.zIndex='';slide.querySelector('.bt').style.transform=''});
-  busy=false;moveUL(cur);
- })(start);
+ if(busy||to===cur)return;const A=slides[cur],B=slides[to];moveUL(to);
+ if(RM.matches){A.classList.remove('on');B.classList.add('on');cur=to;return}
+ busy=true;B.style.visibility='visible';B.style.zIndex=1;A.style.zIndex=2;
+ const U=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--u')),FW=1440*U,t0=performance.now();
+ setX(B,f=>dir*f*FW);roll(B,dir*FAC.bot*FW,U);
+ (function fr(now){const t=(now-t0)/970,c=cover(t);
+  A.style.clipPath=dir>0?`inset(0 ${c*100}% 0 0)`:`inset(0 0 0 ${c*100}%)`;
+  const dispA=-dir*c*.14*FW;setX(A,()=>dispA);roll(A,dispA*FAC.bot,U);
+  let k=Math.min(1,Math.max(0,(t-.5)/.42));k=1-(1-k)*(1-k);
+  const dispB=dir*(1-k)*FAC.bot*FW;setX(B,f=>dir*(1-k)*f*FW);roll(B,dispB,U);
+  if(t<1||k<1)return requestAnimationFrame(fr);
+  [A,B].forEach(s=>{s.style.clipPath='';s.style.zIndex='';s.style.visibility='';L(s).forEach(l=>l.style.transform='');s.querySelector('.bt').style.transform=''});
+  A.classList.remove('on');B.classList.add('on');cur=to;busy=false;
+ })(t0);
 }
 const N=slides.length,touch=()=>last=Date.now();
 $('next').onclick=()=>{touch();go((cur+1)%N,1)};
 $('prev').onclick=()=>{touch();go((cur-1+N)%N,-1)};
-tabs.forEach((button,i)=>button.onclick=()=>{touch();go(i,i>cur?1:-1)});
-addEventListener('keydown',event=>{
- if(document.body.classList.contains('cart')||hero.getBoundingClientRect().bottom<80||event.target.matches('input,textarea,select'))return;
- if(event.key==='ArrowRight'){event.preventDefault();touch();go((cur+1)%N,1)}
- if(event.key==='ArrowLeft'){event.preventDefault();touch();go((cur-1+N)%N,-1)}
-});
+tabs.forEach((b,i)=>b.onclick=()=>{touch();go(i,i>cur?1:-1)});
+addEventListener('keydown',e=>{if(hero.getBoundingClientRect().bottom<80)return;if(e.key=='ArrowRight'){touch();go((cur+1)%N,1)}if(e.key=='ArrowLeft'){touch();go((cur-1+N)%N,-1)}});
 let sx=0,sy=0,down=false;
-hero.addEventListener('pointerdown',event=>{if(event.target.closest('button,a'))return;down=true;sx=event.clientX;sy=event.clientY});
-addEventListener('pointerup',event=>{if(!down)return;down=false;const dx=event.clientX-sx,dy=event.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){touch();go((cur+(dx<0?1:N-1))%N,dx<0?1:-1)}});
-hero.addEventListener('pointercancel',()=>{down=false});
-hero.addEventListener('mouseenter',()=>{hovering=true});
-hero.addEventListener('mouseleave',()=>{hovering=false;touch()});
-hero.addEventListener('focusin',touch);
-$('pauseHero').onclick=()=>{
- paused=!paused;touch();
- $('pauseHero').setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');
- $('pauseHero').innerHTML=paused?'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg><span>Play</span>':'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg><span>Pause</span>';
-};
-setInterval(()=>{
- if(!RM.matches&&!paused&&!hovering&&!hero.contains(document.activeElement)&&document.visibilityState==='visible'&&Date.now()-last>7000&&hero.getBoundingClientRect().bottom>0)go((cur+1)%N,1);
-},1000);
+hero.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;down=true;sx=e.clientX;sy=e.clientY});
+addEventListener('pointerup',e=>{if(!down)return;down=false;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){touch();dx<0?go((cur+1)%N,1):go((cur-1+N)%N,-1)}});
+setInterval(()=>{if(document.visibilityState=='visible'&&Date.now()-last>6000&&hero.getBoundingClientRect().bottom>0)go((cur+1)%N,1)},2600);
 $('shopNow').onclick=()=>{touch();location.href=`product.html?id=${HERO[cur].id}`};
 const resize=new ResizeObserver(layout);resize.observe(hero);
 
