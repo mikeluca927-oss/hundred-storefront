@@ -1,0 +1,32 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/product",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "(?<slug>[a-zA-Z0-9-]+)"
+        }
+      ],
+      "destination": "/p/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/waitlist",
+      "destination": "/join",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/p/:slug",
+      "destination": "/product.html"
+    },
+    {
+      "source": "/join",
+      "destination": "/waitlist.html"
+    }
+  ]
+}

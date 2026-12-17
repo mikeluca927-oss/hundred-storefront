@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><base href="/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hundred</title>
@@ -96,24 +96,23 @@ body.cart #scrim{opacity:1;pointer-events:auto}body.cart #drawer{transform:none}
 <meta name="description" content="Find your next daily ritual. Explore Hundred’s Pilates-inspired everyday supplements.">
 <link rel="stylesheet" href="storefront.css">
 <script defer src="button-feedback.js"></script>
-<script defer src="/site-header.js"></script>
-<link rel="stylesheet" href="/loading.css"></head>
+<script defer src="/site-header.js"></script><link rel="stylesheet" href="/loading.css"></head>
 <body class="product-page">
 <a class="skip-link" href="#pdp">Skip to product details</a>
 <hundred-header></hundred-header>
 
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="index.html#shop">Shop</a><span aria-hidden="true">/</span><span id="productCrumb"></span></nav>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/shop">Shop</a><span aria-hidden="true">/</span><span id="productCrumb"></span></nav>
 <main class="wrap pdp" id="pdp" tabindex="-1"><div aria-hidden="true"><div class="loading-shape loading-product"></div><div class="loading-shape loading-copy"></div><div class="loading-shape loading-copy short"></div></div><div aria-hidden="true"><div class="loading-copy loading-shape"></div><div class="loading-copy loading-shape"></div><div class="loading-copy loading-shape"></div><div class="loading-copy loading-shape"></div></div></main>
-<section class="band related" aria-labelledby="related-title"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Keep exploring</p><h2 id="related-title">A little more <i>Hundred.</i></h2></div><a class="text-link" href="index.html#shop">Shop all</a></div><div class="featured-grid" id="relatedProducts"></div></div></section>
-<footer class="pdp-footer"><a href="index.html">hundred</a><nav aria-label="Footer"><a href="index.html#story">Our story</a><a href="index.html#faq">Good questions</a></nav><span>© 2026 Hundred. All rights reserved.</span></footer>
+<section class="band related" aria-labelledby="related-title"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Keep exploring</p><h2 id="related-title">A little more <i>Hundred.</i></h2></div><a class="text-link" href="/shop">Shop all</a></div><div class="featured-grid" id="relatedProducts"></div></div></section>
+<footer class="pdp-footer"><a href="/">hundred</a><nav aria-label="Footer"><a href="/story">Our story</a><a href="/faq">Good questions</a></nav><span>© 2026 Hundred. All rights reserved.</span></footer>
 
 
 
 <script>
-(async()=>{await Shop.catalog();document.querySelector(".loading-hero")?.remove();document.querySelectorAll("#pdp,#grid,#featuredGrid").forEach(region=>{region.setAttribute("aria-busy","false");region.classList.add("loading-reveal")});
+(async()=>{await Shop.catalog();
 const $=i=>document.getElementById(i);
 const P=window.PRODUCTS,byId=window.PRODUCTS_BY_ID;
-const params=new URLSearchParams(location.search);
+const params=new URLSearchParams(location.search);if(location.pathname.startsWith('/p/'))params.set('id',location.pathname.split('/')[2]);
 const p=params.has('id')?byId[params.get('id')]:P[0];if(!p){$('pdp').textContent='This product is unavailable.';return;}
 document.title=`${p.name} | Hundred`;
 const money=window.HUNDRED.money;
@@ -132,9 +131,9 @@ $('pdp').innerHTML=`
   <h1>${p.name}${p.variant?` <span style="font-size:.5em;color:var(--muted);font-family:var(--sans);font-weight:600">${p.variant}</span>`:''}</h1>
   <p class="tag">${p.tagline}</p>
   <p class="price">${money(p.price)}</p>
-  ${P.filter(product=>product.group===p.group).length>1?`<div class="flavors" aria-label="Choose a flavor">${P.filter(product=>product.group===p.group).map(product=>`<a class="sq${product.id===p.id?' on':''}" href="product.html?id=${product.id}" ${product.id===p.id?'aria-current="page"':''}>${product.flavor||product.variant}</a>`).join('')}</div>`:''}
+  ${P.filter(product=>product.group===p.group).length>1?`<div class="flavors" aria-label="Choose a flavor">${P.filter(product=>product.group===p.group).map(product=>`<a class="sq${product.id===p.id?' on':''}" href="/p/${product.id}" ${product.id===p.id?'aria-current="page"':''}>${product.flavor||product.variant}</a>`).join('')}</div>`:''}
   <ul class="bullets">${(p.bullets||[]).map(b=>`<li>${star()}${b}</li>`).join('')}</ul>
-  <div class="addrow"><a class="btn sq" href="waitlist.html">Join the Waitlist</a></div>
+  <div class="addrow"><a class="btn sq" href="/join">Join the Waitlist</a></div>
   <p class="size">${p.size}</p>
   <p class="desc">${p.copy}</p>
   <div class="panels">
@@ -153,7 +152,7 @@ document.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{$('mainImg
 
 const related=[...P.filter(product=>product.group!==p.group&&product.when===p.when),...P.filter(product=>product.group!==p.group&&product.when!==p.when)];
 const relatedGroups=new Set();
-$('relatedProducts').innerHTML=related.filter(product=>{if(relatedGroups.has(product.group))return false;relatedGroups.add(product.group);return true}).slice(0,3).map(product=>`<a class="related-card" href="product.html?id=${product.id}" style="--product-bg:${product.bg}"><div class="related-image"><img src="${product.img}" alt="${product.name} in ${product.variant}" loading="lazy"></div><h3>${product.word}</h3><p>${product.fn} · ${product.variant}</p><span>${money(product.price)}</span></a>`).join('');
+$('relatedProducts').innerHTML=related.filter(product=>{if(relatedGroups.has(product.group))return false;relatedGroups.add(product.group);return true}).slice(0,3).map(product=>`<a class="related-card" href="/p/${product.id}" style="--product-bg:${product.bg}"><div class="related-image"><img src="${product.img}" alt="${product.name} in ${product.variant}" loading="lazy"></div><h3>${product.word}</h3><p>${product.fn} · ${product.variant}</p><span>${money(product.price)}</span></a>`).join('');
 })();
 </script>
 </body>

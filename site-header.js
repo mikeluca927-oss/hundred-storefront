@@ -9,7 +9,7 @@ class HundredHeader extends HTMLElement {
  .links{display:flex;align-items:center;gap:clamp(12px,2vw,32px);font:700 11px/1.3 Manrope,system-ui,sans-serif}
  a:hover,a:focus-visible{color:#a92535;text-decoration:underline;text-underline-offset:4px}
  a:active{opacity:.72}
- </style><nav aria-label="Main navigation"><a class="brand" href="/" aria-label="Hundred home">hundred✳</a><div class="links"><a href="/#shop">Shop</a><a href="/quiz.html">Quiz</a><a href="/waitlist.html">Waitlist</a></div></nav>`;
+ </style><nav aria-label="Main navigation"><a class="brand" href="/" aria-label="Hundred home">hundred✳</a><div class="links"><a href="/shop">Shop</a><a href="/quiz">Quiz</a><a href="/join">Waitlist</a></div></nav>`;
  }
 }
 customElements.define('hundred-header',HundredHeader);
