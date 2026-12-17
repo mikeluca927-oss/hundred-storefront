@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#FFF9F6">
+<title>Routine | Hundred</title>
+<meta name="description" content="Meet Hundred. Everyday supplements for your first sip, final stretch and everything in between. Find your daily feel-good.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
+<script src="products.js"></script><script src="shopify.js"></script>
+<style>
+:root{color-scheme:light dark;--milk:light-dark(#FFF9F6,#1E1412);--blush:light-dark(#FBE7E9,#2C1C1A);--ballet:light-dark(#F2C4CB,#5A2F36);--cocoa:light-dark(#3A221D,#F8E6E3);--muted:light-dark(#7A5A53,#C9ADA7);--cherry:light-dark(#C8202F,#FF6B74);--oncherry:light-dark(#FFF9F6,#1E1412);--butter:light-dark(#F4E3A8,#6B5A22);--line:light-dark(#E6CFCB,#3E2B28);--serif:"Instrument Serif",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;--u:1px;--n:1px;--fy:0px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--milk);color:var(--cocoa);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cherry);outline-offset:3px}
+.sq{border-radius:var(--r,28px)}
+@supports (corner-shape:squircle){.sq{corner-shape:squircle;border-radius:calc(var(--r,28px)*1.6)}}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border:0;background:var(--cherry);color:var(--oncherry);font-weight:700;font-size:15px;text-decoration:none;--r:24px}
+.btn.ghost{background:transparent;color:var(--cocoa);box-shadow:inset 0 0 0 1.5px var(--cocoa)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.waitlist-form{display:flex;gap:10px;width:min(100%,560px);margin:8px auto 0;justify-content:center}
+.waitlist-form input[type=email]{flex:1;min-width:0;min-height:52px;border:1px solid #C8202F66;border-radius:24px;background:#FFF9F6;color:#3A221D;padding:0 20px;font:500 14px var(--sans)}
+.waitlist-form input[type=email]::placeholder{color:#9C716F}
+.waitlist-form .btn{white-space:nowrap;min-height:52px}
+.waitlist-honeypot{position:absolute!important;left:-5000px!important;width:1px!important;height:1px!important;opacity:0!important}
+@media(max-width:600px){.waitlist-form{flex-direction:column}.waitlist-form .btn{width:100%}}
+</style>
+<link rel="stylesheet" href="storefront.css">
+<script defer src="button-feedback.js"></script>
+</head>
+<body><nav class="shop-nav" aria-label="Main navigation"><a class="nav-wordmark" href="/" aria-label="Hundred home">hundred</a><div class="nav-links"><a href="/shop">Shop all</a><a href="/story">Our story</a><a href="/quiz">The Mat Match</a></div><a class="nav-waitlist" href="/join">Join the Waitlist</a></nav><a class="text-link" style="margin:12px 4vw" href="/">← Home</a><main><section class="band moments" id="moments" aria-labelledby="moments-title">
+ <div class="wrap">
+  <div class="section-head center"><p class="eyebrow">A routine, on your terms</p><h2 id="moments-title">What’s your <i>moment?</i></h2><p>Early class. Long day. Slow evening.<br>Find a little something for yours.</p></div>
+  <div class="moment-grid">
+   <a class="moment-card morning" href="/shop?moment=before"><div class="moment-top"><span>01 / Before class</span><span class="round-arrow" aria-hidden="true">↗</span></div><h3>Ready, set,<br><i>you.</i></h3><div class="moment-art" id="momentBefore" aria-hidden="true"></div><span class="moment-caption">Your morning lineup</span></a>
+   <a class="moment-card movement" href="/shop?moment=after"><div class="moment-top"><span>02 / After class</span><span class="round-arrow" aria-hidden="true">↗</span></div><h3>Shake up<br>your <i>routine.</i></h3><div class="moment-art" id="momentAfter" aria-hidden="true"></div><span class="moment-caption">Meet your post-class picks</span></a>
+   <a class="moment-card evening" href="/shop?moment=bed"><div class="moment-top"><span>03 / Wind down</span><span class="round-arrow" aria-hidden="true">↗</span></div><h3>Less rush.<br>More <i>ritual.</i></h3><div class="moment-art" id="momentBed" aria-hidden="true"></div><span class="moment-caption">Make time for the slow part</span></a>
+  </div>
+ </div>
+</section>
+<section class="band" id="routine" aria-labelledby="routine-title">
+ <div class="wrap"><div class="section-head center"><p class="eyebrow">No perfect routine required</p><h2 id="routine-title">A little ritual.<br>A whole lot of <i>you.</i></h2><p>Start with one thing you look forward to.<br>Let the rest find its rhythm.</p></div><div class="steps" id="steps"></div></div>
+</section></main><footer class="band"><div class="wrap"><div class="ft"><div class="footer-intro"><a class="footer-wordmark" href="/" aria-label="Hundred home">hundred<span aria-hidden="true">✳</span></a><p>For your first sip, final stretch<br>and everything in between.</p></div><div><h3>Find your feel-good</h3><ul><li><a href="/shop">Shop all</a></li><li><a href="/shop?moment=before">Before class</a></li><li><a href="/shop?moment=after">After class</a></li><li><a href="/shop?moment=bed">Wind down</a></li></ul></div><div><h3>A little more Hundred</h3><ul><li><a href="/story">Our story</a></li><li><a href="/routine">Build a routine</a></li><li><a href="/stack">The Studio Stack</a></li><li><a href="/faq">Questions, answered</a></li></ul></div></div><div class="footer-bottom"><span>Do your hundred.</span><span>© 2026 Hundred. All rights reserved.</span></div><p class="fine">*These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.</p></div></footer><script src="/page.js"></script></body></html>

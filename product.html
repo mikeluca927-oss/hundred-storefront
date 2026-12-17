@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><base href="/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hundred</title>
@@ -100,15 +100,15 @@ body.cart #scrim{opacity:1;pointer-events:auto}body.cart #drawer{transform:none}
 <body class="product-page">
 <a class="skip-link" href="#pdp">Skip to product details</a>
 <header>
- <a class="logo" href="index.html"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#A92535"/><rect x="34" y="28" width="14" height="64" rx="7" fill="#FFF9F6"/><rect x="72" y="28" width="14" height="64" rx="7" fill="#FFF9F6"/><rect x="40" y="57" width="40" height="6" rx="3" fill="#FFF9F6"/><circle cx="60" cy="40" r="5" fill="#F2C4CB"/></svg>hundred</a>
- <a class="back" href="index.html#shop">&larr; Back to shop</a>
- <a class="back" href="waitlist.html">Join the Waitlist</a>
+ <a class="logo" href="/"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#A92535"/><rect x="34" y="28" width="14" height="64" rx="7" fill="#FFF9F6"/><rect x="72" y="28" width="14" height="64" rx="7" fill="#FFF9F6"/><rect x="40" y="57" width="40" height="6" rx="3" fill="#FFF9F6"/><circle cx="60" cy="40" r="5" fill="#F2C4CB"/></svg>hundred</a>
+ <a class="back" href="/shop">&larr; Back to shop</a>
+ <a class="back" href="/join">Join the Waitlist</a>
 </header>
 
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="index.html#shop">Shop</a><span aria-hidden="true">/</span><span id="productCrumb"></span></nav>
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/shop">Shop</a><span aria-hidden="true">/</span><span id="productCrumb"></span></nav>
 <main class="wrap pdp" id="pdp" tabindex="-1"></main>
-<section class="band related" aria-labelledby="related-title"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Keep exploring</p><h2 id="related-title">A little more <i>Hundred.</i></h2></div><a class="text-link" href="index.html#shop">Shop all</a></div><div class="featured-grid" id="relatedProducts"></div></div></section>
-<footer class="pdp-footer"><a href="index.html">hundred</a><nav aria-label="Footer"><a href="index.html#story">Our story</a><a href="index.html#faq">Good questions</a></nav><span>© 2026 Hundred. All rights reserved.</span></footer>
+<section class="band related" aria-labelledby="related-title"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Keep exploring</p><h2 id="related-title">A little more <i>Hundred.</i></h2></div><a class="text-link" href="/shop">Shop all</a></div><div class="featured-grid" id="relatedProducts"></div></div></section>
+<footer class="pdp-footer"><a href="/">hundred</a><nav aria-label="Footer"><a href="/story">Our story</a><a href="/faq">Good questions</a></nav><span>© 2026 Hundred. All rights reserved.</span></footer>
 
 
 
@@ -116,7 +116,7 @@ body.cart #scrim{opacity:1;pointer-events:auto}body.cart #drawer{transform:none}
 (async()=>{await Shop.catalog();
 const $=i=>document.getElementById(i);
 const P=window.PRODUCTS,byId=window.PRODUCTS_BY_ID;
-const params=new URLSearchParams(location.search);
+const params=new URLSearchParams(location.search);if(location.pathname.startsWith('/p/'))params.set('id',location.pathname.split('/')[2]);
 const p=params.has('id')?byId[params.get('id')]:P[0];if(!p){$('pdp').textContent='This product is unavailable.';return;}
 document.title=`${p.name} | Hundred`;
 const money=window.HUNDRED.money;
@@ -135,9 +135,9 @@ $('pdp').innerHTML=`
   <h1>${p.name}${p.variant?` <span style="font-size:.5em;color:var(--muted);font-family:var(--sans);font-weight:600">${p.variant}</span>`:''}</h1>
   <p class="tag">${p.tagline}</p>
   <p class="price">${money(p.price)}</p>
-  ${P.filter(product=>product.group===p.group).length>1?`<div class="flavors" aria-label="Choose a flavor">${P.filter(product=>product.group===p.group).map(product=>`<a class="sq${product.id===p.id?' on':''}" href="product.html?id=${product.id}" ${product.id===p.id?'aria-current="page"':''}>${product.flavor||product.variant}</a>`).join('')}</div>`:''}
+  ${P.filter(product=>product.group===p.group).length>1?`<div class="flavors" aria-label="Choose a flavor">${P.filter(product=>product.group===p.group).map(product=>`<a class="sq${product.id===p.id?' on':''}" href="/p/${product.id}" ${product.id===p.id?'aria-current="page"':''}>${product.flavor||product.variant}</a>`).join('')}</div>`:''}
   <ul class="bullets">${(p.bullets||[]).map(b=>`<li>${star()}${b}</li>`).join('')}</ul>
-  <div class="addrow"><a class="btn sq" href="waitlist.html">Join the Waitlist</a></div>
+  <div class="addrow"><a class="btn sq" href="/join">Join the Waitlist</a></div>
   <p class="size">${p.size}</p>
   <p class="desc">${p.copy}</p>
   <div class="panels">
@@ -156,7 +156,7 @@ document.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{$('mainImg
 
 const related=[...P.filter(product=>product.group!==p.group&&product.when===p.when),...P.filter(product=>product.group!==p.group&&product.when!==p.when)];
 const relatedGroups=new Set();
-$('relatedProducts').innerHTML=related.filter(product=>{if(relatedGroups.has(product.group))return false;relatedGroups.add(product.group);return true}).slice(0,3).map(product=>`<a class="related-card" href="product.html?id=${product.id}" style="--product-bg:${product.bg}"><div class="related-image"><img src="${product.img}" alt="${product.name} in ${product.variant}" loading="lazy"></div><h3>${product.word}</h3><p>${product.fn} · ${product.variant}</p><span>${money(product.price)}</span></a>`).join('');
+$('relatedProducts').innerHTML=related.filter(product=>{if(relatedGroups.has(product.group))return false;relatedGroups.add(product.group);return true}).slice(0,3).map(product=>`<a class="related-card" href="/p/${product.id}" style="--product-bg:${product.bg}"><div class="related-image"><img src="${product.img}" alt="${product.name} in ${product.variant}" loading="lazy"></div><h3>${product.word}</h3><p>${product.fn} · ${product.variant}</p><span>${money(product.price)}</span></a>`).join('');
 })();
 </script>
 </body>

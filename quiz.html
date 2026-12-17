@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><base href="/">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#FFF9F6">
-<title>Your Hundred Routine | Find Your Daily Feel-Good</title>
+<title>The Mat Match | Hundred Quiz</title>
 <meta name="description" content="Take the Hundred routine quiz and find the everyday supplements that fit your rhythm.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,9 +16,9 @@
 </style>
 </head>
 <body>
-<header class="top"><a class="logo" href="index.html">hundred✳</a><a href="index.html">Back to Hundred ↗</a></header>
+<header class="top"><a class="logo" href="/">hundred✳</a><a href="/">Back to Hundred ↗</a></header>
 <main class="shell">
-<section class="intro" id="intro"><p class="eyebrow">A little more you, every day</p><h1>Find your daily<br><i>feel-good.</i></h1><p>A few quick questions. A routine that fits your real life. Let's find your Hundred.</p></section>
+<section class="intro" id="intro"><p class="eyebrow">A little more you, every day</p><h1>The Mat <i>Match.</i></h1><p>A few quick questions. A routine that fits your real life. Let's find your Hundred.</p></section>
 <section class="quiz-card" id="quiz" aria-live="polite">
 <div class="progress-meta"><span id="stepLabel">Question 01 of 05</span><span id="percent">20% complete</span></div><div class="track"><div class="fill" id="fill"></div></div>
 <div id="questionArea"></div>
@@ -27,11 +27,11 @@
 <section id="result" class="hidden">
 <div class="result-head"><p class="eyebrow">Your Hundred routine</p><h1>A little rhythm.<br><i>A lot of you.</i></h1><p id="resultCopy">Here's a place to start, based on what you told us.</p></div>
 <div class="results" id="resultProducts"></div>
-<div class="result-actions"><p>Want first dibs when your picks arrive?</p><a class="primary" href="waitlist.html">Join the Waitlist</a><button class="restart" id="restart" type="button">Retake the quiz</button></div>
+<div class="result-actions"><p>Want first dibs when your picks arrive?</p><a class="primary" href="/join">Join the Waitlist</a><button class="restart" id="restart" type="button">Retake the quiz</button></div>
 <p class="disclaimer">Your results are a lifestyle-based product discovery guide, not medical advice or a health assessment. Review each product's ingredients, directions and warnings. Ask a healthcare professional before starting or combining supplements, especially if you take medication, have a health condition, or are pregnant or nursing.</p>
 </section>
 </main>
-<footer class="foot">Do your hundred. ✳ <a href="index.html">Explore the lineup</a></footer>
+<footer class="foot">Do your hundred. ✳ <a href="/">Explore the lineup</a></footer>
 <script>
 (function(){
 const questions=[
@@ -73,7 +73,7 @@ if(!picks.length)picks=['hydrate','form'];return picks;
 }
 function showResults(){
 const picks=rank();const all=window.PRODUCTS||[];const chosen=picks.map(k=>({meta:productMap[k],p:all.find(p=>p.id===productMap[k].id)})).filter(x=>x.p);
-$('resultProducts').innerHTML=chosen.map(({meta,p})=>'<article class="product"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy"><p class="tag">'+meta.label+'</p><h3>'+p.word+'</h3><p>'+(p.variant||p.base||p.tagline)+'</p><a href="product.html?id='+p.id+'">Meet '+p.word+' ↗</a></article>').join('');
+$('resultProducts').innerHTML=chosen.map(({meta,p})=>'<article class="product"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy"><p class="tag">'+meta.label+'</p><h3>'+p.word+'</h3><p>'+(p.variant||p.base||p.tagline)+'</p><a href="/p/'+p.id+'">Meet '+p.word+' ↗</a></article>').join('');
 $('resultCopy').textContent=answers[2]==='simple'?'Your answers point to one easy place to start.':answers[2]==='stack'?'A few little rituals for different parts of your day.':'A couple of ideas to make your everyday feel-good.';
 $('intro').classList.add('hidden');$('quiz').classList.add('hidden');$('result').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
 }
