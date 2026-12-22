@@ -55,6 +55,13 @@ a{color:inherit}
 .pc>div{width:100%;height:100%;animation:bob var(--d,4s) ease-in-out var(--dl,0s) infinite alternate;transform:rotate(var(--rt,0deg))}
 .pc svg,.bt svg{display:block;width:100%;height:100%;overflow:visible}
 .bt img{display:block;width:100%;height:100%;object-fit:contain}
+.float,.float-art{width:100%;height:100%}
+.float{animation:float 2.6s ease-in-out infinite alternate;will-change:transform}
+.float-art{filter:drop-shadow(calc(12*var(--u)) calc(20*var(--u)) calc(24*var(--u)) rgba(70,30,40,.2))}
+.float-art{position:relative}.spin{position:absolute;inset:0;width:100%;height:100%;display:none}
+.bt-shd{animation:float-shd 2.6s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(calc(5*var(--u))) rotate(-.8deg)}to{transform:translateY(calc(-15*var(--u))) rotate(.8deg)}}
+@keyframes float-shd{from{transform:scale(1);opacity:1}to{transform:scale(.86);opacity:.6}}
 .corner .pc{filter:blur(calc(9*var(--u)))}
 .corner .pc>div{animation:none}
 @keyframes bob{from{transform:translateY(calc(-7*var(--u))) rotate(calc(var(--rt,0deg) - 3deg))}to{transform:translateY(calc(7*var(--u))) rotate(calc(var(--rt,0deg) + 3deg))}}
