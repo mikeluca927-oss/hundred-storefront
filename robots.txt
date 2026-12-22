@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://hundrednutrition.com/sitemap.xml
+Sitemap: https://www.hundrednutrition.com/sitemap.xml
