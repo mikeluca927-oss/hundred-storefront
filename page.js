@@ -76,7 +76,7 @@ const FAC={word:.40,shd:.30,bot:.15,fruit:.55,corner:.75};
 
 /* ---------- build hero ---------- */
 const stage=$('stage'),hero=$('hero');
-const GEO={'form-vanilla':[0.3200,1.7793,3.6000,1.3600,2.8443,0.9920],'hydrate':[0.2100,1.6648,3.5500,1.3411,2.6198,0.9920],'greens':[0.1900,1.1374,3.4700,1.3109,2.0524,0.9920],'glow':[0.4200,2.6501,4.1900,1.5829,3.6001,0.8000],'spark-strawberry':[0.2100,1.6648,3.5500,1.3411,2.6198,0.9920],'core':[0.1900,1.8854,3.7000,1.3978,2.8204,0.9920]},CAM=10,RAD=1.004;
+const GEO={'form-vanilla':[0.3100,1.7693,3.6400,1.3751,3.7693,1.0267],'hydrate':[0.2300,1.6848,3.5500,1.3411,3.3348,1.0267],'greens':[0.2400,1.1874,3.4700,1.3109,3.1374,1.0267],'glow':[0.3900,2.6201,4.1900,1.5829,2.3201,0.8280],'spark-strawberry':[0.2300,1.6848,3.5500,1.3411,3.3348,1.0267],'core':[0.1650,1.8604,3.7000,1.3978,2.8104,1.0267]},CAM=24,RAD=1.004;
 const SPIN=new WeakMap();let GL=null;
 const px=v=>`calc(${v}*var(--u))`;
 HERO.forEach((p,i)=>{
@@ -85,7 +85,7 @@ HERO.forEach((p,i)=>{
  s.innerHTML=`<div class="frame">
  <div class="ly" data-l="word"><div class="word">${p.word}</div></div>
  <div class="ly" data-l="shd">${SHD.filter((_,j)=>j!==1).map(([cx,cy,w,h])=>`<div class="shd" style="left:${px(cx-w/2)};top:${px(cy-h/2)};width:${px(w)};height:${px(h)}"></div>`).join('')}</div>
- <div class="ly" data-l="bot"><div class="shd bt-shd" style="left:${px(SHD[1][0]-SHD[1][2]/2)};top:${px(SHD[1][1]-SHD[1][3]/2)};width:${px(SHD[1][2])};height:${px(SHD[1][3])}"></div><div class="bt" data-bw="${bw}" style="left:${px(bx)};top:${px(by)};width:${px(bw)};height:${px(bw)}"><div class="float"><div class="float-art">${GEO[p.id]?`<img src="/images/hero-${p.id}.webp" alt="${p.name}${p.variant?` in ${p.variant}`:''}" decoding="async">`:draw(p,true)}</div></div></div></div>
+ <div class="ly" data-l="bot"><div class="shd bt-shd" style="left:${px(SHD[1][0]-SHD[1][2]/2)};top:${px(SHD[1][1]-SHD[1][3]/2)};width:${px(SHD[1][2])};height:${px(SHD[1][3])}"></div><div class="bt" data-bw="${bw}" style="left:${px(bx)};top:${px(by)};width:${px(bw)};height:${px(bw)}"><div class="float"><div class="float-art">${GEO[p.id]?`<img src="/images/hero-${p.id}.webp?v=2" alt="${p.name}${p.variant?` in ${p.variant}`:''}" decoding="async">`:draw(p,true)}</div></div></div></div>
  <div class="ly" data-l="fruit">${POS.filter(q=>q[3]=='fruit').map((q,j)=>pc((KIT[p.id]||KIT.glow)[j],q,ROT[j])).join('')}</div>
  <div class="ly corner" data-l="corner">${POS.filter(q=>q[3]=='corner').map((q,j)=>pc((KIT[p.id]||KIT.glow)[5+j],q,ROT[5+j])).join('')}</div></div>`;
  stage.appendChild(s);
@@ -135,7 +135,7 @@ function glx(){
   float th=mod(atan(P.x,P.z)+a+3.14159265,6.2831853)-3.14159265,u=th/(6.2831853*cov)+.5;if(u<0.||u>1.)return vec4(0.);
   return vec4(lin(texture2D(L,vec2(u,(P.y-y0)/(y1-y0))).rgb),1.);}
  void main(){vec4 j=texture2D(J,q);vec4 s=vec4(0.);for(int i=0;i<3;i++)for(int k=0;k<3;k++)s+=lab(vec2(float(i)-1.,float(k)-1.)/3.);s/=9.;
-  vec3 b=j.a>0.?j.rgb/j.a:vec3(0.);vec3 bl=lin(b);vec3 c=bl*(1.-s.a)+min(vec3(1.),bl*1.24)*s.rgb;
+  vec3 b=j.a>0.?j.rgb/j.a:vec3(0.);vec3 bl=lin(b);vec3 c=bl*(1.-s.a)+min(vec3(1.),bl*1.27)*s.rgb;
   gl_FragColor=vec4(pow(c,vec3(1./2.2))*j.a,j.a);}`;
  const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.warn(g.getShaderInfoLog(o));return o},P=g.createProgram();
  g.attachShader(P,sh(g.VERTEX_SHADER,V));g.attachShader(P,sh(g.FRAGMENT_SHADER,F));g.linkProgram(P);if(!g.getProgramParameter(P,g.LINK_STATUS))return GL=false;g.useProgram(P);
@@ -150,7 +150,7 @@ function tex(im,pre,pot){const {g,an}=GL,t=g.createTexture();let src=im;if(pot){
 async function spinner(s){
  const id=HERO[slides.indexOf(s)].id,G=GEO[id],img=s.querySelector('.float-art img');if(SPIN.has(s)||!G||!img||!glx())return;SPIN.set(s,null);
  const ld=u=>{const i=new Image();i.src=u;return i.decode().then(()=>i)};
- try{const [j,l]=await Promise.all([ld(`/images/hero-${id}-blank.webp`),ld(`/images/label-${id}.webp`)]);const cv=document.createElement('canvas');cv.className='spin';cv.setAttribute('aria-hidden','true');img.parentNode.appendChild(cv);
+ try{const [j,l]=await Promise.all([ld(`/images/hero-${id}-blank.webp?v=2`),ld(`/images/label-${id}.webp`)]);const cv=document.createElement('canvas');cv.className='spin';cv.setAttribute('aria-hidden','true');img.parentNode.appendChild(cv);
   const v={cv,x:cv.getContext('2d'),img,G,J:tex(j,true,false),L:tex(l,false,true),n:0};size(v);turn(v,0);cv.style.display='block';img.style.visibility='hidden';SPIN.set(s,v)}catch(_){}
 }
 function size(v){const n=Math.min(1200,Math.round((v.img.parentNode.clientWidth||400)*Math.min(devicePixelRatio||1,2)));if(n!==v.n){v.n=v.cv.width=v.cv.height=n}}
