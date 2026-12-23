@@ -30,14 +30,26 @@ const css=`
 .bag-foot .btn{width:100%;margin-top:14px}
 .bag-fine{text-align:center;font-size:11px;color:var(--muted,#7A5A53);margin:10px 0 0;line-height:1.5}
 .bag-err{text-align:center;color:var(--cherry,#C8202F);font-size:13px;font-weight:600;margin:8px 0 0}
-.buy{display:grid;gap:10px;width:100%;max-width:420px;margin:0 auto}
-.buy-opt{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;text-align:center;padding:14px 16px;border:1.5px solid var(--line,#E6CFCB);border-radius:18px;cursor:pointer;background:#fff;color:#3A221D;font-size:14px;text-align:left}
-.buy-opt input{accent-color:#C8202F;margin-right:10px}
-.buy-opt.on{border-color:var(--cherry,#C8202F);box-shadow:0 0 0 1px var(--cherry,#C8202F)}
-.buy-opt small{display:block;color:#7A5A53;font-size:12px}
-.buy-opt .buy-tag{background:var(--butter,#F4E3A8);color:#3A221D;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:800;margin-left:6px}
-.buy .btn{width:100%}
-.kit select{width:100%;min-height:44px;border-radius:14px;border:1px solid var(--line,#E6CFCB);padding:0 12px;font:500 14px var(--sans,Manrope,sans-serif);background:#fff;color:#3A221D}
+.buy{display:grid;gap:10px;width:100%;max-width:460px;margin:0 auto;text-align:left}
+.plan{display:block;padding:14px 16px;border:1.5px solid var(--line,#E6CFCB);border-radius:18px;cursor:pointer;background:#fff;color:#3A221D;font-size:14px;position:relative}
+.plan.on{border-color:var(--cherry,#C8202F);box-shadow:0 0 0 1px var(--cherry,#C8202F)}
+.plan input{position:absolute;left:14px;top:18px;accent-color:#C8202F;margin:0}
+.plan-top{display:flex;justify-content:space-between;gap:12px;padding-left:28px}
+.plan-name b{font-size:15px}.plan-name small,.plan-price small{display:block;color:#7A5A53;font-size:12px;margin-top:3px}
+.plan-price{text-align:right;white-space:nowrap}.plan-price s{color:#7A5A53;font-size:13px}.plan-price .sale{color:var(--cherry,#C8202F);font-size:15px}
+.buy-tag{white-space:nowrap;background:var(--butter,#F4E3A8);color:#3A221D;border-radius:8px;padding:2px 7px;font-size:12px;font-weight:800}
+.plan-perks{list-style:none;margin:12px 0 0;padding:10px 0 0 28px;border-top:1px solid var(--line,#E6CFCB);font-size:13px;display:grid;gap:4px}
+.plan-perks li::before{content:"\\2713";color:var(--cherry,#C8202F);margin-right:8px;font-weight:800}
+.plan:not(.on) .plan-perks{display:none}
+.buy-row{display:flex;gap:10px;align-items:stretch}
+.qty{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--line,#E6CFCB);border-radius:24px;padding:0 6px;background:#fff}
+.qty button{width:34px;height:44px;border:0;background:none;font-size:18px;cursor:pointer;color:#3A221D}
+.qty [data-qv]{min-width:18px;text-align:center;font-weight:700}
+.buy-go{flex:1}
+.kit .plan-price s{display:none}.kit .buy-go{font-size:13px;padding:0 12px}
+.save-badge{position:absolute;top:18px;left:18px;width:66px;height:66px;border-radius:50%;background:var(--cherry,#C8202F);color:#FFF9F6;display:grid;place-items:center;text-align:center;font:400 18px/1 var(--serif,"Instrument Serif",Georgia,serif);z-index:2}
+.gal .main{position:relative}
+.kit .kit-pick select{width:100%;min-height:44px;border-radius:14px;border:1px solid var(--line,#E6CFCB);padding:0 12px;font:500 14px var(--sans,Manrope,sans-serif);background:#fff;color:#3A221D}
 .kits-head{text-align:center}.kits{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:28px}
 .kit{background:var(--blush,#FBE7E9);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:10px;text-align:center;align-items:stretch}
 .kit h3{font:400 32px/1 var(--serif,"Instrument Serif",Georgia,serif);margin:0}
@@ -88,34 +100,48 @@ bag.addEventListener('click',async e=>{
 function toast(msg){const t=document.createElement('div');t.className='toast-added';t.setAttribute('role','status');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),1800)}
 function add(line,label){H.addToBag(line);toast(`${label} added to your bag`);open()}
 
-/* ---------- product page purchase box ---------- */
+/* ---------- purchase box (layout modeled on the reference PDP) ---------- */
+const servings=p=>{const m=/(\d+)\s*servings/i.exec(p?.size||'');return m?Number(m[1]):0};
+function plans(name,price,perServing){
+ const sub=H.round(price*(1-H.subscribeDiscount)),pct=Math.round(H.subscribeDiscount*100);
+ const per=v=>perServing?`<small>${money(v/perServing)}/serving</small>`:'';
+ return `<label class="plan on"><input type="radio" name="${name}" value="sub" checked>
+  <span class="plan-top"><span class="plan-name"><b>Subscribe &amp; <span class="buy-tag">Save ${pct}%</span></b><small>Delivered every 30 days</small></span>
+  <span class="plan-price"><span><s>${money(price)}</s> <b class="sale">${money(sub)}</b></span>${per(sub)}</span></span>
+  <ul class="plan-perks"><li>${pct}% off every delivery</li><li>Free shipping on orders over ${money(H.shipping.freeOver).replace('.00','')}</li><li>Modify or cancel anytime</li></ul></label>
+ <label class="plan"><input type="radio" name="${name}" value="one">
+  <span class="plan-top"><span class="plan-name"><b>One-Time Purchase</b><small>Delivered once</small></span>
+  <span class="plan-price"><b>${money(price)}</b>${per(price)}</span></span></label>
+ <div class="buy-row"><span class="qty"><button type="button" data-q="-1" aria-label="Decrease quantity">−</button><span data-qv aria-live="polite">1</span><button type="button" data-q="1" aria-label="Increase quantity">+</button></span>
+ <button class="btn sq buy-go" type="button" data-add data-price="${price}">Subscribe &amp; Save · ${money(sub)}</button></div>`;
+}
+function syncBox(box){
+ const sub=box.querySelector('input[type=radio]:checked')?.value==='sub';const q=Number(box.querySelector('[data-qv]')?.textContent||1);
+ box.querySelectorAll('.plan').forEach(pl=>pl.classList.toggle('on',pl.querySelector('input').checked));
+ const go=box.querySelector('.buy-go'),price=Number(go.dataset.price);const each=sub?H.round(price*(1-H.subscribeDiscount)):price;
+ go.textContent=(sub?'Subscribe & Save':'Add to bag')+' · '+money(H.round(each*q));
+}
 window.HundredBuy={
- productBox(p){
-  const one=p.price,sub=H.round(p.price*(1-H.subscribeDiscount));
-  return `<div class="buy" data-buy="${esc(p.id)}">
-  <label class="buy-opt on"><span><input type="radio" name="plan" value="sub" checked>Subscribe &amp; Save<span class="buy-tag">10% OFF</span><small>Ships monthly. Skip or cancel anytime.</small></span><b>${money(sub)}</b></label>
-  <label class="buy-opt"><span><input type="radio" name="plan" value="one">One-time purchase</span><b>${money(one)}</b></label>
-  <button class="btn sq" type="button" data-add>Add to bag</button></div>`;
- },
+ productBox(p){return `<div class="buy" data-buy="${esc(p.id)}">${plans('plan',p.price,servings(p))}</div>`},
  kitCard(kit){
   const value=H.kitValue(kit);
   const selects=kit.items.map(slot=>{const opts=H.slotOptions(slot);return opts.length>1?`<label class="kit-pick">${esc(opts[0].word)} flavor<select data-slot="${esc(slot)}">${opts.map(o=>`<option value="${esc(o.id)}">${esc(o.flavor||o.variant)}</option>`).join('')}</select></label>`:''}).join('');
   return `<article class="kit" data-kit="${esc(kit.id)}"><h3>${esc(kit.name)}</h3><p>${esc(kit.note)}</p><p class="kit-price">${money(kit.price)}<s>${money(value)}</s></p>${selects}
-  <div class="buy"><label class="buy-opt on"><span><input type="radio" name="plan-${esc(kit.id)}" value="sub" checked>Subscribe &amp; Save<span class="buy-tag">10% OFF</span><small>Ships monthly. Skip or cancel anytime.</small></span><b>${money(H.round(kit.price*(1-H.subscribeDiscount)))}</b></label>
-  <label class="buy-opt"><span><input type="radio" name="plan-${esc(kit.id)}" value="one">One-time purchase</span><b>${money(kit.price)}</b></label>
-  <button class="btn sq" type="button" data-add>Add to bag</button></div></article>`;
+  <div class="buy">${plans('plan-'+kit.id,kit.price,0)}</div></article>`;
  },
  quickAdd(p){return `<button class="quick-add" type="button" data-quick="${esc(p.id)}" aria-label="Add ${esc(p.name)} ${esc(p.variant||'')} to bag">Add to bag</button>`}
 };
-document.addEventListener('change',e=>{const opt=e.target.closest('.buy-opt');if(opt){opt.parentElement.querySelectorAll('.buy-opt').forEach(o=>o.classList.toggle('on',o.contains(e.target)))}});
+document.addEventListener('change',e=>{const box=e.target.closest('.buy');if(box)syncBox(box)});
 document.addEventListener('click',e=>{
+ const qb=e.target.closest('[data-q]');if(qb){const box=qb.closest('.buy');const v=box.querySelector('[data-qv]');v.textContent=Math.min(20,Math.max(1,Number(v.textContent)+Number(qb.dataset.q)));return syncBox(box)}
  const quick=e.target.closest('[data-quick]');if(quick){e.preventDefault();const p=byId[quick.dataset.quick];return add({id:p.id,sub:false,qty:1},p.word||p.name)}
  const btn=e.target.closest('[data-add]');if(!btn)return;
- const box=btn.closest('[data-buy],[data-kit]');const sub=box.querySelector('input[type=radio]:checked')?.value==='sub';
+ const box=btn.closest('[data-buy],[data-kit]');const sub=box.querySelector('input[type=radio]:checked')?.value==='sub';const qty=Number(box.querySelector('[data-qv]')?.textContent||1);
  if(box.dataset.kit){const kit=H.kit(box.dataset.kit);const picks={};box.querySelectorAll('select[data-slot]').forEach(s=>picks[s.dataset.slot]=s.value);
-  return add({kit:kit.id,picks,sub,qty:1},kit.short)}
- const p=byId[box.dataset.buy];add({id:p.id,sub,qty:1},p.word||p.name);
+  return add({kit:kit.id,picks,sub,qty},kit.short)}
+ const p=byId[box.dataset.buy];add({id:p.id,sub,qty},p.word||p.name);
 });
+addEventListener('DOMContentLoaded',()=>{const m=document.querySelector('.product-page .gal .main');if(m&&!m.querySelector('.save-badge'))m.insertAdjacentHTML('beforeend',`<span class="save-badge" aria-hidden="true">${Math.round(H.subscribeDiscount*100)}%<br>OFF</span>`)});
 if(new URLSearchParams(location.search).get('bag')==='open')addEventListener('load',open);
 render();
 })();

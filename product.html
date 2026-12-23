@@ -150,7 +150,7 @@ $('pdp').innerHTML=`
   <h1>${p.name}${p.variant?` <span style="font-size:.5em;color:var(--muted);font-family:var(--sans);font-weight:600">${p.variant}</span>`:''}</h1>
   <p class="tag">${p.tagline}</p>
   <p class="price">${money(p.price)}${window.HundredBuy?'':''}</p>
-  ${P.filter(product=>product.group===p.group).length>1?`<div class="flavors" aria-label="Choose a flavor">${P.filter(product=>product.group===p.group).map(product=>`<a class="sq${product.id===p.id?' on':''}" href="/p/${product.id}" ${product.id===p.id?'aria-current="page"':''}>${product.flavor||product.variant}</a>`).join('')}</div>`:''}
+  ${P.filter(product=>product.group===p.group).length>1?`<p class="pick-label">Pick your flavor: <b>${p.flavor||p.variant}</b></p><div class="flavors swatches" aria-label="Choose a flavor">${P.filter(product=>product.group===p.group).map(product=>`<a class="swatch${product.id===p.id?' on':''}" href="/p/${product.id}" ${product.id===p.id?'aria-current="page"':''} aria-label="${product.flavor||product.variant}"><span class="swatch-dot" style="background:${product.bg}"><img src="/${product.img}" alt="" loading="lazy"></span><span class="swatch-name">${product.flavor||product.variant}</span></a>`).join('')}</div>`:''}
   <ul class="bullets">${(p.bullets||[]).map(b=>`<li>${star()}${b}</li>`).join('')}</ul>
   <div class="addrow">${window.HundredBuy?HundredBuy.productBox(p):'<a class="btn sq" href="/join">Join the Waitlist</a>'}</div>
   <p class="size">${p.size}</p>
