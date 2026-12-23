@@ -5,41 +5,41 @@ const path=require('node:path');
 const vm=require('node:vm');
 
 function setup(saved){
- const context={window:{},localStorage:{getItem:()=>saved}};
+ const context={window:{},localStorage:{getItem:()=>saved,setItem(){}},location:{search:''},URLSearchParams,Intl,dispatchEvent(){},Event:class{}};
  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'..','products.js'),'utf8'),context);
  return context.window;
 }
 
-test('invalid and obsolete saved cart items do not break the shop',()=>{
- const {HUNDRED}=setup(JSON.stringify({hydrate:2,removed:4,glow:-1,am:'2','form-vanilla':0}));
- assert.equal(JSON.stringify(HUNDRED.readCart()),JSON.stringify({hydrate:2}));
+test('invalid and obsolete saved bag lines are dropped',()=>{
+ const {HUNDRED}=setup(JSON.stringify([{id:'hydrate',qty:2},{id:'removed',qty:1},{id:'glow',qty:-1},{id:'am',qty:'2'},{kit:'kit-before',qty:1,picks:{}},{kit:'kit-before',qty:1,picks:{spark:'spark-yuzu'}}]));
+ assert.deepEqual(JSON.parse(JSON.stringify(HUNDRED.readBag())),[{id:'hydrate',qty:2},{kit:'kit-before',qty:1,picks:{spark:'spark-yuzu'}}]);
 });
 
 test('invalid local storage starts with an empty bag',()=>{
- for(const saved of ['broken','null','[]','42']){
-  assert.equal(JSON.stringify(setup(saved).HUNDRED.readCart()),'{}');
- }
+ for(const saved of ['broken','null','{}','42'])assert.equal(setup(saved).HUNDRED.readBag().length,0);
 });
 
-test('the Studio Stack costs the same on both pages',()=>{
- const {HUNDRED}=setup('{}');
- const totals=HUNDRED.totals({am:1,'form-vanilla':1,unwind:1});
- assert.equal(totals.subtotal,129);
- assert.equal(totals.saving,19);
- assert.equal(totals.total,110);
+test('prices, subscriptions and kits',()=>{
+ const {HUNDRED:H}=setup('[]');
+ assert.equal(H.unitPrice({id:'spark-yuzu'}),34.99);
+ assert.equal(H.unitPrice({id:'spark-yuzu',sub:true}),31.49);
+ assert.equal(H.unitPrice({kit:'kit-studio'}),119);
+ assert.equal(H.unitPrice({kit:'kit-before',sub:true}),89.1);
+ assert.equal(H.kitValue(H.kit('kit-studio')),133.97);
 });
 
-test('bundle discounts apply only to complete sets',()=>{
- const {HUNDRED}=setup('{}');
- assert.equal(HUNDRED.totals({am:2,'form-vanilla':2,unwind:1}).saving,19);
- assert.equal(HUNDRED.totals({am:2,'form-vanilla':2,unwind:2}).total,220);
- assert.equal(HUNDRED.totals({am:1,'form-vanilla':1}).saving,0);
- assert.equal(HUNDRED.totals({am:1,'form-chocolate':1,unwind:1}).saving,0);
+test('shipping is flat under $75 and free at $75 or more',()=>{
+ const {HUNDRED:H}=setup('[]');
+ const two=H.bagTotals([{id:'spark-yuzu',qty:2}]);
+ assert.equal(two.shipping,5.95);assert.equal(two.total,75.93);assert.equal(two.toFree,5.02);
+ assert.equal(H.bagTotals([{id:'spark-yuzu',qty:3}]).shipping,0);
+ assert.equal(H.bagTotals([{kit:'kit-before',qty:1,picks:{spark:'spark-yuzu'}}]).shipping,0);
+ const sub=H.bagTotals([{id:'hydrate',qty:1,sub:true}]);
+ assert.equal(sub.recurring,34.19);assert.equal(sub.recurringShipping,5.95);
 });
 
-test('ordinary products retain their price alongside a bundle',()=>{
- const {HUNDRED}=setup('{}');
- assert.equal(HUNDRED.totals({am:1,'form-vanilla':1,unwind:1,'spark-strawberry':1}).total,144.99);
+test('money formats as US dollars',()=>{
+ const {HUNDRED}=setup('[]');
  assert.equal(HUNDRED.money(34.99),'$34.99');
  assert.equal(HUNDRED.money(55),'$55.00');
 });

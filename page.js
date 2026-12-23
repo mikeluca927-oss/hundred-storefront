@@ -221,8 +221,8 @@ const highlights={
 const momentLabel={before:'Before class',after:'After class',bed:'Wind down'};
 function productCard(p){return `<article class="product-card" style="--product-bg:${p.bg}">
  <a href="/p/${p.id}" class="product-media" aria-label="Shop ${p.name}${p.variant?` in ${p.variant}`:''}">${draw(p)}<span class="product-chip">${momentLabel[p.when]||'Daily ritual'}</span></a>
- <div class="product-info"><p class="product-type">${p.fn}</p><a href="/p/${p.id}"><h3>${p.word||p.name}</h3></a><p class="product-desc">${highlights[p.id]||p.tagline}</p><p class="product-flavor"><span class="flavor-dot" aria-hidden="true"></span>${p.flavor||p.variant||p.base}</p><div class="product-row"><span class="product-price">${money(p.price)}</span><a class="quick-add" href="/join" aria-label="Join the waitlist for ${p.name} ${p.variant||''}">Join the Waitlist</a></div></div></article>`}
-const featured=[...new Set([spark,byId['form-vanilla'],byId.hydrate,byId.glow,...P].filter(Boolean))].slice(0,4);
+ <div class="product-info"><p class="product-type">${p.fn}</p><a href="/p/${p.id}"><h3>${p.word||p.name}</h3></a><p class="product-desc">${highlights[p.id]||p.tagline}</p><p class="product-flavor"><span class="flavor-dot" aria-hidden="true"></span>${(()=>{const n=P.filter(o=>o.group===p.group).length;return n>1?`${n} flavors`:(p.flavor||p.variant||p.base)})()}</p><div class="product-row"><span class="product-price">${money(p.price)}</span>${window.HundredBuy?(P.filter(o=>o.group===p.group).length>1?`<a class="quick-add" href="/p/${p.id}">Choose flavor</a>`:HundredBuy.quickAdd(p)):`<a class="quick-add" href="/join" aria-label="Join the waitlist for ${p.name} ${p.variant||''}">Join the Waitlist</a>`}</div></div></article>`}
+const featured=[...new Set([spark,byId['form-vanilla'],byId.hydrate,byId.glow,...P].filter(Boolean))].filter((p,i,a)=>a.findIndex(o=>o.group===p.group)===i).slice(0,4);
 if ($('featuredGrid')) $('featuredGrid').innerHTML=featured.map(productCard).join('');
 function art(id,ids){if(!$(id))return;$(id).innerHTML=ids.map(key=>byId[key]).filter(Boolean).map(p=>draw(p)).join('')}
 art('momentBefore',[spark?spark.id:'am','hydrate']);
@@ -242,15 +242,17 @@ if ($('steps')) $('steps').innerHTML=W.map(([key,title,copy,ids],i)=>`<div class
 if ($('filters')) {
 const F=[['all','Shop all'],['before','Before class'],['after','After class'],['bed','Wind down']];let flt='all';
 $('filters').innerHTML=F.map(([key,title])=>`<button type="button" data-f="${key}" aria-pressed="${key==='all'}">${title}</button>`).join('');
-function renderGrid(){const products=P.filter(p=>flt==='all'||p.when===flt);$('grid').innerHTML=products.map(productCard).join('');$('shopCount').textContent=`${products.length} products shown`;}
+const oneEach=P.filter((p,i)=>P.findIndex(o=>o.group===p.group)===i);
+function renderGrid(){const products=oneEach.filter(p=>flt==='all'||p.when===flt);$('grid').innerHTML=products.map(productCard).join('');$('shopCount').textContent=`${products.length} products shown`;}
 function setFilter(key){if(!F.some(([value])=>value===key))return;flt=key;$('filters').querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',button.dataset.f===key));renderGrid();}
 setFilter(new URLSearchParams(location.search).get('moment')||'all');renderGrid();
 $('filters').onclick=event=>{const button=event.target.closest('[data-f]');if(button)setFilter(button.dataset.f)};
 }
 if ($('stackP')) {
-const stack=window.HUNDRED.stack.ids.map(id=>byId[id]).filter(Boolean);$('stackP').innerHTML=stack.map(p=>draw(p)).join('');$('stackPrice').textContent=money(stack.reduce((n,p)=>n+p.price,0));$('stackOriginal').hidden=true;$('stackSaving').hidden=true;
-/* All product and bundle CTAs lead to the waitlist. */
-$('addStack').href='/join';
+const H=window.HUNDRED,kit=H.kit('kit-studio');const stack=H.stack.ids.map(id=>byId[id]).filter(Boolean);$('stackP').innerHTML=stack.map(p=>draw(p)).join('');
+const value=stack.reduce((n,p)=>n+p.price,0);$('stackPrice').textContent=money(kit.price);$('stackOriginal').textContent=money(value);$('stackSaving').textContent='Save '+money(H.round(value-kit.price));
+if(window.HundredBuy){$('addStack').outerHTML='<div id="addStack"></div>';$('kits').innerHTML=H.kits.map(k=>HundredBuy.kitCard(k)).join('');$('kitsBand').hidden=false}
+else $('addStack').href='/join';
 }
 
 

@@ -28,5 +28,10 @@
       "source": "/join",
       "destination": "/waitlist"
     }
-  ]
+  ],
+  "functions": {
+    "api/checkout.js": {
+      "includeFiles": "products.js"
+    }
+  }
 }

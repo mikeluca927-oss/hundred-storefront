@@ -5,7 +5,7 @@ window.PRODUCTS = [
   name:'FORM Protein', variant:'Vanilla', word:'FORM',
   tagline:'Your post-class shake', when:'after',
   fn:'Whey protein blend', base:'22 g protein · Vanilla', size:'16.9 oz (480 g) · 20 servings',
-  price:55, bg:'#F7E3D3', c:'#F7E3D3',
+  price:54.99, bg:'#F7E3D3', c:'#F7E3D3',
   img:'images/form-vanilla-1.webp', gallery:['images/form-vanilla-4.webp'],
   bullets:['22 g protein per serving','Helps maintain lean muscle*','No artificial sweeteners'],
   copy:"Your post-class shake, with a soft vanilla finish. FORM combines whey protein isolate and concentrate for 22 g of protein per serving. Shake with cold water or blend into your favorite smoothie. An easy little ritual for after the mat.",
@@ -18,7 +18,7 @@ window.PRODUCTS = [
   name:'FORM Protein', variant:'Chocolate', word:'FORM',
   tagline:'Your post-class treat', when:'after',
   fn:'Whey protein blend', base:'22 g protein · Chocolate', size:'18.55 oz (525 g) · 15 servings',
-  price:55, bg:'#EADBD3', c:'#EADBD3',
+  price:54.99, bg:'#EADBD3', c:'#EADBD3',
   img:'images/form-chocolate-1.webp', gallery:['images/form-chocolate-4.webp'],
   bullets:['22 g protein per serving','Helps maintain lean muscle*','No artificial sweeteners'],
   copy:"A little chocolate after class. FORM combines whey protein isolate and concentrate for 22 g of protein per serving. Shake with cold water, blend with ice, or make it part of your usual smoothie. Your routine, with a chocolate moment.",
@@ -31,7 +31,7 @@ window.PRODUCTS = [
   name:'HYDRATE', variant:'Peach Mango', word:'HYDRATE',
   tagline:'Sip between sets', when:'before',
   fn:'Electrolyte powder', base:'4 electrolytes + B vitamins · Peach Mango', size:'5.71 oz (162 g) · 30 servings',
-  price:34.99, bg:'#FBD9BE', c:'#FBD9BE',
+  price:37.99, bg:'#FBD9BE', c:'#FBD9BE',
   img:'images/hydrate-1.webp', gallery:['images/hydrate-2.webp','images/hydrate-3.webp','images/hydrate-4.webp','images/hydrate-5.webp'],
   bullets:['Sodium, potassium & magnesium','Supports muscle function*','Caffeine-free'],
   copy:"Make a little more of your water bottle. HYDRATE is a peach mango electrolyte powder you can mix before you leave for the studio or sip as part of your day. Add water, shake it up and find your rhythm.",
@@ -44,7 +44,7 @@ window.PRODUCTS = [
   name:'GLOW Collagen', variant:'Unflavored', word:'GLOW',
   tagline:'Your daily glow scoop', when:'after',
   fn:'Grass-fed collagen peptides', base:'Types I & III · Unflavored', size:'9.88 oz (280 g) · 28 servings',
-  price:33.9, bg:'#F6D9DE', c:'#F6D9DE',
+  price:42.99, bg:'#F6D9DE', c:'#F6D9DE',
   img:'images/glow-1.webp', gallery:['images/glow-2.webp','images/glow-3.webp','images/glow-4.webp','images/glow-5.webp'],
   bullets:['Grass-fed, hydrolyzed','Types I & III collagen','Dissolves clean, unflavored'],
   copy:"An unflavored scoop that fits right in. GLOW is bovine collagen peptides, ready to stir into your coffee, smoothie or water. Keep it beside the things you already reach for and make it your own daily ritual.",
@@ -57,7 +57,7 @@ window.PRODUCTS = [
   name:'DAILY', variant:'Orange', word:'DAILY',
   tagline:'Your everyday ritual', when:'before',
   fn:'Adaptogen mushroom gummies', base:'4 functional mushrooms · Orange', size:'4.8 oz · 30 gummies',
-  price:39.5, bg:'#F7E2C2', c:'#F7E2C2',
+  price:39.99, bg:'#F7E2C2', c:'#F7E2C2',
   img:'images/daily-1.webp', gallery:['images/daily-2.webp','images/daily-3.webp','images/daily-4.webp','images/daily-5.webp'],
   bullets:["Lion's mane, shiitake, chaga, maitake",'Supports focus and vitality*','No shaker required'],
   copy:"Your mushroom routine, in gummy form. DAILY brings lion’s mane, shiitake, chaga and maitake together in an orange-flavored gummy. No blending or brewing. Just a small part of your day to come back to.",
@@ -70,7 +70,7 @@ window.PRODUCTS = [
   name:'AM Mushroom Coffee', variant:'Medium Roast', word:'AM',
   tagline:'Your 7am class cup', when:'before',
   fn:"Lion's mane + chaga coffee", base:'Medium roast · 100% Arabica', size:'12 oz (340 g) ground',
-  price:34.5, bg:'#E3CBB4', c:'#E3CBB4',
+  price:38.99, bg:'#E3CBB4', c:'#E3CBB4',
   img:'images/am-1.webp', gallery:['images/am-2.webp','images/am-3.webp','images/am-4.webp','images/am-5.webp'],
   bullets:['90% Arabica, 5% lion\u2019s mane, 5% chaga','Medium roast, low acidity','Dark chocolate, nutty, full body'],
   copy:"The first sip is a ritual of its own. AM blends roasted Arabica coffee with lion’s mane and chaga. Medium roast, with notes of dark chocolate and nuts. Brew it the way you like and take a minute before the day gets going.",
@@ -169,14 +169,14 @@ window.PRODUCTS = [
   suggestedUse:'Mix 2 scoops (7 g) with 12 to 20 oz of water. Do not exceed 5 scoops in 24 hours.',
   warning:'Not intended for use by persons with a medical condition. Consult your physician before using if you are pregnant or nursing or taking any medication.'
  },
- {id:"greens",group:"greens",name:"GREENS",variant:"Superfood Blend",word:"GREENS",tagline:"your daily greens",when:"before",fn:"Superfood greens powder",base:"Greens + reds blend · Metabolic & digestive support",size:"4.44 oz (126 g)",price:35.9,bg:"#E3F1CC",c:"#E3F1CC",img:"images/greens-1.webp",gallery:["images/greens-2.webp"],bullets:["Greens + reds blend", "Metabolic & digestive support", "Mix with water"],copy:"Your daily greens. GREENS is a superfood powder with barley grass, spirulina, beet root and acai, plus blends for metabolic and digestive support. Mix one scoop into cold water and drink within 10 minutes.",ingredients:"Greens Blend 2,000 mg [Barley Grass Powder (leaf), Broccoli Powder (Brassica oleracea) (leaf), Spirulina Powder (Arthrospira platensis) (whole plant), Green Tea Powder (leaf), Alfalfa Extract (whole herb), Wheat Grass (Triticum aestivum L.) (leaf)], Reds Blend 1,500 mg [Beet Root Powder (Beta vulgaris) (root), Hibiscus Powder (flower), Strawberry Juice Powder (fruit), Cranberry Powder (Vaccinium macrocarpon L.) (fruit), Acai Juice Powder (fruit), Blueberry Extract (berry), Pomegranate Powder (fruit)], Metabolic Support Blend 300 mg [Cinnamon (Cinnamomum cassia) (bark), Turmeric Extract (root), Panax ginseng Powder (root), Ashwagandha Powder (root), Mangosteen Extract (Garcinia mangostana L.) (pericarp), Black Pepper Extract (fruit)], Digestive Support 200 mg [Inulin (from Helianthus tuberosus) (root), Ginger Powder (root), Sodium Alginate], Citric Acid, Stevia Extract (leaf)",suggestedUse:"As a dietary supplement, adults use one (1) scoop of powder in 6-8 ounces of cold water or favorite beverage once daily. Consume within 10 minutes of mixing.",warning:"Do not exceed recommended dose. Pregnant or nursing mothers, children under the age of 18, and individuals with known medical conditions should consult a physician before using this or any dietary supplement. Keep out of reach of children. Do not use if safety seal is damaged or missing. Store in a cool, dry place."},
-{id:"core",group:"core",name:"CORE",variant:"Creatine Monohydrate",word:"CORE",tagline:"strength for every hundred",when:"after",fn:"Creatine monohydrate",base:"5 g creatine monohydrate · Unflavored",size:"9.9 oz (281 g)",price:33.9,bg:"#F6E6E1",c:"#F6E6E1",img:"images/core-1.webp",gallery:["images/core-2.webp"],bullets:["5 g creatine per serving", "Single ingredient", "Unflavored"],copy:"Creatine supports muscle strength and power during high-intensity exercise, like lifting, sprinting and intervals. CORE is unflavored creatine monohydrate, the form most used in sports nutrition research. Mix into water or juice.",ingredients:"Creatine Monohydrate 5,000mg.",suggestedUse:"As a dietary supplement, adults take one (1) scoop in eight (8) oz. of water or juice four (4) times daily during the first five (5) days (loading phase). After the loading phase, take one (1) or two (2) times daily or as directed by a health care professional.",warning:"Keep out of reach of children. Do not use if the safety seal is damaged or missing. Store in a cool, dry place and away from direct light. This product is intended for adults only."},
+ {id:"greens",group:"greens",name:"GREENS",variant:"Superfood Blend",word:"GREENS",tagline:"your daily greens",when:"before",fn:"Superfood greens powder",base:"Greens + reds blend · Metabolic & digestive support",size:"4.44 oz (126 g)",price:39.99,bg:"#E3F1CC",c:"#E3F1CC",img:"images/greens-1.webp",gallery:["images/greens-2.webp"],bullets:["Greens + reds blend", "Metabolic & digestive support", "Mix with water"],copy:"Your daily greens. GREENS is a superfood powder with barley grass, spirulina, beet root and acai, plus blends for metabolic and digestive support. Mix one scoop into cold water and drink within 10 minutes.",ingredients:"Greens Blend 2,000 mg [Barley Grass Powder (leaf), Broccoli Powder (Brassica oleracea) (leaf), Spirulina Powder (Arthrospira platensis) (whole plant), Green Tea Powder (leaf), Alfalfa Extract (whole herb), Wheat Grass (Triticum aestivum L.) (leaf)], Reds Blend 1,500 mg [Beet Root Powder (Beta vulgaris) (root), Hibiscus Powder (flower), Strawberry Juice Powder (fruit), Cranberry Powder (Vaccinium macrocarpon L.) (fruit), Acai Juice Powder (fruit), Blueberry Extract (berry), Pomegranate Powder (fruit)], Metabolic Support Blend 300 mg [Cinnamon (Cinnamomum cassia) (bark), Turmeric Extract (root), Panax ginseng Powder (root), Ashwagandha Powder (root), Mangosteen Extract (Garcinia mangostana L.) (pericarp), Black Pepper Extract (fruit)], Digestive Support 200 mg [Inulin (from Helianthus tuberosus) (root), Ginger Powder (root), Sodium Alginate], Citric Acid, Stevia Extract (leaf)",suggestedUse:"As a dietary supplement, adults use one (1) scoop of powder in 6-8 ounces of cold water or favorite beverage once daily. Consume within 10 minutes of mixing.",warning:"Do not exceed recommended dose. Pregnant or nursing mothers, children under the age of 18, and individuals with known medical conditions should consult a physician before using this or any dietary supplement. Keep out of reach of children. Do not use if safety seal is damaged or missing. Store in a cool, dry place."},
+{id:"core",group:"core",name:"CORE",variant:"Creatine Monohydrate",word:"CORE",tagline:"strength for every hundred",when:"after",fn:"Creatine monohydrate",base:"5 g creatine monohydrate · Unflavored",size:"9.9 oz (281 g)",price:34.99,bg:"#F6E6E1",c:"#F6E6E1",img:"images/core-1.webp",gallery:["images/core-2.webp"],bullets:["5 g creatine per serving", "Single ingredient", "Unflavored"],copy:"Creatine supports muscle strength and power during high-intensity exercise, like lifting, sprinting and intervals. CORE is unflavored creatine monohydrate, the form most used in sports nutrition research. Mix into water or juice.",ingredients:"Creatine Monohydrate 5,000mg.",suggestedUse:"As a dietary supplement, adults take one (1) scoop in eight (8) oz. of water or juice four (4) times daily during the first five (5) days (loading phase). After the loading phase, take one (1) or two (2) times daily or as directed by a health care professional.",warning:"Keep out of reach of children. Do not use if the safety seal is damaged or missing. Store in a cool, dry place and away from direct light. This product is intended for adults only."},
 {
   id:'unwind', group:'unwind',
   name:'UNWIND Gummies', variant:'Blackberry', word:'UNWIND',
   tagline:'For after your last class', when:'bed',
   fn:'Reishi + botanicals', base:'Reishi, L-theanine · Blackberry', size:'4.8 oz · 30 gummies',
-  price:39.5, bg:'#DDD3EC', c:'#DDD3EC',
+  price:39.99, bg:'#DDD3EC', c:'#DDD3EC',
   img:'images/unwind-1.webp', gallery:['images/unwind-2.webp','images/unwind-3.webp','images/unwind-4.webp','images/unwind-5.webp'],
   bullets:['Reishi, L-theanine, lemon balm','Supports a calm wind-down*','Blackberry, no shaker needed'],
   copy:"For the slower part of your day. UNWIND brings reishi, L-theanine and botanicals together in a blackberry gummy. Keep it with your evening essentials and follow the directions on the jar. A little ritual to close out the day.",
@@ -188,21 +188,56 @@ window.PRODUCTS = [
 window.PRODUCTS_BY_ID = Object.fromEntries(window.PRODUCTS.map(p=>[p.id,p]));
 
 
-/* Shared cart rules keep the same bundle price across both pages. */
+/* Shared pricing, kits and bag rules. The server (api/checkout.js) loads this same file,
+   so every price the customer sees is the price Stripe charges. */
 window.HUNDRED = {
  money: value => new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'}).format(value),
- stack: {ids:['am','form-vanilla','unwind'], saving:19},
- readCart() {
-  try {
-   const saved=JSON.parse(localStorage.getItem('hundred_cart'));
-   if(!saved||typeof saved!=='object'||Array.isArray(saved))return {};
-   return Object.fromEntries(Object.entries(saved).filter(([id,quantity])=>window.PRODUCTS_BY_ID[id]&&Number.isSafeInteger(quantity)&&quantity>0));
-  } catch {return {}};
+ /* Set to true at launch. Until then checkout only shows for visitors who open any page with ?checkout=preview */
+ live: false,
+ subscribeDiscount: 0.10,
+ shipping: {flat: 5.95, freeOver: 75},
+ kits: [
+  {id:'kit-studio', name:'The Studio Stack', short:'Studio Stack', price:119, items:['am','form','unwind'], note:'AM + FORM + UNWIND'},
+  {id:'kit-before', name:'Before Class Kit', short:'Before Class Kit', price:99, items:['spark','hydrate','greens'], note:'SPARK + HYDRATE + GREENS'},
+  {id:'kit-after', name:'After Class Kit', short:'After Class Kit', price:115, items:['form','core','unwind'], note:'FORM + CORE + UNWIND'}
+ ],
+ get stack(){const k=this.kits[0];return {ids:['am','form-vanilla','unwind'],price:k.price}},
+ kit(id){return this.kits.find(k=>k.id===id)},
+ /* A kit slot is a product id or a product group; groups with several flavors need a pick. */
+ slotOptions(slot){const P=window.PRODUCTS;const byId=window.PRODUCTS_BY_ID;return byId[slot]?[byId[slot]]:P.filter(p=>p.group===slot)},
+ kitValue(kit,picks={}){return kit.items.reduce((n,slot)=>{const opts=this.slotOptions(slot);const p=opts.find(o=>o.id===picks[slot])||opts[0];return n+(p?p.price:0)},0)},
+ round(v){return Math.round(v*100)/100},
+ unitPrice(line){
+  const base=line.kit?this.kit(line.kit)?.price:window.PRODUCTS_BY_ID[line.id]?.price;
+  if(base==null)return null;
+  return line.sub?this.round(base*(1-this.subscribeDiscount)):base;
  },
- totals(cart) {
-  const subtotal=Object.entries(cart).reduce((sum,[id,quantity])=>sum+(window.PRODUCTS_BY_ID[id]?.price||0)*quantity,0);
-  const bundles=Math.min(...this.stack.ids.map(id=>cart[id]||0));
-  const saving=bundles*this.stack.saving;
-  return {subtotal,saving,total:Math.max(0,subtotal-saving)};
+ lineKey(line){return [line.kit||line.id,line.kit?Object.entries(line.picks||{}).sort().map(e=>e.join(':')).join(','):'',line.sub?'s':'o'].join('|')},
+ validLine(line){
+  if(!line||typeof line!=='object'||!Number.isSafeInteger(line.qty)||line.qty<1||line.qty>20)return false;
+  if(line.kit){const kit=this.kit(line.kit);if(!kit)return false;
+   for(const slot of kit.items){const opts=this.slotOptions(slot);if(!opts.length)return false;const pick=(line.picks||{})[slot];if(opts.length>1&&!opts.some(o=>o.id===pick))return false}
+   return true}
+  return !!window.PRODUCTS_BY_ID[line.id];
+ },
+ readBag(){
+  try{const saved=JSON.parse(localStorage.getItem('hundred_bag'));return Array.isArray(saved)?saved.filter(l=>this.validLine(l)):[]}catch{return []}
+ },
+ writeBag(lines){try{localStorage.setItem('hundred_bag',JSON.stringify(lines))}catch{}dispatchEvent(new Event('hundred:bag'))},
+ addToBag(line){const lines=this.readBag();const key=this.lineKey(line);const found=lines.find(l=>this.lineKey(l)===key);
+  if(found)found.qty=Math.min(20,found.qty+(line.qty||1));else lines.push({...line,qty:line.qty||1});this.writeBag(lines)},
+ bagTotals(lines){
+  const subtotal=this.round(lines.reduce((n,l)=>n+(this.unitPrice(l)||0)*l.qty,0));
+  const shipping=!lines.length||subtotal>=this.shipping.freeOver?0:this.shipping.flat;
+  const recurring=this.round(lines.filter(l=>l.sub).reduce((n,l)=>n+(this.unitPrice(l)||0)*l.qty,0));
+  return {subtotal,shipping,total:this.round(subtotal+shipping),toFree:Math.max(0,this.round(this.shipping.freeOver-subtotal)),recurring,
+   recurringShipping:recurring>0&&recurring<this.shipping.freeOver?this.shipping.flat:0};
+ },
+ checkoutOn(){
+  if(this.live)return true;
+  try{const q=new URLSearchParams(location.search).get('checkout');
+   if(q==='preview')localStorage.setItem('hundred_checkout_preview','1');
+   if(q==='off')localStorage.removeItem('hundred_checkout_preview');
+   return localStorage.getItem('hundred_checkout_preview')==='1'}catch{return false}
  }
 };
