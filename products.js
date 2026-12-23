@@ -205,6 +205,8 @@ window.HUNDRED = {
  kit(id){return this.kits.find(k=>k.id===id)},
  /* A kit slot is a product id or a product group; groups with several flavors need a pick. */
  slotOptions(slot){const P=window.PRODUCTS;const byId=window.PRODUCTS_BY_ID;return byId[slot]?[byId[slot]]:P.filter(p=>p.group===slot)},
+ kitProducts(kit,picks={}){return kit.items.map(slot=>{const opts=this.slotOptions(slot);return opts.find(o=>o.id===picks[slot])||opts[0]}).filter(Boolean)},
+ stackImg(kit,picks,cls='kit-stack'){return `<span class="${cls}" aria-hidden="true">${this.kitProducts(kit,picks).map(p=>`<img src="/${p.img}" alt="" loading="lazy">`).join('')}</span>`},
  kitValue(kit,picks={}){return kit.items.reduce((n,slot)=>{const opts=this.slotOptions(slot);const p=opts.find(o=>o.id===picks[slot])||opts[0];return n+(p?p.price:0)},0)},
  round(v){return Math.round(v*100)/100},
  unitPrice(line){

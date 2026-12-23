@@ -333,3 +333,4 @@ html{scroll-padding-top:84px}
 .pdp-form input[type=email]{flex:1;min-height:52px;border:1px solid var(--line);border-radius:24px;padding:0 20px;font:500 14px var(--sans);background:#fff;color:#3A221D}
 .pdp-form .btn{width:auto;white-space:nowrap}
 @media(max-width:700px){.gal-grid{display:flex;overflow-x:auto;gap:8px;margin-top:8px}.gal-tile{flex:0 0 72px;width:72px;height:72px;padding:6px;border-radius:14px}.faq-grid{grid-template-columns:1fr}.pdp-form{flex-direction:column}.pdp-form .btn{width:100%}.buy-card{padding:20px}.pair-card{grid-template-columns:60px 1fr}.pair-card .pair-btn{grid-column:1/-1;text-align:center}.pair-img{width:60px;height:60px}}
+.pair-img .kit-stack{padding:8px 4px 6px}.pair-img .kit-stack img{width:50%;height:auto;max-height:92%;margin:0 -13%}.pair-img .kit-stack img:nth-child(2){width:58%}

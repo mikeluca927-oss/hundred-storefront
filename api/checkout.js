@@ -12,7 +12,7 @@ function load(){
 const SITE='https://www.hundrednutrition.com';
 const cents=v=>Math.round(v*100);
 
-async function stripe(pathname,params){
+async function stripe(pathname,params,idem){
  const body=new URLSearchParams();
  const walk=(prefix,value)=>{
   if(value===undefined||value===null)return;
@@ -21,7 +21,7 @@ async function stripe(pathname,params){
   else body.append(prefix,String(value));
  };
  walk('',params);
- const r=await fetch('https://api.stripe.com/v1/'+pathname,{method:'POST',headers:{Authorization:'Bearer '+process.env.STRIPE_SECRET_KEY,'Content-Type':'application/x-www-form-urlencoded'},body});
+ const r=await fetch('https://api.stripe.com/v1/'+pathname,{method:'POST',headers:{Authorization:'Bearer '+process.env.STRIPE_SECRET_KEY,'Content-Type':'application/x-www-form-urlencoded',...(idem?{'Idempotency-Key':idem}:{})},body});
  const data=await r.json();if(!r.ok)throw Object.assign(Error(data.error?.message||'Stripe error'),{stripe:true});
  return data;
 }
@@ -73,7 +73,8 @@ module.exports=async function handler(req,res){
   params.customer_creation='always';
  }
  try{
-  const session=await stripe('checkout/sessions',params);
+  const reqId=typeof req.body?.requestId==='string'&&/^[a-zA-Z0-9-]{16,64}$/.test(req.body.requestId)?req.body.requestId:null;
+  const session=await stripe('checkout/sessions',params,reqId?'checkout-'+reqId:undefined);
   return res.json({url:session.url});
  }catch(e){
   console.error('checkout',e.message);

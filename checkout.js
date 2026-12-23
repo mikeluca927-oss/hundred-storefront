@@ -55,6 +55,9 @@ const css=`
 .kit h3{font:400 32px/1 var(--serif,"Instrument Serif",Georgia,serif);margin:0}
 .kit .kit-price{font-weight:800;font-size:18px}.kit .kit-price s{color:#7A5A53;font-weight:600;font-size:14px;margin-left:8px}
 .kit .kit-pick{font-size:12px;font-weight:700;display:grid;gap:4px}
+.kit-stack{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%}.kit-stack img{width:42%;height:auto;max-height:90%;object-fit:contain;margin:0 -9%}.kit-stack img:nth-child(2){position:relative;z-index:1;width:48%}
+.kit-stack-lg{height:170px;background:#fff;border-radius:22px;padding:14px 10px 10px}
+.bag-stack{width:64px;height:64px;border-radius:14px;background:var(--blush,#FBE7E9)}
 .toast-added{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:#3A221D;color:#FFF9F6;padding:12px 18px;border-radius:20px;font:600 14px var(--sans,Manrope,sans-serif);z-index:70}
 `;
 const style=document.createElement('style');style.textContent=css;document.head.appendChild(style);
@@ -66,7 +69,7 @@ document.body.append(scrim,bag);
 
 function lineInfo(l){
  if(l.kit){const kit=H.kit(l.kit);const parts=kit.items.map(slot=>{const opts=H.slotOptions(slot);const p=opts.find(o=>o.id===(l.picks||{})[slot])||opts[0];return p});
-  return {name:kit.name,detail:parts.map(p=>p.word+(p.flavor&&H.slotOptions(p.group).length>1?' '+p.flavor:'')).join(' + '),img:parts[1]?.img||parts[0].img}}
+  return {name:kit.name,detail:parts.map(p=>p.word+(p.flavor&&H.slotOptions(p.group).length>1?' '+p.flavor:'')).join(' + '),img:parts[1]?.img||parts[0].img,stack:H.stackImg(kit,l.picks,'kit-stack bag-stack')}}
  const p=byId[l.id];return {name:p.name,detail:p.variant||'',img:p.img};
 }
 function render(){
@@ -74,7 +77,7 @@ function render(){
  const pct=Math.min(100,Math.round(t.subtotal/H.shipping.freeOver*100));
  bag.innerHTML=`<div class="bag-head"><h2>Your bag</h2><button class="bag-close" type="button" data-close>Close</button></div>
  ${lines.length?`<div class="bag-ship">${t.toFree>0?`You're ${money(t.toFree)} away from free shipping.`:'Your order ships free.'}<div class="bag-bar"><i style="width:${pct}%"></i></div></div>`:''}
- ${lines.length?`<ul class="bag-lines">${lines.map((l,i)=>{const info=lineInfo(l);return `<li class="bag-line"><img src="/${esc(info.img)}" alt=""><div><b>${esc(info.name)}</b><small>${esc(info.detail)}</small><small>${l.sub?'Subscribe & Save, ships monthly':'One-time purchase'}</small><span class="bag-qty"><button type="button" data-dec="${i}" aria-label="Decrease quantity">−</button><span aria-live="polite">${l.qty}</span><button type="button" data-inc="${i}" aria-label="Increase quantity">+</button><button type="button" class="bag-remove" data-rm="${i}">Remove</button></span></div><div class="bag-price">${money(H.unitPrice(l)*l.qty)}</div></li>`}).join('')}</ul>`:'<p class="bag-empty">Your bag is empty.</p>'}
+ ${lines.length?`<ul class="bag-lines">${lines.map((l,i)=>{const info=lineInfo(l);return `<li class="bag-line">${info.stack||`<img src="/${esc(info.img)}" alt="">`}<div><b>${esc(info.name)}</b><small>${esc(info.detail)}</small><small>${l.sub?'Subscribe & Save, ships monthly':'One-time purchase'}</small><span class="bag-qty"><button type="button" data-dec="${i}" aria-label="Decrease quantity">−</button><span aria-live="polite">${l.qty}</span><button type="button" data-inc="${i}" aria-label="Increase quantity">+</button><button type="button" class="bag-remove" data-rm="${i}">Remove</button></span></div><div class="bag-price">${money(H.unitPrice(l)*l.qty)}</div></li>`}).join('')}</ul>`:'<p class="bag-empty">Your bag is empty.</p>'}
  ${lines.length?`<div class="bag-foot"><div class="bag-row"><span>Subtotal</span><span>${money(t.subtotal)}</span></div><div class="bag-row"><span>Shipping</span><span>${t.shipping?money(t.shipping):'Free'}</span></div><div class="bag-row total"><span>Total</span><span>${money(t.total)}</span></div>
  ${t.recurring?`<p class="bag-fine">Your subscription renews monthly at ${money(t.recurring)}${t.recurringShipping?` plus ${money(t.recurringShipping)} shipping`:' with free shipping'}. Skip or cancel anytime.</p>`:''}
  <button class="btn sq" type="button" data-checkout>Checkout</button><p class="bag-err" id="bagErr" hidden></p><p class="bag-fine">Taxes calculated at checkout if applicable. US shipping only.</p></div>`:''}`;
@@ -92,7 +95,7 @@ bag.addEventListener('click',async e=>{
  if(d.rm!=null){lines.splice(d.rm,1);return H.writeBag(lines)}
  if('checkout' in d){
   const btn=e.target,err=bag.querySelector('#bagErr');btn.disabled=true;btn.textContent='Opening secure checkout…';err.hidden=true;
-  try{const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lines:lines.map(({id,kit,picks,sub,qty})=>({id,kit,picks,sub:!!sub,qty}))})});
+  try{const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestId:(btn.dataset.rid||=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2))),lines:lines.map(({id,kit,picks,sub,qty})=>({id,kit,picks,sub:!!sub,qty}))})});
    const data=await r.json();if(!r.ok||!data.url)throw Error(data.error||'Checkout is unavailable right now.');location.href=data.url}
   catch(x){err.textContent=x.message;err.hidden=false;btn.disabled=false;btn.textContent='Checkout'}
  }
@@ -126,7 +129,7 @@ window.HundredBuy={
  kitCard(kit){
   const value=H.kitValue(kit);
   const selects=kit.items.map(slot=>{const opts=H.slotOptions(slot);return opts.length>1?`<label class="kit-pick">${esc(opts[0].word)} flavor<select data-slot="${esc(slot)}">${opts.map(o=>`<option value="${esc(o.id)}">${esc(o.flavor||o.variant)}</option>`).join('')}</select></label>`:''}).join('');
-  return `<article class="kit" data-kit="${esc(kit.id)}"><h3>${esc(kit.name)}</h3><p>${esc(kit.note)}</p><p class="kit-price">${money(kit.price)}<s>${money(value)}</s></p>${selects}
+  return `<article class="kit" data-kit="${esc(kit.id)}">${H.stackImg(kit,{},'kit-stack kit-stack-lg')}<h3>${esc(kit.name)}</h3><p>${esc(kit.note)}</p><p class="kit-price">${money(kit.price)}<s>${money(value)}</s></p>${selects}
   <div class="buy">${plans('plan-'+kit.id,kit.price,0)}</div></article>`;
  },
  quickAdd(p){return `<button class="quick-add" type="button" data-quick="${esc(p.id)}" aria-label="Add ${esc(p.name)} ${esc(p.variant||'')} to bag">Add to bag</button>`}
