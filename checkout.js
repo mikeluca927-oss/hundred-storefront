@@ -46,7 +46,7 @@ const css=`
 .qty button{width:34px;height:44px;border:0;background:none;font-size:18px;cursor:pointer;color:#3A221D}
 .qty [data-qv]{min-width:18px;text-align:center;font-weight:700}
 .buy-go{flex:1}
-.kit .plan-price s{display:none}.kit .buy-go{font-size:13px;padding:0 12px}
+.kit .plan-price s{display:none}@media(max-width:500px){.buy-go{font-size:13px;padding:0 10px}}.kit .buy-go{font-size:13px;padding:0 12px}
 .save-badge{position:absolute;top:18px;left:18px;width:66px;height:66px;border-radius:50%;background:var(--cherry,#C8202F);color:#FFF9F6;display:grid;place-items:center;text-align:center;font:400 18px/1 var(--serif,"Instrument Serif",Georgia,serif);z-index:2}
 .gal .main{position:relative}
 .kit .kit-pick select{width:100%;min-height:44px;border-radius:14px;border:1px solid var(--line,#E6CFCB);padding:0 12px;font:500 14px var(--sans,Manrope,sans-serif);background:#fff;color:#3A221D}
