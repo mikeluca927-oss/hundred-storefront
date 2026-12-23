@@ -27,6 +27,10 @@
     {
       "source": "/join",
       "destination": "/waitlist"
+    },
+    {
+      "source": "/kit/:slug",
+      "destination": "/kit"
     }
   ],
   "functions": {

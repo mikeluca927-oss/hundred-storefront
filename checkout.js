@@ -56,6 +56,8 @@ const css=`
 .kit .kit-price{font-weight:800;font-size:18px}.kit .kit-price s{color:#7A5A53;font-weight:600;font-size:14px;margin-left:8px}
 .kit .kit-pick{font-size:12px;font-weight:700;display:grid;gap:4px}
 .kit-stack{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%}.kit-stack img{width:42%;height:auto;max-height:90%;object-fit:contain;margin:0 -9%}.kit-stack img:nth-child(2){position:relative;z-index:1;width:48%}
+.kit-hero{height:100%}.kit-hero img{width:36%}.kit-hero img:nth-child(2){width:42%}
+.kit h3 a{color:inherit;text-decoration:none}
 .kit-stack-lg{height:170px;background:#fff;border-radius:22px;padding:14px 10px 10px}
 .bag-stack{width:64px;height:64px;border-radius:14px;background:var(--blush,#FBE7E9)}
 .toast-added{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:#3A221D;color:#FFF9F6;padding:12px 18px;border-radius:20px;font:600 14px var(--sans,Manrope,sans-serif);z-index:70}
@@ -129,7 +131,7 @@ window.HundredBuy={
  kitCard(kit){
   const value=H.kitValue(kit);
   const selects=kit.items.map(slot=>{const opts=H.slotOptions(slot);return opts.length>1?`<label class="kit-pick">${esc(opts[0].word)} flavor<select data-slot="${esc(slot)}">${opts.map(o=>`<option value="${esc(o.id)}">${esc(o.flavor||o.variant)}</option>`).join('')}</select></label>`:''}).join('');
-  return `<article class="kit" data-kit="${esc(kit.id)}">${H.stackImg(kit,{},'kit-stack kit-stack-lg')}<h3>${esc(kit.name)}</h3><p>${esc(kit.note)}</p><p class="kit-price">${money(kit.price)}<s>${money(value)}</s></p>${selects}
+  return `<article class="kit" data-kit="${esc(kit.id)}"><a href="/kit/${esc(kit.id)}">${H.stackImg(kit,{},'kit-stack kit-stack-lg')}</a><h3><a href="/kit/${esc(kit.id)}">${esc(kit.name)}</a></h3><p>${esc(kit.note)}</p><p class="kit-price">${money(kit.price)}<s>${money(value)}</s></p>${selects}
   <div class="buy">${plans('plan-'+kit.id,kit.price,0)}</div></article>`;
  },
  quickAdd(p){return `<button class="quick-add" type="button" data-quick="${esc(p.id)}" aria-label="Add ${esc(p.name)} ${esc(p.variant||'')} to bag">Add to bag</button>`}

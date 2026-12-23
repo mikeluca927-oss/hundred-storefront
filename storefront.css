@@ -334,3 +334,8 @@ html{scroll-padding-top:84px}
 .pdp-form .btn{width:auto;white-space:nowrap}
 @media(max-width:700px){.gal-grid{display:flex;overflow-x:auto;gap:8px;margin-top:8px}.gal-tile{flex:0 0 72px;width:72px;height:72px;padding:6px;border-radius:14px}.faq-grid{grid-template-columns:1fr}.pdp-form{flex-direction:column}.pdp-form .btn{width:100%}.buy-card{padding:20px}.pair-card{grid-template-columns:60px 1fr}.pair-card .pair-btn{grid-column:1/-1;text-align:center}.pair-img{width:60px;height:60px}}
 .pair-img .kit-stack{padding:8px 4px 6px}.pair-img .kit-stack img{width:50%;height:auto;max-height:92%;margin:0 -13%}.pair-img .kit-stack img:nth-child(2){width:58%}
+.product-page .main .kit-hero{display:flex;align-items:center;justify-content:center;gap:0}
+.product-page .main .kit-hero img{width:40%;height:auto;max-width:none;max-height:78%;margin:0 -7%;object-fit:contain}
+.product-page .main .kit-hero img:nth-child(2){width:48%;position:relative;z-index:1}
+.kit-picks .kit-pick{display:grid;gap:6px;font-size:13px;font-weight:700;margin:0 0 12px}
+.kit-picks select{width:100%;min-height:46px;border-radius:14px;border:1.5px solid var(--line);padding:0 12px;font:500 14px var(--sans);background:#fff;color:var(--cocoa)}
