@@ -159,6 +159,6 @@ const box=document.querySelector('.kit-buywrap');if(box){const sel=document.quer
 $('relatedProducts').innerHTML=parts.map(product=>`<a class="related-card" href="/p/${product.id}" style="--product-bg:${product.bg}"><div class="related-image"><img src="/${product.img}" alt="${esc(product.name)}" loading="lazy"></div><h3>${esc(product.word)}</h3><p>${esc(product.fn)}</p><span>${money(product.price)}</span></a>`).join('');
 })();
 </script>
-</body>
+<script defer src="/popups.js"></script></body>
 </html>
 

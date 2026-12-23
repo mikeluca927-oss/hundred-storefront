@@ -25,7 +25,8 @@
 @media(max-width:600px){.results>.product:only-child{width:100%}}.product{border:1px solid var(--line);background:white;padding:14px}.product img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--blush)}.product .tag{font-size:9px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--cherry);margin:15px 0 5px}.product h3{font:34px/1 var(--serif);margin:0}.product p{font-size:12px;color:var(--muted);margin:8px 0 14px;min-height:38px}.product a{display:inline-flex;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--cherry);padding-bottom:4px}.result-actions{text-align:center;margin-top:32px}.result-actions p{font-size:12px;color:var(--muted);margin:0 0 16px}.result-actions .primary{display:inline-flex;align-items:center;text-decoration:none}.restart{display:block;margin:18px auto 0;border:0;background:none;color:var(--muted);text-decoration:underline;font-size:11px;cursor:pointer}.disclaimer{max-width:610px;margin:28px auto 0;text-align:center;color:var(--muted);font-size:10px}.foot{text-align:center;padding:25px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}.foot a{color:var(--cherry);text-decoration:none}
 @media(max-width:600px){.top{height:62px;padding:0 20px}.shell{width:min(100% - 28px,860px);padding-top:44px}.choices{grid-template-columns:1fr}.choice{min-height:66px}.quiz-card{padding:23px 18px}.results{gap:9px}.product{padding:9px}.product h3{font-size:28px}.product p{font-size:11px}.intro h1{font-size:59px}.actions{margin-top:22px}.next{padding:0 22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto}}
-.quiz-card,.results{text-align:center}.question-title{max-width:24ch;margin-inline:auto;text-wrap:balance}.choice{position:relative;justify-content:center;text-align:center;padding-inline:34px;border-radius:12px}.choice .mark{position:absolute;right:9px}.actions,.progress-meta{justify-content:center}.actions .back[style*="visibility: hidden"]{display:none}@media(min-width:601px){.choice:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 5.5px);justify-self:center}} </style>
+.quiz-card,.results{text-align:center}.question-title{max-width:24ch;margin-inline:auto;text-wrap:balance}.choice{position:relative;justify-content:center;text-align:center;padding-inline:34px;border-radius:12px}.choice .mark{position:absolute;right:9px}.actions,.progress-meta{justify-content:center}.actions .back[style*="visibility: hidden"]{display:none}@media(min-width:601px){.choice:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 5.5px);justify-self:center}} .stack-total{text-align:center;margin:28px auto 8px;max-width:560px}.stack-sum{font-size:20px;font-weight:800;margin:4px 0 14px}.kit-tip{font-size:14px;margin-top:12px}.kit-tip a{color:#C8202F;font-weight:700}.stack-price{font-weight:800}
+</style>
 <script defer src="/site-header.js"></script><link rel="stylesheet" href="/loading.css"></head>
 <body>
 <hundred-header></hundred-header>
@@ -44,6 +45,7 @@
 </section>
 </main>
 <footer class="foot">Do your hundred. <svg viewBox="0 0 24 24" width="0.8em" height="0.8em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" style="vertical-align:-0.05em;display:inline-block"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg> <a href="/">Explore the lineup</a></footer>
+<script src="/checkout.js"></script>
 <script>
 (function(){
 const questions=[
@@ -60,7 +62,9 @@ form:{id:"form-vanilla",label:"Your post-class refuel"},
 glow:{id:"glow",label:"An easy everyday add-in"},
 daily:{id:"daily",label:"Your daily mushroom ritual"},
 am:{id:"am",label:"A slower morning cup"},
-unwind:{id:"unwind",label:"Your evening wind-down"}
+unwind:{id:"unwind",label:"Your evening wind-down"},
+core:{id:"core",label:"Strength for every hundred"},
+greens:{id:"greens",label:"Your daily greens"}
 };
 const scoreKeys=Object.keys(productMap);let answers=Array(questions.length).fill(null),step=0;
 const $=id=>document.getElementById(id);
@@ -71,28 +75,41 @@ $('questionArea').querySelectorAll('.choice').forEach(b=>b.addEventListener('cli
 $('back').style.visibility=step===0?'hidden':'visible';$('next').disabled=!answers[step];$('next').textContent=step===4?'See my routine':'Continue';
 }
 function rank(){
-let s={spark:0,hydrate:0,form:0,glow:0,daily:0,am:0,unwind:0};
-const goal={energy:{spark:5,am:2},hydration:{hydrate:6},protein:{form:6,glow:2},wellness:{daily:4,glow:2,am:1},wind:{unwind:6}};
-const moment={morning:{am:4,daily:1},before:{spark:3,hydrate:3},after:{form:4,glow:2,hydrate:1},evening:{unwind:4,daily:1}};
+let s={spark:0,hydrate:0,form:0,glow:0,daily:0,am:0,unwind:0,core:0,greens:0};
+const goal={energy:{spark:5,am:2,hydrate:1},hydration:{hydrate:6,greens:1},protein:{form:6,core:4,glow:2},wellness:{greens:4,daily:4,glow:2,am:1},wind:{unwind:6,daily:1}};
+const moment={morning:{am:4,greens:2,daily:1},before:{spark:3,hydrate:3,greens:1},after:{form:4,core:3,glow:2,hydrate:1},evening:{unwind:4,daily:1}};
 const g=answers[0],m=answers[1],style=answers[2],caf=answers[3],flavor=answers[4];
 Object.entries(goal[g]||{}).forEach(([k,v])=>s[k]+=v);Object.entries(moment[m]||{}).forEach(([k,v])=>s[k]+=v);
 if(caf==='no'){s.spark-=20;s.am-=20}if(caf==='yes'){s.spark+=2;s.am+=1}
 if(flavor==='fruity'){s.spark+=1;s.hydrate+=1}if(flavor==='creamy'){s.form+=2;s.am+=1}
-if(style==='simple'){const sorted=Object.entries(s).sort((a,b)=>b[1]-a[1]);return sorted.slice(0,1).map(x=>x[0])}
+/* Every result is a stack: at least three picks that cover before class, after class and the evening. */
 if(style==='stack'){s.hydrate+=1;s.form+=1;s.unwind+=1}
-const sorted=Object.entries(s).sort((a,b)=>b[1]-a[1]);let picks=sorted.filter(x=>x[1]>0).slice(0,style==='stack'?3:2).map(x=>x[0]);
-if(!picks.length)picks=['hydrate','form'];return picks;
+const sorted=Object.entries(s).filter(x=>x[1]>-5).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+const when={spark:'before',hydrate:'before',greens:'before',am:'before',form:'after',core:'after',glow:'after',unwind:'bed',daily:'bed'};
+const n=style==='stack'?4:3;let picks=[];
+for(const slot of ['before','after','bed']){const k=sorted.find(x=>when[x]===slot&&!picks.includes(x));if(k)picks.push(k)}
+picks.sort((a,b)=>sorted.indexOf(a)-sorted.indexOf(b));
+for(const k of sorted){if(picks.length>=n)break;if(!picks.includes(k))picks.push(k)}
+return picks.slice(0,n);
 }
 function showResults(){
 const picks=rank();const all=window.PRODUCTS||[];const chosen=picks.map(k=>({meta:productMap[k],p:all.find(p=>p.id===productMap[k].id)})).filter(x=>x.p);
-$('resultProducts').innerHTML=chosen.map(({meta,p})=>'<article class="product"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy"><p class="tag">'+meta.label+'</p><h3>'+p.word+'</h3><p>'+(p.variant||p.base||p.tagline)+'</p><a href="/p/'+p.id+'">Meet '+p.word+' <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a></article>').join('');
-$('resultCopy').textContent=answers[2]==='simple'?'Your answers point to one easy place to start.':answers[2]==='stack'?'A few little rituals for different parts of your day.':'A couple of ideas to make your everyday feel-good.';
+try{localStorage.setItem('hundred_quiz_done','1')}catch(e){}
+$('resultProducts').innerHTML=chosen.map(({meta,p})=>'<article class="product"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy"><p class="tag">'+meta.label+'</p><h3>'+p.word+'</h3><p>'+(p.variant||p.base||p.tagline)+'</p><p class="stack-price">'+window.HUNDRED.money(p.price)+'</p><a href="/p/'+p.id+'">Meet '+p.word+'</a></article>').join('');
+const H=window.HUNDRED,total=H.round(chosen.reduce((n,x)=>n+x.p.price,0));
+const groups=chosen.map(x=>x.p.group);const kit=H.kits.map(k=>({k,hit:k.items.filter(i=>groups.includes(i)).length})).sort((a,b)=>b.hit-a.hit)[0];
+let box='<div class="stack-total"><p class="eyebrow">Your stack</p><p class="stack-sum">'+chosen.length+' products · '+H.money(total)+(total>=H.shipping.freeOver?' · ships free':'')+'</p>';
+if(window.HundredBuy)box+='<button type="button" class="primary" id="addStackAll">Add my stack to bag</button>';
+if(kit&&kit.hit>=2)box+='<p class="kit-tip">Or save with <a href="/kit/'+kit.k.id+'">'+kit.k.name+'</a> ('+kit.k.note+') for '+H.money(kit.k.price)+'.</p>';
+box+='</div>';$('resultProducts').insertAdjacentHTML('afterend',box);
+document.getElementById('addStackAll')?.addEventListener('click',()=>{chosen.forEach(x=>H.addToBag({id:x.p.id,sub:true,qty:1}));dispatchEvent(new Event('hundred:openbag'))});
+$('resultCopy').textContent='A little ritual for before class, after class and lights out, built from your answers.';
 $('intro').classList.add('hidden');$('quiz').classList.add('hidden');$('result').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
 }
 $('next').addEventListener('click',()=>{if(!answers[step])return;if(step<4){step++;render()}else showResults()});
 $('back').addEventListener('click',()=>{if(step>0){step--;render()}});
-$('restart').addEventListener('click',()=>{answers=Array(questions.length).fill(null);step=0;$('result').classList.add('hidden');$('intro').classList.remove('hidden');$('quiz').classList.remove('hidden');render();window.scrollTo({top:0,behavior:'smooth'})});
+$('restart').addEventListener('click',()=>{document.querySelector('.stack-total')?.remove();answers=Array(questions.length).fill(null);step=0;$('result').classList.add('hidden');$('intro').classList.remove('hidden');$('quiz').classList.remove('hidden');render();window.scrollTo({top:0,behavior:'smooth'})});
 render();
 })();
 </script>
-</body></html>
+<script defer src="/popups.js"></script></body></html>

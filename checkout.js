@@ -60,6 +60,9 @@ const css=`
 .kit h3 a{color:inherit;text-decoration:none}
 .kit-stack-lg{height:170px;background:#fff;border-radius:22px;padding:14px 10px 10px}
 .bag-stack{width:64px;height:64px;border-radius:14px;background:var(--blush,#FBE7E9)}
+.bag-recs{margin:4px 22px 10px;padding:14px;border-radius:18px;background:var(--blush,#FBE7E9)}.bag-recs-h{font-weight:800;font-size:13px;text-align:center;margin:0 0 8px}
+.bag-rec{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:6px 0}.bag-rec img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:12px}.bag-rec b{font-size:13px;display:block}.bag-rec small{font-size:11px;color:#7A5A53}
+.bag-rec button{border:0;background:#C8202F;color:#FFF9F6;border-radius:16px;padding:8px 14px;font:800 12px var(--sans,Manrope,sans-serif);cursor:pointer}
 .toast-added{position:fixed;left:50%;top:20px;transform:translateX(-50%);background:#3A221D;color:#FFF9F6;padding:12px 18px;border-radius:20px;font:600 14px var(--sans,Manrope,sans-serif);z-index:70}
 `;
 const style=document.createElement('style');style.textContent=css;document.head.appendChild(style);
@@ -80,6 +83,11 @@ function render(){
  bag.innerHTML=`<div class="bag-head"><h2>Your bag</h2><button class="bag-close" type="button" data-close>Close</button></div>
  ${lines.length?`<div class="bag-ship">${t.toFree>0?`You're ${money(t.toFree)} away from free shipping.`:'Your order ships free.'}<div class="bag-bar"><i style="width:${pct}%"></i></div></div>`:''}
  ${lines.length?`<ul class="bag-lines">${lines.map((l,i)=>{const info=lineInfo(l);return `<li class="bag-line">${info.stack||`<img src="/${esc(info.img)}" alt="">`}<div><b>${esc(info.name)}</b><small>${esc(info.detail)}</small><small>${l.sub?'Subscribe & Save, ships monthly':'One-time purchase'}</small><span class="bag-qty"><button type="button" data-dec="${i}" aria-label="Decrease quantity">−</button><span aria-live="polite">${l.qty}</span><button type="button" data-inc="${i}" aria-label="Increase quantity">+</button><button type="button" class="bag-remove" data-rm="${i}">Remove</button></span></div><div class="bag-price">${money(H.unitPrice(l)*l.qty)}</div></li>`}).join('')}</ul>`:'<p class="bag-empty">Your bag is empty.</p>'}
+ ${(()=>{const have=new Set();lines.forEach(l=>{if(l.kit)H.kitProducts(H.kit(l.kit),l.picks).forEach(p=>have.add(p.group));else have.add(byId[l.id].group)});
+  const haveWhen=new Set([...have].map(g=>window.PRODUCTS.find(p=>p.group===g)?.when));
+  const first=window.PRODUCTS.filter((p,i,a)=>a.findIndex(o=>o.group===p.group)===i&&!have.has(p.group));
+  const recs=[...first.filter(p=>!haveWhen.has(p.when)),...first.filter(p=>haveWhen.has(p.when))].slice(0,lines.length?2:3);
+  return recs.length?`<div class="bag-recs"><p class="bag-recs-h">${lines.length?'Complete your routine':'Start your stack'}</p>${recs.map(p=>`<div class="bag-rec"><img src="/${esc(p.img)}" alt=""><div><b>${esc(p.word)}</b><small>${esc(p.tagline)} · ${money(p.price)}</small></div><button type="button" data-quick="${esc(p.id)}">Add</button></div>`).join('')}</div>`:''})()}
  ${lines.length?`<div class="bag-foot"><div class="bag-row"><span>Subtotal</span><span>${money(t.subtotal)}</span></div><div class="bag-row"><span>Shipping</span><span>${t.shipping?money(t.shipping):'Free'}</span></div><div class="bag-row total"><span>Total</span><span>${money(t.total)}</span></div>
  ${t.recurring?`<p class="bag-fine">Your subscription renews monthly at ${money(t.recurring)}${t.recurringShipping?` plus ${money(t.recurringShipping)} shipping`:' with free shipping'}. Skip or cancel anytime.</p>`:''}
  <button class="btn sq" type="button" data-checkout>Checkout</button><p class="bag-err" id="bagErr" hidden></p><p class="bag-fine">Taxes calculated at checkout if applicable. US shipping only.</p></div>`:''}`;

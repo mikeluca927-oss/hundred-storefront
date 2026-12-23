@@ -191,6 +191,6 @@ const relatedGroups=new Set();
 $('relatedProducts').innerHTML=related.filter(product=>{if(relatedGroups.has(product.group))return false;relatedGroups.add(product.group);return true}).slice(0,3).map(product=>`<a class="related-card" href="/p/${product.id}" style="--product-bg:${product.bg}"><div class="related-image"><img src="${product.img}" alt="${product.name} in ${product.variant}" loading="lazy"></div><h3>${product.word}</h3><p>${product.fn}${product.variant&&product.variant.toLowerCase()!==product.fn.toLowerCase()?' · '+product.variant:''}</p><span>${money(product.price)}</span></a>`).join('');
 })();
 </script>
-</body>
+<script defer src="/popups.js"></script></body>
 </html>
 
