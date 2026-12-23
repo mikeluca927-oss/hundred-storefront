@@ -27,6 +27,29 @@
 @media(max-width:600px){.top{height:62px;padding:0 20px}.shell{width:min(100% - 28px,860px);padding-top:44px}.choices{grid-template-columns:1fr}.choice{min-height:66px}.quiz-card{padding:23px 18px}.results{gap:9px}.product{padding:9px}.product h3{font-size:28px}.product p{font-size:11px}.intro h1{font-size:59px}.actions{margin-top:22px}.next{padding:0 22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto}}
 .quiz-card,.results{text-align:center}.question-title{max-width:24ch;margin-inline:auto;text-wrap:balance}.choice{position:relative;justify-content:center;text-align:center;padding-inline:34px;border-radius:12px}.choice .mark{position:absolute;right:9px}.actions,.progress-meta{justify-content:center}.actions .back[style*="visibility: hidden"]{display:none}@media(min-width:601px){.choice:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 5.5px);justify-self:center}} .stack-total{text-align:center;margin:28px auto 8px;max-width:560px}.stack-sum{font-size:20px;font-weight:800;margin:4px 0 14px}.kit-tip{font-size:14px;margin-top:12px}.kit-tip a{color:#C8202F;font-weight:700}.stack-price{font-weight:800}
+.results{display:block;max-width:760px;margin:0 auto;text-align:left}
+.rs-stage{display:flex;justify-content:center;align-items:flex-end;height:clamp(200px,32vw,300px);border-radius:32px;background:radial-gradient(ellipse 60% 55% at 50% 60%,#fff 0,var(--blush) 75%);padding:28px 24px 34px;margin-bottom:22px}
+.rs-stage img{width:24%;max-width:170px;max-height:100%;object-fit:contain;margin:0 -2.5%;filter:drop-shadow(0 18px 18px #3A221D26)}
+.rs-stage img:nth-child(2){width:27%;max-width:190px;position:relative;z-index:2}
+.rs-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rs-item{display:grid;grid-template-columns:84px 1fr auto;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.rs-thumb{width:84px;height:84px;border-radius:20px;background:var(--pbg);display:grid;place-items:center}
+.rs-thumb img{width:66px;height:66px;object-fit:contain}
+.rs-when{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cherry);margin:0 0 4px}
+.rs-copy h3{font:400 34px/1 var(--serif);margin:0}
+.rs-copy p:last-child{font-size:13px;color:var(--muted);margin:4px 0 0}
+.rs-side{text-align:right;display:grid;gap:6px;justify-items:end}
+.rs-price{font-weight:800;font-size:16px}
+.rs-side a{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--cocoa);text-decoration:none;border-bottom:1px solid var(--cherry);padding-bottom:2px}
+.rs-total{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:22px;padding:22px 24px;border-radius:26px;background:#fff;border:1.5px solid var(--line)}
+.rs-sum{font-size:18px;margin:0}.rs-note{font-size:12px;color:var(--muted);margin:4px 0 0}
+.rs-total .primary{flex:none;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:52px;padding:0 30px}
+.rs-kit{display:flex;align-items:center;gap:16px;margin-top:14px;padding:14px 18px;border-radius:22px;background:var(--blush);color:var(--cocoa);text-decoration:none;font-size:14px;line-height:1.5}
+.rs-kit-img{flex:none;width:96px;height:64px;display:block}
+.rs-kit-img .kit-stack{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%}.rs-kit-img .kit-stack img{object-fit:contain;max-height:100%;width:46%;margin:0 -10%}
+.rs-kit-img .kit-stack img{width:46%;margin:0 -10%}
+@media(max-width:600px){.rs-item{grid-template-columns:64px 1fr auto;gap:12px}.rs-thumb{width:64px;height:64px;border-radius:16px}.rs-thumb img{width:50px;height:50px}.rs-copy h3{font-size:26px}.rs-total{flex-direction:column;align-items:stretch;text-align:center}.rs-total .primary{justify-content:center}.rs-stage img{width:30%}}
+.result-actions>p:first-child,.result-actions>a.primary{display:none}
 </style>
 <script defer src="/site-header.js"></script><link rel="stylesheet" href="/loading.css"></head>
 <body>
@@ -86,7 +109,7 @@ if(flavor==='fruity'){s.spark+=1;s.hydrate+=1}if(flavor==='creamy'){s.form+=2;s.
 /* Every result is a stack: at least three picks that cover before class, after class and the evening. */
 if(style==='stack'){s.hydrate+=1;s.form+=1;s.unwind+=1}
 const sorted=Object.entries(s).filter(x=>x[1]>-5).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
-const when={spark:'before',hydrate:'before',greens:'before',am:'before',form:'after',core:'after',glow:'after',unwind:'bed',daily:'bed'};
+const when={spark:'before',hydrate:'before',greens:'before',am:'before',daily:'before',form:'after',core:'after',glow:'after',unwind:'bed'};
 const n=style==='stack'?4:3;let picks=[];
 for(const slot of ['before','after','bed']){const k=sorted.find(x=>when[x]===slot&&!picks.includes(x));if(k)picks.push(k)}
 picks.sort((a,b)=>sorted.indexOf(a)-sorted.indexOf(b));
@@ -96,20 +119,27 @@ return picks.slice(0,n);
 function showResults(){
 const picks=rank();const all=window.PRODUCTS||[];const chosen=picks.map(k=>({meta:productMap[k],p:all.find(p=>p.id===productMap[k].id)})).filter(x=>x.p);
 try{localStorage.setItem('hundred_quiz_done','1')}catch(e){}
-$('resultProducts').innerHTML=chosen.map(({meta,p})=>'<article class="product"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy"><p class="tag">'+meta.label+'</p><h3>'+p.word+'</h3><p>'+(p.variant||p.base||p.tagline)+'</p><p class="stack-price">'+window.HUNDRED.money(p.price)+'</p><a href="/p/'+p.id+'">Meet '+p.word+'</a></article>').join('');
-const H=window.HUNDRED,total=H.round(chosen.reduce((n,x)=>n+x.p.price,0));
+const H=window.HUNDRED;const order={before:0,after:1,bed:2};chosen.sort((a,b)=>(order[a.p.when]??1)-(order[b.p.when]??1));const total=H.round(chosen.reduce((n,x)=>n+x.p.price,0));
+const momentName={before:'Before class',after:'After class',bed:'Lights out'};
 const groups=chosen.map(x=>x.p.group);const kit=H.kits.map(k=>({k,hit:k.items.filter(i=>groups.includes(i)).length})).sort((a,b)=>b.hit-a.hit)[0];
-let box='<div class="stack-total"><p class="eyebrow">Your stack</p><p class="stack-sum">'+chosen.length+' products · '+H.money(total)+(total>=H.shipping.freeOver?' · ships free':'')+'</p>';
-if(window.HundredBuy)box+='<button type="button" class="primary" id="addStackAll">Add my stack to bag</button>';
-if(kit&&kit.hit>=2)box+='<p class="kit-tip">Or save with <a href="/kit/'+kit.k.id+'">'+kit.k.name+'</a> ('+kit.k.note+') for '+H.money(kit.k.price)+'.</p>';
-box+='</div>';$('resultProducts').insertAdjacentHTML('afterend',box);
+const subTotal=H.round(chosen.reduce((n,x)=>n+H.round(x.p.price*(1-H.subscribeDiscount)),0));
+$('resultProducts').innerHTML=`
+ <div class="rs-stage" aria-hidden="true">${chosen.map(x=>`<img src="/${x.p.img}" alt="">`).join('')}</div>
+ <ol class="rs-list">${chosen.map(({meta,p},i)=>`<li class="rs-item" style="--pbg:${p.bg}">
+   <a class="rs-thumb" href="/p/${p.id}"><img src="/${p.img}" alt="${p.name}" loading="lazy"></a>
+   <div class="rs-copy"><p class="rs-when">${String(i+1).padStart(2,'0')} · ${momentName[p.when]||'Everyday'}</p><h3>${p.word}</h3><p>${meta.label}. ${p.flavor||p.variant||''}</p></div>
+   <div class="rs-side"><span class="rs-price">${H.money(p.price)}</span><a href="/p/${p.id}">Details</a></div></li>`).join('')}</ol>
+ <div class="rs-total"><div><p class="rs-when">Your stack</p><p class="rs-sum">${chosen.length} products · <b>${H.money(total)}</b>${total>=H.shipping.freeOver?' · ships free':''}</p>
+  ${window.HundredBuy?`<p class="rs-note">Subscribe &amp; Save: ${H.money(subTotal)} a month</p>`:''}</div>
+  ${window.HundredBuy?'<button type="button" class="primary" id="addStackAll">Add my stack to bag</button>':'<a class="primary" href="/join">Join the waitlist</a>'}</div>
+ ${kit&&kit.hit>=2?`<a class="rs-kit" href="/kit/${kit.k.id}"><span class="rs-kit-img">${H.stackImg(kit.k)}</span><span><b>Prefer a set?</b> The ${kit.k.name} (${kit.k.note}) is ${H.money(kit.k.price)}, ${H.money(H.round(H.kitValue(kit.k)-kit.k.price))} less than buying separately.</span></a>`:''}`;
 document.getElementById('addStackAll')?.addEventListener('click',()=>{chosen.forEach(x=>H.addToBag({id:x.p.id,sub:true,qty:1}));dispatchEvent(new Event('hundred:openbag'))});
 $('resultCopy').textContent='A little ritual for before class, after class and lights out, built from your answers.';
 $('intro').classList.add('hidden');$('quiz').classList.add('hidden');$('result').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
 }
 $('next').addEventListener('click',()=>{if(!answers[step])return;if(step<4){step++;render()}else showResults()});
 $('back').addEventListener('click',()=>{if(step>0){step--;render()}});
-$('restart').addEventListener('click',()=>{document.querySelector('.stack-total')?.remove();answers=Array(questions.length).fill(null);step=0;$('result').classList.add('hidden');$('intro').classList.remove('hidden');$('quiz').classList.remove('hidden');render();window.scrollTo({top:0,behavior:'smooth'})});
+$('restart').addEventListener('click',()=>{answers=Array(questions.length).fill(null);step=0;$('result').classList.add('hidden');$('intro').classList.remove('hidden');$('quiz').classList.remove('hidden');render();window.scrollTo({top:0,behavior:'smooth'})});
 render();
 })();
 </script>
