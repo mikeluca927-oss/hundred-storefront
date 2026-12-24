@@ -210,7 +210,7 @@ const money=window.HUNDRED.money;
 const highlights={
  'form-vanilla':'Your post-class vanilla moment.',
  'form-chocolate':'A little chocolate after class.',
- hydrate:'A peach mango pick for your water bottle.',
+ hydrate:'Four flavors for your water bottle.',
  glow:'One scoop. Whatever you’re sipping.',
  daily:'Your daily mushroom gummy ritual.',
  am:'Your morning coffee, with a little extra.',

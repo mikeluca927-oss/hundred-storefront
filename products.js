@@ -27,7 +27,7 @@ window.PRODUCTS = [
   warning:'Do not exceed recommended dose. Consult a physician if pregnant, nursing, under 18, or have a medical condition.'
  },
  {
-  id:'hydrate', group:'hydrate',
+  id:'hydrate', group:'hydrate', flavor:'Peach Mango',
   name:'HYDRATE', variant:'Peach Mango', word:'HYDRATE',
   tagline:'Sip between sets', when:'before',
   fn:'Electrolyte powder', base:'4 electrolytes + B vitamins · Peach Mango', size:'5.71 oz (162 g) · 30 servings',
@@ -35,9 +35,61 @@ window.PRODUCTS = [
   img:'images/hydrate-1.webp', gallery:['images/hydrate-2.webp','images/hydrate-3.webp','images/hydrate-4.webp','images/hydrate-5.webp'],
   bullets:['Sodium, potassium & magnesium','Supports muscle function*','Caffeine-free'],
   copy:"Make a little more of your water bottle. HYDRATE is a peach mango electrolyte powder you can mix before you leave for the studio or sip as part of your day. Add water, shake it up and find your rhythm.",
-  ingredients:'Vitamin B1, B2, B3, B5, B6, Sodium, Potassium, Magnesium, Natural Flavors, Citric Acid, Stevia Leaf Extract.',
-  suggestedUse:'Mix one scoop with 14–20 oz of water and shake or stir well.',
-  warning:'Recommended to not exceed more than 5 scoops within a 24 hour period.'
+  ingredients:'Thiamin 0.40 mg, Riboflavin 0.43 mg, Niacin 5.20 mg, Vitamin B6 0.56 mg, Folate 133 mcg DFE, Vitamin B12 0.80 mcg, Pantothenic Acid 1.66 mg, Calcium 40 mg, Magnesium 20 mg, Sodium 100 mg, Potassium 200 mg. Other ingredients: Polydextrose, Citric Acid, Natural & Artificial Flavors, Sucralose, Calcium Silicate, Beta Carotene (for color).',
+  suggestedUse:'Mix 1 scoop with 14–20 oz (414–591 mL) of water, or to taste. Use 2 scoops with double the water.',
+  warning:'Do not exceed 5 scoops daily. Consult a physician if pregnant, nursing, taking medication, or have a medical condition. Keep out of reach of children. Do not use if safety seal is broken or missing. Store in a cool, dry place.'
+ },
+ {
+  id:'hydrate-passion-fruit', group:'hydrate', flavor:'Passion Fruit',
+  name:'HYDRATE', variant:'Passion Fruit', word:'HYDRATE',
+  tagline:'Sip between sets', when:'before',
+  fn:'Electrolyte powder', base:'4 electrolytes + B vitamins · Passion Fruit', size:'5.71 oz (162 g) · 30 servings',
+  price:37.99, bg:'#F3D6EC', c:'#F3D6EC',
+  img:'images/hydrate-passion-fruit-1.webp', gallery:['images/hydrate-passion-fruit-2.webp','images/hydrate-passion-fruit-3.webp','images/hydrate-passion-fruit-4.webp','images/hydrate-passion-fruit-5.webp'],
+  bullets:['Sodium, potassium & magnesium','Plus 7 B vitamins','Caffeine-free'],
+  copy:"A passion fruit pick for your water bottle. HYDRATE is a caffeine-free electrolyte powder with sodium, potassium, magnesium and B vitamins. Add water, shake it up and take it to class.",
+  ingredients:'Thiamin 0.40 mg, Riboflavin 0.43 mg, Niacin 5.20 mg, Vitamin B6 0.56 mg, Folate 133 mcg DFE, Vitamin B12 0.80 mcg, Pantothenic Acid 1.66 mg, Calcium 40 mg, Magnesium 20 mg, Sodium 100 mg, Potassium 200 mg. Other ingredients: Polydextrose, Citric Acid, Natural & Artificial Flavors, Sucralose, Calcium Silicate, Beta Carotene (for color).',
+  suggestedUse:'Mix 1 scoop with 14–20 oz (414–591 mL) of water, or to taste. Use 2 scoops with double the water.',
+  warning:'Do not exceed 5 scoops daily. Consult a physician if pregnant, nursing, taking medication, or have a medical condition. Keep out of reach of children. Do not use if safety seal is broken or missing. Store in a cool, dry place.'
+ },
+ {
+  id:'hydrate-lemonade', group:'hydrate', flavor:'Lemonade',
+  name:'HYDRATE', variant:'Lemonade', word:'HYDRATE',
+  tagline:'Sip between sets', when:'before',
+  fn:'Electrolyte powder', base:'4 electrolytes + B vitamins · Lemonade', size:'5.71 oz (162 g) · 30 servings',
+  price:37.99, bg:'#FFF0BF', c:'#FFF0BF',
+  img:'images/hydrate-lemonade-1.webp', gallery:['images/hydrate-lemonade-2.webp','images/hydrate-lemonade-3.webp','images/hydrate-lemonade-4.webp','images/hydrate-lemonade-5.webp'],
+  bullets:['Sodium, potassium & magnesium','Plus 7 B vitamins','Caffeine-free'],
+  copy:"Lemonade, but for your water bottle. HYDRATE is a caffeine-free electrolyte powder with sodium, potassium, magnesium and B vitamins. Mix it before you leave for the studio or sip it through your day.",
+  ingredients:'Thiamin 0.40 mg, Riboflavin 0.43 mg, Niacin 5.20 mg, Vitamin B6 0.56 mg, Folate 133 mcg DFE, Vitamin B12 0.80 mcg, Pantothenic Acid 1.66 mg, Calcium 40 mg, Magnesium 20 mg, Sodium 100 mg, Potassium 200 mg. Other ingredients: Polydextrose, Citric Acid, Natural & Artificial Flavors, Sucralose, Calcium Silicate, Beta Carotene (for color).',
+  suggestedUse:'Mix 1 scoop with 14–20 oz (414–591 mL) of water, or to taste. Use 2 scoops with double the water.',
+  warning:'Do not exceed 5 scoops daily. Consult a physician if pregnant, nursing, taking medication, or have a medical condition. Keep out of reach of children. Do not use if safety seal is broken or missing. Store in a cool, dry place.'
+ },
+ {
+  id:'hydrate-lychee', group:'hydrate', flavor:'Lychee',
+  name:'HYDRATE', variant:'Lychee', word:'HYDRATE',
+  tagline:'Sip between sets', when:'before',
+  fn:'Electrolyte powder', base:'4 electrolytes + B vitamins · Lychee', size:'5.71 oz (162 g) · 30 servings',
+  price:37.99, bg:'#FCDCE4', c:'#FCDCE4',
+  img:'images/hydrate-lychee-1.webp', gallery:['images/hydrate-lychee-2.webp','images/hydrate-lychee-3.webp','images/hydrate-lychee-4.webp','images/hydrate-lychee-5.webp'],
+  bullets:['Sodium, potassium & magnesium','Plus 7 B vitamins','Caffeine-free'],
+  copy:"A soft lychee flavor for your water bottle. HYDRATE is a caffeine-free electrolyte powder with sodium, potassium, magnesium and B vitamins. Add water, shake and find your rhythm.",
+  ingredients:'Thiamin 0.40 mg, Riboflavin 0.43 mg, Niacin 5.20 mg, Vitamin B6 0.56 mg, Folate 133 mcg DFE, Vitamin B12 0.80 mcg, Pantothenic Acid 1.66 mg, Calcium 40 mg, Magnesium 20 mg, Sodium 100 mg, Potassium 200 mg. Other ingredients: Polydextrose, Citric Acid, Natural & Artificial Flavors, Sucralose, Calcium Silicate, Beet Juice Powder (for color).',
+  suggestedUse:'Mix 1 scoop with 14–20 oz (414–591 mL) of water, or to taste. Use 2 scoops with double the water.',
+  warning:'Do not exceed 5 scoops daily. Consult a physician if pregnant, nursing, taking medication, or have a medical condition. Keep out of reach of children. Do not use if safety seal is broken or missing. Store in a cool, dry place.'
+ },
+ {
+  id:'flow-lemon', group:'flow', flavor:'Lemon',
+  name:'FLOW', variant:'Lemon', word:'FLOW',
+  tagline:'Strength in every sip', when:'before',
+  fn:'Creatine + electrolytes', base:'5 g creatine + electrolytes · Lemon', size:'10.6 oz (300 g) · 30 servings',
+  price:42.99, bg:'#FFF0BF', c:'#FFF0BF',
+  img:'images/flow-lemon-1.webp', gallery:['images/flow-lemon-2.webp','images/flow-lemon-3.webp','images/flow-lemon-4.webp','images/flow-lemon-5.webp'],
+  bullets:['5 g creatine monohydrate','Sodium, potassium & magnesium','Lemon, sweetened with stevia'],
+  copy:"Creatine and electrolytes in one lemon scoop. FLOW pairs 5 g of creatine monohydrate with sodium, potassium and magnesium, so one water bottle covers both before class. Mix a scoop with water and go.",
+  ingredients:'Magnesium (as Magnesium Malate) 60 mg, Sodium (as Sea Salt) 1,000 mg, Potassium (as Potassium Chloride) 200 mg, Creatine Monohydrate 5,000 mg. Other ingredients: Natural Flavors, Stevia Extract (Leaf), Silicon Dioxide.',
+  suggestedUse:'As a dietary supplement, adults mix one (1) scoop with 6–8 oz (177–237 mL) of water or favorite beverage daily.',
+  warning:'Do not exceed recommended dose. Consult a physician if pregnant, nursing, under 18, or have a medical condition. Keep out of reach of children. Do not use if safety seal is damaged or missing. Store in a cool, dry place.'
  },
  {
   id:'glow', group:'glow',
