@@ -137,7 +137,7 @@ const p=params.has('id')?byId[params.get('id')]:P[0];if(!p){$('pdp').textContent
  set('meta[property="og:type"]','property','og:type','product');
  set('meta[name="twitter:card"]','name','twitter:card','summary_large_image');
  const ld=document.createElement('script');ld.type='application/ld+json';
- ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Product","name":`${p.name}${p.variant?' '+p.variant:''}`,"description":raw,"image":[img,...(p.gallery||[]).map(g=>new URL(g,'https://www.hundrednutrition.com/').href)],"sku":p.id,"category":p.fn,"brand":{"@type":"Brand","name":"Hundred"},"url":url});
+ ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Product","name":`${p.name}${p.variant?' '+p.variant:''}`,"description":raw,"image":[img,...(p.gallery||[]).map(g=>new URL(g,'https://www.hundrednutrition.com/').href)],"sku":p.id,"category":p.fn,"brand":{"@type":"Brand","name":"Hundred"},"url":url,"offers":{"@type":"Offer","url":url,"priceCurrency":"USD","price":Number(p.price).toFixed(2),"availability":(window.HUNDRED&&window.HUNDRED.live)?"https://schema.org/InStock":"https://schema.org/OutOfStock","itemCondition":"https://schema.org/NewCondition"}});
  document.head.appendChild(ld);
  const bc=document.createElement('script');bc.type='application/ld+json';
  bc.textContent=JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.hundrednutrition.com/"},{"@type":"ListItem","position":2,"name":"Shop","item":"https://www.hundrednutrition.com/shop"},{"@type":"ListItem","position":3,"name":p.word,"item":url}]});
