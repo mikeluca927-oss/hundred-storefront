@@ -339,3 +339,18 @@ html{scroll-padding-top:84px}
 .product-page .main .kit-hero img:nth-child(2){width:48%;position:relative;z-index:1}
 .kit-picks .kit-pick{display:grid;gap:6px;font-size:13px;font-weight:700;margin:0 0 12px}
 .kit-picks select{width:100%;min-height:46px;border-radius:14px;border:1.5px solid var(--line);padding:0 12px;font:500 14px var(--sans);background:#fff;color:var(--cocoa)}
+
+/* instagram + threads */
+.social{display:flex;gap:18px;margin-top:22px;flex-wrap:wrap}
+.social a{display:inline-flex;align-items:center;gap:8px;color:var(--cocoa);text-decoration:none;font-size:12px;font-weight:700}
+.social a:hover{color:var(--cherry,#C8202F)}
+.ig-band{text-align:center}
+.ig-band .section-head p:last-child{margin:10px auto 0;max-width:40ch}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1080px;margin:0 auto}
+.ig-tile{display:block;border-radius:18px;overflow:hidden;aspect-ratio:600/650;background:#F3E6DF}
+.ig-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.ig-tile:hover img{transform:scale(1.04)}
+.ig-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.ig-ctas .btn{display:inline-flex;align-items:center;gap:10px}
+@media(max-width:700px){.ig-grid{grid-template-columns:repeat(2,1fr);gap:10px}.ig-tile{border-radius:14px}.social{justify-content:flex-start}}
+@media(max-width:700px){.ig-band .section-head h2{font-size:42px}}
